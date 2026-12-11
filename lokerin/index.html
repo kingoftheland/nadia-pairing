@@ -1,210 +1,360 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Lokerin — Cari kerja, tanpa ribet</title>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lokerin Cari kerja, tanpa ribet</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--tg-theme-bg-color, #f4f7fd);
-    color: var(--tg-theme-text-color, #14213d);
-    min-height: 100vh; padding: 20px 16px 36px;
-  }
-  .brand { text-align:center; margin-bottom: 6px; }
-  .logo { font-size: 38px; font-weight: 800; letter-spacing:-1px; }
-  .logo .hitam { color: var(--tg-theme-text-color, #111); }
-  .logo .biru { color: #1f7ae0; }
-  .tagline { opacity:.7; font-size:15px; margin-top:2px; }
-  .kredit { opacity:.55; font-size:12.5px; margin-top:4px; }
-  .warn {
-    background: linear-gradient(135deg,#fff4e0,#ffe9c4); color:#7a4a00;
-    border:1.5px solid #f2b04a; border-radius:16px; padding:14px 16px;
-    margin:18px 0; font-size:14px; line-height:1.55;
-  }
-  .warn b { color:#9a5b00; }
-  h2 { font-size:17px; margin:18px 2px 10px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .grid.kota { grid-template-columns:1fr 1fr 1fr; }
-  button {
-    font: inherit; cursor:pointer; border:none; border-radius:14px;
-    padding:14px 10px; font-size:14.5px; font-weight:600;
-    background: var(--tg-theme-secondary-bg-color, #ffffff);
-    color: var(--tg-theme-text-color, #14213d);
-    box-shadow: 0 2px 8px rgba(20,60,140,.10);
-    transition: transform .08s ease;
-  }
-  button:active { transform: scale(.97); }
-  button.pilih { background:#1f7ae0; color:#fff; }
-  .link-btn {
-    display:block; text-decoration:none; text-align:left;
-    background: var(--tg-theme-secondary-bg-color, #ffffff);
-    color: var(--tg-theme-text-color, #14213d);
-    border-radius:14px; padding:15px 16px; margin-bottom:10px;
-    font-size:15px; font-weight:600;
-    box-shadow: 0 2px 8px rgba(20,60,140,.10);
-  }
-  .link-btn small { display:block; font-weight:400; opacity:.65; font-size:12.5px; margin-top:3px; }
-  .link-btn.utama { background:linear-gradient(135deg,#1f7ae0,#155fb4); color:#fff; }
-  .link-btn.utama small { opacity:.85; }
-  .share {
-    display:block; text-align:center; text-decoration:none;
-    background:#22a35c; color:#fff; border-radius:14px;
-    padding:15px; font-size:15px; font-weight:700; margin-top:16px;
-  }
-  .balik { background:none; box-shadow:none; color:#1f7ae0; padding:8px 2px; font-size:14.5px; }
-  .ringkas { font-size:14px; opacity:.8; margin:0 2px 12px; line-height:1.5; }
-  .sembunyi { display:none; }
-  footer { text-align:center; opacity:.5; font-size:12px; margin-top:26px; line-height:1.6; }
-</style>
-</head>
-<body>
-  <div class="brand">
-    <div class="logo"><span class="hitam">Loker</span><span class="biru">in</span></div>
-    <div class="tagline">Cari kerja, tanpa ribet</div>
-    <div class="kredit">Dibuat oleh Syarip (@Syaripxyz)</div>
-  </div>
+*{box-sizing:border-box;margin:0}body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column}
+header{padding:14px 16px;display:flex;align-items:center;gap:12px;background:var(--head);border-bottom:1px solid var(--line);z-index:3}
+.pin{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#1d4ed8,#3b82f6);display:grid;place-items:center;font-size:22px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px) rotate(-4deg)}}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.5px}.logo span{color:#2563eb}.tag{font-size:13px;opacity:.7}
+#shareBtn{margin-left:auto;border:0;border-radius:999px;padding:9px 14px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#chat{flex:1;overflow-y:auto;padding:18px 14px 10px;max-width:760px;width:100%;margin:0 auto}
+.row{display:flex;margin:10px 0;animation:in .35s ease both}.row.user{justify-content:flex-end}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.msg{max-width:84%;padding:12px 15px;border-radius:20px;background:var(--bot);box-shadow:0 2px 10px rgba(15,40,90,.08);overflow-wrap:anywhere}
+.row.user .msg{background:#2563eb;color:#fff;border-bottom-right-radius:6px}.row.bot .msg{border-bottom-left-radius:6px}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:rgba(37,99,235,.08);padding:10px;border-radius:12px;margin:8px 0}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#94a3b8;margin-right:4px;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes blink{50%{opacity:.25;transform:translateY(-3px)}}
+#tray{max-width:760px;width:100%;margin:0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.choices{display:flex;flex-wrap:wrap;gap:8px;animation:in .3s ease both}
+.choices button{border:1.5px solid #2563eb;background:var(--bot);color:#2563eb;border-radius:999px;padding:10px 15px;font-weight:700;cursor:pointer;transition:.15s}
+.choices button:active{transform:scale(.95);background:#2563eb;color:#fff}
+.composer{display:flex;gap:8px}.composer input{flex:1;padding:13px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bot);color:var(--ink);font:inherit;min-width:0}
+.composer button{border:0;border-radius:999px;padding:0 18px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer}
+#skip{background:transparent;color:#2563eb;border:1.5px solid #2563eb}
+.cards{display:grid;gap:9px;width:min(92%,520px)}
+.card{display:block;text-align:left;text-decoration:none;color:var(--ink);background:var(--bot);border:1.5px solid var(--line);border-radius:17px;padding:14px 16px;cursor:pointer;font:inherit;transition:.15s}
+.card:active{transform:scale(.98)}.card b{display:block}.card span{opacity:.65;font-size:13px}.card em{display:block;color:#2563eb;font-style:normal;font-weight:800;margin-top:5px}
+footer{text-align:center;font-size:12px;opacity:.6;padding:0 12px 8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-  <div class="warn">
-    🛡️ <b>Peringatan keamanan:</b> loker di sini dari <b>sumber resmi</b>.
-    Perusahaan asli <b>TIDAK PERNAH</b> minta uang, biaya admin, atau transfer
-    untuk melamar. Kalau ada yang minta transfer, itu <b>PENIPUAN</b> — abaikan dan laporkan!
-  </div>
+:root{--bg:#f1f5f9;--head:#fff;--bot:#fff;--ink:#0f172a;--line:#e2e8f0}
+.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-right:9px}
+.a0{background:#2563eb}.a1{background:#db2777}.a2{background:#059669}
+.pname{font-weight:900;font-size:13px;color:#2563eb;margin-bottom:2px}.pname span{color:#64748b;font-weight:600}
+.row.bot .msg{border-radius:6px 20px 20px 20px}
 
-  <section id="layar-kategori">
-    <h2>🔍 Mau cari loker bidang apa?</h2>
-    <div class="grid" id="grid-kategori"></div>
-  </section>
+/* === Menu bawah Lokerin: CV, Interview, Laporan, Kebutuhan === */
+#menu{max-width:760px;width:100%;margin:0 auto;padding:6px 14px 4px}
+#menu .mtitle{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin:2px 2px 7px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mgrid button{border:1.5px solid var(--line);background:var(--bot);color:var(--ink);border-radius:16px;padding:10px 4px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;line-height:1.25}
+.mgrid button i{display:block;font-size:21px;font-style:normal;margin-bottom:3px}
+.mgrid button:active{transform:scale(.95);border-color:#2563eb}
+#panel{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none;animation:in .3s ease both}
+#panel.open{display:block}
+#panel .pin2{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+#panel h2{font-size:21px;margin:6px 0 4px}#panel h3{font-size:16px;margin:18px 0 6px}
+#panel p,#panel li{font-size:14.5px;line-height:1.6}
+#panel ul,#panel ol{padding-left:20px;margin:6px 0}
+.pclose{position:sticky;top:0;display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px 0;z-index:2}
+.pclose button{border:0;border-radius:999px;padding:9px 16px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer}
+.pclose b{font-size:17px}
+.fld{margin:10px 0}.fld label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.fld input,.fld textarea,.fld select{width:100%;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);background:var(--bot);color:var(--ink);font:inherit}
+.fld textarea{min-height:74px;resize:vertical}
+.pbtn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;margin:10px 0;background:#2563eb;color:#fff;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.pbtn.alt{background:var(--bot);color:#2563eb;border:1.5px solid #2563eb}
+.pbtn:active{transform:scale(.98)}
+.out{white-space:pre-wrap;font:13.5px/1.6 ui-monospace,monospace;background:var(--bot);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;display:none}
+.note{background:rgba(37,99,235,.09);border-radius:13px;padding:11px 13px;font-size:13.5px;margin:10px 0}
+.warnbox{background:rgba(220,38,38,.09);border-radius:13px;padding:11px 13px;font-size:13.5px;margin:10px 0}
+#cvPrint{display:none}
+@media print{body>*{display:none!important}#cvPrint{display:block!important;font:14px/1.6 Georgia,serif;color:#000;padding:24px;white-space:pre-wrap}}
+</style></head>
+<body data-variant="v4c">
+<header><div class="pin">📍</div><div><div class="logo">Loker<span>in</span></div>
+<div class="tag">Cari kerja, tanpa ribet</div></div>
+<button id="shareBtn">📤 Bagikan</button></header>
 
-  <section id="layar-kota" class="sembunyi">
-    <button class="balik" onclick="keKategori()">⬅️ Ganti kategori</button>
-    <h2>📍 Di kota mana?</h2>
-    <div class="grid kota" id="grid-kota"></div>
-  </section>
+<main id="chat" aria-live="polite"></main>
+<div id="tray"></div>
 
-  <section id="layar-hasil" class="sembunyi">
-    <button class="balik" onclick="keKota()">⬅️ Ganti kota</button>
-    <h2>💼 Loker resmi buat kamu</h2>
-    <p class="ringkas" id="ringkas"></p>
-    <div id="daftar-link"></div>
-    <a class="share" id="tombol-bagikan" href="#" target="_blank" rel="noopener">📤 Bagikan ke Teman</a>
-  </section>
-
-  <footer>
-    Lokerin by Syarip — Cari kerja, tanpa ribet<br>
-    Lamar selalu lewat situs resmi perusahaan/portal ya. Semangat! 💪
-  </footer>
-
+<nav id="menu" aria-label="Menu Lokerin">
+ <div class="mtitle">Menu lainnya</div>
+ <div class="mgrid">
+  <button data-panel="cv"><i>📄</i>Buat CV</button>
+  <button data-panel="interview"><i>🎤</i>Tips Interview</button>
+  <button data-panel="lapor"><i>🚨</i>Lapor Penipuan</button>
+  <button data-panel="kebutuhan"><i>🧰</i>Kebutuhan Kerja</button>
+ </div>
+</nav>
+<div id="panel" role="dialog" aria-modal="true"><div class="pin2">
+ <div class="pclose"><button id="pBack">← Kembali</button><b id="pTitle"></b></div>
+ <div id="pBody"></div>
+</div></div>
+<div id="cvPrint"></div>
+<footer>Dibuat oleh Syarip (@Syaripxyz) · Loker resmi, bersih tanpa scam</footer>
 <script>
-  if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+const CATS={it:["💻 IT & Teknologi","programmer",null],web3:["🌐 Web3 & Kripto","blockchain",null],
+dagang:["🛒 Dagang & Retail","sales",["f8fc2163-d996-b82f-a170-7c308957b440","Penjualan dan Pemasaran"]],
+cafe:["☕ Cafe & Resto","barista",null],gudang:["📦 Gudang & Logistik","gudang",["a874da33-386e-be80-d2f5-d2600b4b077f","Logistik"]],
+admin:["🏢 Admin & CS","admin",["35ccaa13-417a-6fed-4c06-9f251b80e325","Layanan Pelanggan"]],
+pabrik:["🏭 Pabrik & Produksi","operator produksi",["563989b6-27cd-2ded-68d0-5922156df1e3","Operator"]],
+driver:["🚗 Driver & Kurir","kurir",["a874da33-386e-be80-d2f5-d2600b4b077f","Logistik"]],
+kesehatan:["🏥 Kesehatan","perawat",null],
+pendidikan:["🎓 Pendidikan","guru",["5e54322d-323f-c431-27bf-f3d21e7b7b0e","Edukasi"]],
+semua:["🌈 Semua Bidang","",null]};
+const CITIES=["Jakarta","Depok","Bogor","Bekasi","Tangerang","Bandung","Surabaya","Semarang","Yogyakarta","Medan","Makassar","Semua Kota / Remote"];
+const slug=s=>encodeURIComponent(s.trim().toLowerCase().replace(/ /g,"-"));
+function links(cat,city){const[label,kw,func]=CATS[cat];let kh="https://karirhub.kemnaker.go.id/lowongan-dalam-negeri/lowongan";
+ if(func)kh+="?"+new URLSearchParams({"jobFunctions[0][id]":func[0],"jobFunctions[0][label]":func[1]});
+ const out=[["🏛️ Karirhub Kemnaker","Resmi pemerintah",kh]];
+ if(cat==="web3"){out.push(["🌐 Web3.career — Remote","Khusus Web3","https://web3.career/remote-jobs"],["⛓️ Web3.career — Blockchain","Khusus Web3","https://web3.career/blockchain-jobs"])}
+ let js=kw?`https://id.jobstreet.com/id/${slug(kw)}-jobs`:"https://id.jobstreet.com/id/jobs";
+ if(city&&!city.startsWith("Semua"))js+=`/in-${slug(city)}`;
+ const gl=new URLSearchParams({country:"ID"});if(kw)gl.set("keyword",kw);if(city&&!city.startsWith("Semua"))gl.set("locationName",city);
+ let words=kw;if(city&&!city.startsWith("Semua"))words=(words+" "+city).trim();
+ out.push(["🔎 JobStreet","Portal terpercaya",js],["🔎 Glints","Portal terpercaya","https://glints.com/id/opportunities/jobs/explore?"+gl],
+ ["🔎 Kalibrr","Portal terpercaya",words?`https://www.kalibrr.id/id-ID/home/te/${slug(words)}`:"https://www.kalibrr.id/id-ID/home"]);
+ return out}
+const chat=document.getElementById("chat"),tray=document.getElementById("tray");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let step=0;function progress(){step++;document.querySelectorAll(".seg i").forEach((e,i)=>e.style.width=i<Math.min(step,6)?"100%":"0")}
+function scroll(){requestAnimationFrame(()=>chat.scrollTo({top:chat.scrollHeight,behavior:reduced?"auto":"smooth"}))}
+const PERSONAS=[["S","Admin Lokerin","admin"],["R","Rina","pencari kerja"],["B","Pak Budi","pemberi kerja"]];
+let persona=0;
+function bubble(html,who="bot"){const row=document.createElement("div");row.className="row "+who;
+ if(["v4c","v4f"].includes(document.body.dataset.variant)&&who==="bot"){const p=document.body.dataset.variant==="v4f"?PERSONAS[0]:PERSONAS[persona++%3];
+  row.innerHTML=`<div class="avatar a${document.body.dataset.variant==="v4f"?0:persona%3}">${p[0]}</div><div class="msg"><div class="pname">${p[1]} <span>· ${p[2]}</span></div>${html}</div>`}
+ else if(document.body.dataset.variant==="v4b"&&who==="bot"){
+  row.innerHTML=`<div class="msg voice"><button class="play" aria-label="Putar suara">▶</button><div><div class="wave">${"<i></i>".repeat(18)}</div><div class="vtext">${html}</div></div></div>`;
+  const btn=row.querySelector(".play");btn.onclick=()=>{row.classList.toggle("playing");btn.textContent=row.classList.contains("playing")?"⏸":"▶";
+   if(row.classList.contains("playing")&&"speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(row.querySelector(".vtext").innerText);u.lang="id-ID";u.onend=()=>{row.classList.remove("playing");btn.textContent="▶"};speechSynthesis.speak(u)}
+   else if("speechSynthesis"in window)speechSynthesis.cancel()}}
+ else row.innerHTML=`<div class="msg">${html}</div>`;
+ chat.appendChild(row);scroll();return row}
+function bot(text){progress();return new Promise(res=>{
+ if(["v4d","v4f"].includes(document.body.dataset.variant)&&!reduced){const row=bubble('<span class="stream"></span>');const el=row.querySelector(".stream");
+  const words=text.split(" ");let i=0;const t=setInterval(()=>{el.textContent=words.slice(0,++i).join(" ");scroll();
+   if(i>=words.length){clearInterval(t);res()}},45);return}
+ if(reduced){bubble(text);res();return}
+ const t=bubble('<span class="typing"><i></i><i></i><i></i></span>');
+ setTimeout(()=>{t.remove();bubble(text);res()},520)})}
+function user(text){bubble(text.replace(/</g,"&lt;"),"user")}
+function choices(items,cb){tray.innerHTML="";const wrap=document.createElement("div");wrap.className="choices";
+ items.forEach(([label,val])=>{const b=document.createElement("button");b.textContent=label;
+  b.onclick=()=>{tray.innerHTML="";user(label);cb(val)};wrap.appendChild(b)});
+ tray.appendChild(wrap);scroll()}
+function askText(ph,cb,optional=false){tray.innerHTML=`<form class="composer"><input id="inp" placeholder="${ph}" autocomplete="off">
+ <button type="submit">Kirim</button>${optional?'<button type="button" id="skip">Lewati</button>':""}</form>`;
+ const inp=document.getElementById("inp");inp.focus();
+ tray.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();
+  if(!v&&!optional){inp.focus();return}tray.innerHTML="";user(v||"(dilewati)");cb(v)};
+ const sk=document.getElementById("skip");if(sk)sk.onclick=()=>{tray.innerHTML="";user("(dilewati)");cb("")}}
+async function cari(){await bot("Siap! Kamu mau cari loker bidang apa?");
+ choices(Object.entries(CATS).map(([k,v])=>[v[0],k]),async cat=>{
+  await bot("Di kota mana?");
+  choices(CITIES.map(c=>[c,c]),async city=>{
+   await bot(`Ini sumber resmi untuk <b>${CATS[cat][0]}</b> di <b>${city}</b>. Lamar selalu lewat situs resminya ya. Ingat: perusahaan asli tidak pernah minta bayaran.`);
+   const row=document.createElement("div");row.className="row bot";
+   row.innerHTML='<div class="cards">'+links(cat,city).map(([t,d,u])=>
+    `<a class="card" href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><em>Buka loker →</em></a>`).join("")+"</div>";
+   chat.appendChild(row);scroll();again()})})}
+const BAD=/biaya admin|transfer|deposit|bayar dulu|uang muka|admin fee|top ?up/i;
+async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker ditinjau admin dulu sebelum tayang di @lokerinid. Nama perusahaan/toko?");
+ askText("Nama perusahaan / toko",async v=>{d.perusahaan=v;await bot("Posisi yang dibuka?");
+ askText("Posisi",async v=>{d.posisi=v;await bot("Bidangnya?");
+ choices(Object.entries(CATS).map(([k,v])=>[v[0],k]),async cat=>{d.bidang=CATS[cat][0];await bot("Kotanya?");
+ choices(CITIES.map(c=>[c,c]),async city=>{d.kota=city;await bot("Gaji (boleh dilewati)?");
+ askText("Contoh: Rp3–4 jt/bulan",async v=>{d.gaji=v;await bot("Deskripsi singkat + syaratnya?");
+ askText("Deskripsi singkat",async v=>{d.deskripsi=v;await bot("Kontak pelamar (WhatsApp/email)?");
+ askText("Kontak",async v=>{d.kontak=v;
+  const all=Object.values(d).join(" ");
+  if(BAD.test(all)){await bot("⚠️ Maaf, loker yang meminta bayaran/transfer/biaya admin dari pelamar tidak bisa dipasang di Lokerin. Perbaiki dulu ya.");again();return}
+  const text=`PASANG LOKER LOKERIN\nPerusahaan: ${d.perusahaan}\nPosisi: ${d.posisi}\nBidang: ${d.bidang}\nKota: ${d.kota}\nGaji: ${d.gaji||"-"}\nDeskripsi: ${d.deskripsi}\nKontak: ${d.kontak}\n\nSaya setuju loker ditinjau admin dan tidak meminta bayaran dari pelamar.`;
+  await bot("Ringkasan lokermu:<br><pre>"+text.replace(/</g,"&lt;")+"</pre>Kirim ke bot untuk ditinjau admin. Gratis, dan loker yang minta bayaran dari pelamar akan ditolak.");
+  const row=document.createElement("div");row.className="row bot";
+  row.innerHTML=`<div class="cards"><a class="card" href="https://t.me/LalaGG_bot?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><b>📨 Kirim ke Bot Lokerin</b><span>Ditinjau admin dulu</span><em>Kirim →</em></a>
+  <button class="card" id="copy"><b>📋 Salin format</b><span>Kirim manual ke @Syaripxyz</span><em>Salin</em></button></div>`;
+  chat.appendChild(row);scroll();
+  row.querySelector("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(text);e.currentTarget.querySelector("em").textContent="Tersalin ✓"}catch(_){}};
+  again()})})})})})})})}
+async function again(){await bot("Mau lanjut apa lagi?");
+ choices([["🔍 Cari Loker lagi","cari"],["📢 Pasang Loker","pasang"],["📄 Buat CV","cv"],["🎤 Tips Interview","interview"],["🚨 Lapor Penipuan","lapor"],["🧰 Kebutuhan Kerja","kebutuhan"],["📤 Bagikan Lokerin","share"]],v=>{
+  if(v==="cari")cari();else if(v==="pasang")pasang();else if(v==="share")share();else{openPanel(v);again()}})}
+function share(){const u=location.href,t="Lokerin — Cari kerja, tanpa ribet. Loker resmi, bersih tanpa scam.";
+ if(navigator.share)navigator.share({title:"Lokerin",text:t,url:u}).catch(()=>{});
+ else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t),"_blank");again()}
+document.getElementById("shareBtn").onclick=share;
+(async()=>{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
+ await bot("Halo! Selamat datang di <b>Lokerin</b> 👋 Cari kerja, tanpa ribet — dari sumber resmi, bersih tanpa scam. Perusahaan asli tidak pernah minta bayaran dari pelamar.");
+ await bot("Kamu mau apa hari ini?");
+ choices([["🔍 Cari Loker","cari"],["📢 Pasang Loker (pemberi kerja)","pasang"]],v=>v==="cari"?cari():pasang())})();
 
-  // Kategori + keyword + jobFunction Karirhub — pola sama persis dengan bot responder.py
-  const CATEGORIES = {
-    it:         { label: "💻 IT & Teknologi",     keyword: "programmer",        func: null },
-    web3:       { label: "🌐 Web3 & Kripto",      keyword: "blockchain",        func: null },
-    dagang:     { label: "🛒 Dagang & Retail",    keyword: "sales",             func: ["f8fc2163-d996-b82f-a170-7c308957b440", "Penjualan dan Pemasaran"] },
-    cafe:       { label: "☕ Cafe & Resto",       keyword: "barista",           func: null },
-    gudang:     { label: "📦 Gudang & Logistik",  keyword: "gudang",            func: ["a874da33-386e-be80-d2f5-d2600b4b077f", "Logistik"] },
-    admin:      { label: "🏢 Admin & CS",         keyword: "admin",             func: ["35ccaa13-417a-6fed-4c06-9f251b80e325", "Layanan Pelanggan"] },
-    pabrik:     { label: "🏭 Pabrik & Produksi",  keyword: "operator produksi", func: ["563989b6-27cd-2ded-68d0-5922156df1e3", "Operator"] },
-    driver:     { label: "🚗 Driver & Kurir",     keyword: "kurir",             func: ["a874da33-386e-be80-d2f5-d2600b4b077f", "Logistik"] },
-    kesehatan:  { label: "🏥 Kesehatan",          keyword: "perawat",           func: null },
-    pendidikan: { label: "🎓 Pendidikan",         keyword: "guru",              func: ["5e54322d-323f-c431-27bf-f3d21e7b7b0e", "Edukasi"] },
-    semua:      { label: "🌈 Semua Bidang",       keyword: "",                  func: null }
-  };
-  const CITIES = ["Jakarta","Depok","Bogor","Bekasi","Tangerang","Bandung",
-                  "Surabaya","Semarang","Yogyakarta","Medan","Makassar","Semua Kota / Remote"];
-  const KARIRHUB_LIST = "https://karirhub.kemnaker.go.id/lowongan-dalam-negeri/lowongan";
-  const BOT_URL = "https://t.me/LalaGG_bot";
+/* === Menu bawah: CV, Interview, Laporan, Kebutuhan (semua lokal) === */
+const panel=document.getElementById("panel"),pBody=document.getElementById("pBody"),pTitle=document.getElementById("pTitle");
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const val=id=>document.getElementById(id).value.trim();
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn)btn.textContent="Tersalin ✓"}
+ catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");if(btn)btn.textContent="Tersalin ✓"}catch(e){}ta.remove()}}
+function openPanel(name){
+ const T={cv:"📄 Buat CV",interview:"🎤 Tips Interview",lapor:"🚨 Lapor Penipuan",kebutuhan:"🧰 Kebutuhan Kerja"};
+ pTitle.textContent=T[name];pBody.innerHTML=PANELS[name]();panel.classList.add("open");panel.scrollTop=0;
+ if(PANELS[name+"_init"])PANELS[name+"_init"]();
+}
+document.querySelectorAll("#menu [data-panel]").forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));
+document.getElementById("pBack").onclick=()=>panel.classList.remove("open");
 
-  let kategoriPilih = null, kotaPilih = null;
+const PANELS={
+cv:()=>`
+ <p>Isi data di bawah, CV rapi langsung jadi. <b>Semua diproses lokal di HP kamu</b> — tidak dikirim ke server mana pun.</p>
+ <div class="fld"><label>Nama lengkap *</label><input id="cvNama" placeholder="Contoh: Budi Santoso"></div>
+ <div class="fld"><label>Posisi yang diinginkan *</label><input id="cvPosisi" placeholder="Contoh: Admin Gudang"></div>
+ <div class="fld"><label>Kota domisili</label><input id="cvKota" placeholder="Contoh: Depok"></div>
+ <div class="fld"><label>Kontak (WhatsApp / email) *</label><input id="cvKontak" placeholder="Contoh: 08xxxxxxxxxx"></div>
+ <div class="fld"><label>Pendidikan terakhir</label><input id="cvEdu" placeholder="Contoh: SMK Akuntansi, 2022"></div>
+ <div class="fld"><label>Pengalaman kerja</label><textarea id="cvExp" placeholder="Satu baris per pengalaman. Contoh:&#10;Staff Gudang — PT Maju (2023–sekarang): input stok, packing"></textarea></div>
+ <div class="fld"><label>Keahlian</label><textarea id="cvSkill" placeholder="Contoh: Microsoft Excel, input data, komunikasi pelanggan"></textarea></div>
+ <button class="pbtn" id="cvBuat">✨ Buat CV Saya</button>
+ <div class="out" id="cvOut"></div>
+ <div id="cvActions" style="display:none">
+  <button class="pbtn" id="cvCopy">📋 Salin CV</button>
+  <button class="pbtn alt" id="cvDl">⬇️ Unduh CV (.txt)</button>
+  <button class="pbtn alt" id="cvPrintBtn">🖨️ Cetak / Simpan PDF</button>
+ </div>
+ <div class="note">💡 Tips: tulis pengalaman dengan hasil nyata (angka kalau ada), sesuaikan keahlian dengan posisi yang dilamar, dan pastikan nomor WhatsApp aktif.</div>`,
+cv_init:()=>{
+ let cvText="";
+ document.getElementById("cvBuat").onclick=()=>{
+  const nama=val("cvNama"),posisi=val("cvPosisi"),kontak=val("cvKontak");
+  if(!nama||!posisi||!kontak){alert("Nama, posisi, dan kontak wajib diisi ya.");return}
+  const lines=[nama.toUpperCase(),posisi,"=".repeat(Math.min(40,nama.length+8)),""];
+  lines.push("KONTAK",kontak+(val("cvKota")?" · "+val("cvKota"):""),"");
+  if(val("cvEdu"))lines.push("PENDIDIKAN",val("cvEdu"),"");
+  if(val("cvExp"))lines.push("PENGALAMAN KERJA",val("cvExp"),"");
+  if(val("cvSkill"))lines.push("KEAHLIAN",val("cvSkill"),"");
+  lines.push("—","CV dibuat dengan Lokerin · Cari kerja, tanpa ribet");
+  cvText=lines.join("\n");
+  const out=document.getElementById("cvOut");out.textContent=cvText;out.style.display="block";
+  document.getElementById("cvActions").style.display="block";
+  out.scrollIntoView({behavior:reduced?"auto":"smooth"});
+ };
+ document.getElementById("cvCopy").onclick=e=>copyText(cvText,e.currentTarget);
+ document.getElementById("cvDl").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([cvText],{type:"text/plain;charset=utf-8"}));
+  a.download="CV-"+(val("cvNama")||"Lokerin").replace(/\s+/g,"-")+".txt";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ document.getElementById("cvPrintBtn").onclick=()=>{
+  document.getElementById("cvPrint").textContent=cvText;window.print()};
+},
+interview:()=>`
+ <p>Panduan singkat biar interview kamu lancar dan meyakinkan.</p>
+ <h3>📌 Persiapan (H-1)</h3>
+ <ul>
+  <li>Cari tahu perusahaan: bergerak di bidang apa, produk/jasanya apa.</li>
+  <li>Baca lagi deskripsi lokernya, siapkan contoh pengalaman yang nyambung.</li>
+  <li>Siapkan dokumen: CV, KTP, ijazah, dan berkas yang diminta (asli + fotokopi).</li>
+  <li>Cek rute dan waktu tempuh. Target tiba 15 menit lebih awal.</li>
+  <li>Pakaian rapi dan sopan, sesuaikan dengan bidangnya.</li>
+ </ul>
+ <h3>💬 Pertanyaan umum + cara jawab</h3>
+ <ul>
+  <li><b>“Ceritakan tentang diri Anda.”</b> → Nama, latar belakang singkat, pengalaman relevan, lalu kenapa cocok untuk posisi ini. Maksimal 1–2 menit.</li>
+  <li><b>“Kenapa mau kerja di sini?”</b> → Sebut hal spesifik perusahaan/posisinya, bukan cuma “butuh kerja”.</li>
+  <li><b>“Apa kelebihan &amp; kekurangan Anda?”</b> → Kelebihan beri contoh nyata. Kekurangan pilih yang sedang kamu perbaiki, jelaskan caranya.</li>
+  <li><b>“Berapa gaji yang diharapkan?”</b> → Sebut kisaran wajar sesuai UMK kota dan pengalamanmu, tunjukkan fleksibel.</li>
+  <li><b>“Ada pertanyaan?”</b> → Selalu ada. Tanya soal tugas harian, tim, atau tahap seleksi berikutnya.</li>
+ </ul>
+ <h3>🚫 Yang harus dihindari</h3>
+ <ul>
+  <li>Datang terlambat tanpa kabar, main HP saat interview.</li>
+  <li>Menjelekkan perusahaan/atasan lama.</li>
+  <li>Berbohong soal pengalaman atau keahlian — biasanya ketahuan saat tes kerja.</li>
+  <li>Menjawab terlalu singkat (“iya/tidak” saja) atau berputar-putar.</li>
+ </ul>
+ <h3>✅ Checklist hari-H</h3>
+ <ul>
+  <li>☐ Dokumen lengkap &nbsp; ☐ CV tercetak &nbsp; ☐ Pakaian rapi</li>
+  <li>☐ Berangkat lebih awal &nbsp; ☐ HP mode senyap &nbsp; ☐ Senyum + kontak mata</li>
+  <li>☐ Ucapkan terima kasih di akhir, tanyakan kabar hasil seleksi.</li>
+ </ul>
+ <div class="warnbox">⚠️ Interview resmi <b>tidak pernah</b> meminta bayaran, deposit, atau transfer apa pun. Kalau diminta, itu penipuan — laporkan lewat menu 🚨 Lapor Penipuan.</div>`,
+lapor:()=>`
+ <p>Bantu jaga Lokerin tetap bersih. Kenali dulu ciri loker penipuan:</p>
+ <ul>
+  <li>Meminta <b>biaya admin, deposit, transfer, atau top-up</b> sebelum kerja.</li>
+  <li>Gaji tidak masuk akal untuk kerja ringan, tanpa seleksi jelas.</li>
+  <li>Kontak hanya nomor pribadi, nama perusahaan tidak bisa diverifikasi.</li>
+  <li>Meminta foto KTP/KK/selfie pegang KTP di awal tanpa proses resmi.</li>
+  <li>Mendesak buru-buru: “kuota habis hari ini, transfer sekarang”.</li>
+ </ul>
+ <h3>📝 Buat laporan</h3>
+ <div class="fld"><label>Nama perusahaan / akun penipu *</label><input id="lpNama" placeholder="Contoh: PT Contoh / @akunpenipu"></div>
+ <div class="fld"><label>Link loker / nomor kontaknya</label><input id="lpLink" placeholder="Tempel link atau nomor WhatsApp-nya"></div>
+ <div class="fld"><label>Kronologi *</label><textarea id="lpKron" placeholder="Ceritakan singkat: diminta bayar berapa, lewat apa, kapan"></textarea></div>
+ <button class="pbtn" id="lpBuat">🚨 Buat Teks Laporan</button>
+ <div class="out" id="lpOut"></div>
+ <div id="lpActions" style="display:none">
+  <a class="pbtn" id="lpKirim" target="_blank" rel="noopener">📨 Kirim ke Admin @Syaripxyz</a>
+  <button class="pbtn alt" id="lpCopy">📋 Salin Laporan</button>
+ </div>
+ <div class="note">Laporanmu ditinjau admin. Loker terbukti scam akan ditolak/dihapus dan akunnya diblokir dari Lokerin.</div>`,
+lapor_init:()=>{
+ let teks="";
+ document.getElementById("lpBuat").onclick=()=>{
+  if(!val("lpNama")||!val("lpKron")){alert("Nama perusahaan/akun dan kronologi wajib diisi ya.");return}
+  teks="🚨 LAPORAN LOKER PENIPUAN — Lokerin\nPerusahaan/Akun: "+val("lpNama")+
+   "\nLink/Nomor: "+(val("lpLink")||"-")+"\nKronologi: "+val("lpKron")+
+   "\n\nMohon ditinjau admin. Terima kasih.";
+  const out=document.getElementById("lpOut");out.textContent=teks;out.style.display="block";
+  document.getElementById("lpActions").style.display="block";
+  document.getElementById("lpKirim").href="https://t.me/Syaripxyz?text="+encodeURIComponent(teks);
+  out.scrollIntoView({behavior:reduced?"auto":"smooth"});
+ };
+ document.getElementById("lpCopy").onclick=e=>copyText(teks,e.currentTarget);
+},
+kebutuhan:()=>`
+ <h3>✉️ Contoh Surat Lamaran</h3>
+ <p>Isi data ini, surat lamaran rapi langsung jadi dan bisa disalin. Semua lokal di HP kamu.</p>
+ <div class="fld"><label>Nama lengkap *</label><input id="slNama" placeholder="Nama kamu"></div>
+ <div class="fld"><label>Posisi yang dilamar *</label><input id="slPosisi" placeholder="Contoh: Staff Admin"></div>
+ <div class="fld"><label>Nama perusahaan *</label><input id="slPT" placeholder="Contoh: PT Maju Bersama"></div>
+ <div class="fld"><label>Kota &amp; tanggal</label><input id="slKota" placeholder="Contoh: Depok, 12 Desember 2026"></div>
+ <div class="fld"><label>Pengalaman/keahlian singkat</label><textarea id="slExp" placeholder="Contoh: berpengalaman 1 tahun input data dan melayani pelanggan"></textarea></div>
+ <button class="pbtn" id="slBuat">✨ Buat Surat Lamaran</button>
+ <div class="out" id="slOut"></div>
+ <button class="pbtn alt" id="slCopy" style="display:none">📋 Salin Surat Lamaran</button>
 
-  const slug = t => encodeURIComponent(t.trim().toLowerCase().replace(/ /g, "-"));
-  const semuaKota = c => !c || c.startsWith("Semua");
+ <h3>💰 Soal Gaji &amp; UMR/UMK</h3>
+ <ul>
+  <li>Upah minimum ditetapkan per provinsi/kota (UMP/UMK) dan diperbarui tiap tahun — cek angka resmi terbaru kotamu di situs Disnaker setempat atau Kemnaker.</li>
+  <li>Saat nego gaji, jadikan UMK kota tujuan sebagai patokan bawah, lalu sesuaikan dengan pengalaman dan beban kerja.</li>
+  <li>Pastikan jelas: gaji pokok, tunjangan, jam kerja/lembur, BPJS, dan masa percobaan — minta tertulis di kontrak.</li>
+  <li>Waspada loker bergaji jauh di atas wajar tanpa seleksi: ciri umum penipuan.</li>
+ </ul>
 
-  function karirhubUrl(key) {
-    const f = CATEGORIES[key].func;
-    if (!f) return KARIRHUB_LIST;
-    const q = new URLSearchParams({ "jobFunctions[0][id]": f[0], "jobFunctions[0][label]": f[1] });
-    return KARIRHUB_LIST + "?" + q.toString();
-  }
-  function jobstreetUrl(keyword, city) {
-    let base = keyword ? `https://id.jobstreet.com/id/${slug(keyword)}-jobs`
-                       : "https://id.jobstreet.com/id/jobs";
-    if (!semuaKota(city)) base += `/in-${slug(city)}`;
-    return base;
-  }
-  function glintsUrl(keyword, city) {
-    const p = new URLSearchParams({ country: "ID" });
-    if (keyword) p.set("keyword", keyword);
-    if (!semuaKota(city)) p.set("locationName", city);
-    return "https://glints.com/id/opportunities/jobs/explore?" + p.toString();
-  }
-  function kalibrrUrl(keyword, city) {
-    let words = keyword;
-    if (!semuaKota(city)) words = (words + " " + city).trim();
-    if (!words) return "https://www.kalibrr.id/id-ID/home";
-    return `https://www.kalibrr.id/id-ID/home/te/${slug(words)}`;
-  }
-  function searchLinks(key, city) {
-    const keyword = CATEGORIES[key].keyword;
-    const links = [{ label: "🏛️ Karirhub Kemnaker", sub: "Portal resmi pemerintah — sumber utama", url: karirhubUrl(key), utama: true }];
-    if (key === "web3") {
-      links.push({ label: "🌐 Web3.career — Remote", sub: "Loker Web3 remote global", url: "https://web3.career/remote-jobs" });
-      links.push({ label: "⛓️ Web3.career — Blockchain", sub: "Loker blockchain & kripto", url: "https://web3.career/blockchain-jobs" });
-    }
-    links.push({ label: "🔎 Cari juga di JobStreet", sub: "Sudah terfilter kategori + kota pilihanmu", url: jobstreetUrl(keyword, city) });
-    links.push({ label: "🔎 Cari juga di Glints", sub: "Sudah terfilter kategori + kota pilihanmu", url: glintsUrl(keyword, city) });
-    links.push({ label: "🔎 Cari juga di Kalibrr", sub: "Sudah terfilter kategori + kota pilihanmu", url: kalibrrUrl(keyword, city) });
-    return links;
-  }
-
-  function tampil(id) {
-    ["layar-kategori","layar-kota","layar-hasil"].forEach(s =>
-      document.getElementById(s).classList.toggle("sembunyi", s !== id));
-    window.scrollTo(0, 0);
-  }
-  function keKategori() { tampil("layar-kategori"); }
-  function keKota() { tampil("layar-kota"); }
-
-  const gridKategori = document.getElementById("grid-kategori");
-  Object.entries(CATEGORIES).forEach(([key, cat]) => {
-    const b = document.createElement("button");
-    b.textContent = cat.label;
-    b.onclick = () => { kategoriPilih = key; tampil("layar-kota"); };
-    gridKategori.appendChild(b);
-  });
-
-  const gridKota = document.getElementById("grid-kota");
-  CITIES.forEach(city => {
-    const b = document.createElement("button");
-    b.textContent = (city.startsWith("Semua") ? "🌏 " : "📍 ") + city;
-    b.onclick = () => { kotaPilih = city; tampilHasil(); };
-    gridKota.appendChild(b);
-  });
-
-  function tampilHasil() {
-    const cat = CATEGORIES[kategoriPilih];
-    document.getElementById("ringkas").textContent =
-      `${cat.label} • ${kotaPilih} — tombol di bawah membuka halaman resmi yang sudah terfilter. Ingat: perusahaan asli tidak pernah minta bayaran untuk melamar.`;
-    const daftar = document.getElementById("daftar-link");
-    daftar.innerHTML = "";
-    searchLinks(kategoriPilih, kotaPilih).forEach(l => {
-      const a = document.createElement("a");
-      a.className = "link-btn" + (l.utama ? " utama" : "");
-      a.href = l.url; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = "";
-      a.appendChild(document.createTextNode(l.label));
-      const s = document.createElement("small"); s.textContent = l.sub; a.appendChild(s);
-      daftar.appendChild(a);
-    });
-    const shareText = encodeURIComponent("Cari loker asli dari sumber resmi, gratis di Lokerin by Syarip 👇");
-    document.getElementById("tombol-bagikan").href =
-      `https://t.me/share/url?url=${encodeURIComponent(BOT_URL)}&text=${shareText}`;
-    tampil("layar-hasil");
-  }
-</script>
-</body>
-</html>
+ <h3>🗂️ Dokumen yang Perlu Disiapkan</h3>
+ <ul>
+  <li><b>KTP</b> — identitas utama, wajib hampir di semua lamaran.</li>
+  <li><b>KK (Kartu Keluarga)</b> — sering diminta saat pemberkasan.</li>
+  <li><b>Ijazah + transkrip</b> — bukti pendidikan terakhir.</li>
+  <li><b>SKCK</b> — dari kepolisian, untuk posisi yang mensyaratkan.</li>
+  <li><b>Kartu Kuning (AK-1)</b> — kartu pencari kerja dari Disnaker, gratis.</li>
+  <li><b>CV + pas foto</b> — buat CV-nya di menu 📄 Buat CV.</li>
+  <li><b>NPWP &amp; rekening bank</b> — biasanya diminta setelah diterima.</li>
+ </ul>
+ <div class="warnbox">⚠️ Jangan kirim foto KTP/KK ke kontak loker yang belum jelas resmi. Perusahaan asli meminta dokumen lewat proses seleksi yang jelas, dan <b>tidak pernah</b> meminta bayaran dari pelamar.</div>`,
+kebutuhan_init:()=>{
+ let teks="";
+ document.getElementById("slBuat").onclick=()=>{
+  if(!val("slNama")||!val("slPosisi")||!val("slPT")){alert("Nama, posisi, dan perusahaan wajib diisi ya.");return}
+  teks=(val("slKota")?val("slKota")+"\n\n":"")+
+   "Kepada Yth.\nHRD "+val("slPT")+"\nDi tempat\n\nDengan hormat,\n\n"+
+   "Saya yang bertanda tangan di bawah ini, "+val("slNama")+", bermaksud melamar posisi "+
+   val("slPosisi")+" di "+val("slPT")+"."+
+   (val("slExp")?" Saya "+val("slExp")+".":"")+
+   "\n\nSaya bersedia mengikuti seluruh tahapan seleksi dan dapat dihubungi untuk wawancara pada waktu yang Bapak/Ibu tentukan. Besar harapan saya untuk dapat bergabung dan berkontribusi di perusahaan Bapak/Ibu.\n\n"+
+   "Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.\n\nHormat saya,\n"+val("slNama");
+  const out=document.getElementById("slOut");out.textContent=teks;out.style.display="block";
+  document.getElementById("slCopy").style.display="block";
+  out.scrollIntoView({behavior:reduced?"auto":"smooth"});
+ };
+ document.getElementById("slCopy").onclick=e=>copyText(teks,e.currentTarget);
+}
+};
+</script></body></html>
