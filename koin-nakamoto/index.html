@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Koin Nakamoto</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--tg-theme-bg-color, #10131f);
+    color: var(--tg-theme-text-color, #f5f6fa);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 16px 32px;
+    user-select: none; -webkit-user-select: none;
+    overflow-x: hidden;
+  }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .sub { opacity: .65; font-size: 14px; margin-bottom: 18px; }
+  .stats { display:flex; gap:12px; margin-bottom: 8px; flex-wrap: wrap; justify-content:center; }
+  .stat {
+    background: var(--tg-theme-secondary-bg-color, #1c2133);
+    border-radius: 14px; padding: 10px 18px; text-align:center; min-width: 96px;
+  }
+  .stat .label { font-size: 12px; opacity:.65; }
+  .stat .value { font-size: 22px; font-weight: 700; }
+  .energy-wrap { width: min(340px, 90vw); margin: 14px 0 6px; }
+  .energy-label { display:flex; justify-content:space-between; font-size:13px; opacity:.85; margin-bottom:6px; }
+  .energy-bar { height: 14px; border-radius: 8px; background: var(--tg-theme-secondary-bg-color, #1c2133); overflow:hidden; }
+  .energy-fill { height:100%; width:100%; border-radius:8px; background: linear-gradient(90deg,#f5b301,#ffd34d); transition: width .25s ease; }
+  .coin-zone { position: relative; margin: 26px 0 10px; }
+  #coin {
+    width: min(230px, 62vw); height: min(230px, 62vw);
+    border-radius: 50%; border: none; cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #ffe27a, #f5b301 55%, #c98a00);
+    box-shadow: 0 12px 34px rgba(245,179,1,.35), inset 0 -10px 22px rgba(0,0,0,.25), inset 0 8px 16px rgba(255,255,255,.45);
+    font-size: 92px; line-height: 1;
+    display:flex; align-items:center; justify-content:center;
+    transition: transform .07s ease;
+    touch-action: manipulation;
+  }
+  #coin:active { transform: scale(.94); }
+  #coin:disabled { filter: grayscale(.7); opacity:.55; cursor: default; }
+  .float {
+    position:absolute; font-weight:800; font-size:24px; color:#ffd34d;
+    pointer-events:none; animation: rise .8s ease-out forwards;
+    text-shadow: 0 2px 8px rgba(0,0,0,.45);
+  }
+  @keyframes rise {
+    from { opacity:1; transform: translateY(0) scale(1); }
+    to   { opacity:0; transform: translateY(-90px) scale(1.25); }
+  }
+  .hint { font-size:14px; opacity:.7; min-height:20px; margin-bottom: 18px; text-align:center; }
+  .upgrades { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .upgrade {
+    background: var(--tg-theme-button-color, #2b6cb0);
+    color: var(--tg-theme-button-text-color, #fff);
+    border:none; border-radius:14px; padding:12px 16px; cursor:pointer;
+    font-size:15px; font-weight:600; text-align:center; min-width:150px;
+  }
+  .upgrade small { display:block; font-weight:400; opacity:.85; margin-top:2px; }
+  .upgrade:disabled { opacity:.45; cursor:default; }
+  .owned { font-size:13px; opacity:.75; margin-top:12px; text-align:center; }
+</style>
+</head>
+<body>
+  <h1>🪙 Koin Nakamoto</h1>
+  <div class="sub">Tap koinnya, kumpulin sebanyak-banyaknya!</div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">Koin</div><div class="value" id="coins">0</div></div>
+    <div class="stat"><div class="label">Level</div><div class="value" id="level">1</div></div>
+    <div class="stat"><div class="label">Per Tap</div><div class="value" id="perTap">+1</div></div>
+  </div>
+
+  <div class="energy-wrap">
+    <div class="energy-label"><span>⚡ Energi</span><span id="energyText">100/100</span></div>
+    <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+  </div>
+
+  <div class="coin-zone" id="coinZone">
+    <button id="coin" aria-label="Tap koin">🪙</button>
+  </div>
+  <div class="hint" id="hint">Tap koinnya!</div>
+
+  <div class="upgrades">
+    <button class="upgrade" id="buyTap">Upgrade Tap x2<small>Harga 50 koin</small></button>
+    <button class="upgrade" id="buyEnergy">Energi +50<small>Harga 75 koin</small></button>
+  </div>
+  <div class="owned" id="owned"></div>
+
+<script>
+(function () {
+  "use strict";
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+  var SAVE_KEY = "koin-nakamoto-v1";
+  var state = { coins: 0, energy: 100, maxEnergy: 100, tapPower: 1, tapUpgrades: 0, energyUpgrades: 0, lastSeen: Date.now() };
+  try {
+    var raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      for (var k in state) if (typeof saved[k] === "number") state[k] = saved[k];
+      // Energi regenerasi selama ditinggal: 1 per 3 detik.
+      var away = Math.floor((Date.now() - state.lastSeen) / 3000);
+      if (away > 0) state.energy = Math.min(state.maxEnergy, state.energy + away);
+    }
+  } catch (e) {}
+
+  var el = {};
+  ["coins","level","perTap","energyText","energyFill","coin","coinZone","hint","buyTap","buyEnergy","owned"]
+    .forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function level() { return Math.floor(state.coins / 100) + 1; }
+  function save() {
+    state.lastSeen = Date.now();
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function render() {
+    el.coins.textContent = state.coins;
+    el.level.textContent = level();
+    el.perTap.textContent = "+" + state.tapPower;
+    el.energyText.textContent = state.energy + "/" + state.maxEnergy;
+    el.energyFill.style.width = (state.maxEnergy ? (state.energy / state.maxEnergy * 100) : 0) + "%";
+    el.coin.disabled = state.energy <= 0;
+    el.hint.textContent = state.energy <= 0 ? "Energi habis, tunggu sebentar ya…" : "Tap koinnya!";
+    el.buyTap.disabled = state.coins < 50;
+    el.buyEnergy.disabled = state.coins < 75;
+    var parts = [];
+    if (state.tapUpgrades) parts.push("Tap x2 ×" + state.tapUpgrades);
+    if (state.energyUpgrades) parts.push("Energi +50 ×" + state.energyUpgrades);
+    el.owned.textContent = parts.length ? "Upgrade kamu: " + parts.join(" · ") : "";
+  }
+
+  function floatText(x, y, text) {
+    var s = document.createElement("span");
+    s.className = "float";
+    s.textContent = text;
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+    el.coinZone.appendChild(s);
+    setTimeout(function () { s.remove(); }, 850);
+  }
+
+  el.coin.addEventListener("pointerdown", function (ev) {
+    if (state.energy <= 0) return;
+    var before = level();
+    state.energy -= 1;
+    state.coins += state.tapPower;
+    var rect = el.coinZone.getBoundingClientRect();
+    floatText(ev.clientX - rect.left - 14, ev.clientY - rect.top - 14, "+" + state.tapPower);
+    if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} }
+    if (level() > before) {
+      el.hint.textContent = "🎉 Naik level " + level() + "!";
+      if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} }
+    }
+    save(); render();
+  });
+
+  el.buyTap.addEventListener("click", function () {
+    if (state.coins < 50) return;
+    state.coins -= 50;
+    state.tapPower *= 2;
+    state.tapUpgrades += 1;
+    save(); render();
+  });
+  el.buyEnergy.addEventListener("click", function () {
+    if (state.coins < 75) return;
+    state.coins -= 75;
+    state.maxEnergy += 50;
+    state.energy += 50;
+    state.energyUpgrades += 1;
+    save(); render();
+  });
+
+  setInterval(function () {
+    if (state.energy < state.maxEnergy) {
+      state.energy += 1;
+      save(); render();
+    }
+  }, 3000);
+
+  render();
+})();
+</script>
+</body>
+</html>
