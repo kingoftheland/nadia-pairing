@@ -173,7 +173,7 @@ async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker dit
   row.querySelector("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(text);e.currentTarget.querySelector("em").textContent="Tersalin ✓"}catch(_){}};
   again()})})})})})})})}
 async function again(){await bot("Mau lanjut apa lagi?");
- choices([["🔍 Cari Loker lagi","cari"],["📢 Pasang Loker","pasang"],["📄 Buat CV","cv"],["🎤 Tips Interview","interview"],["🚨 Lapor Penipuan","lapor"],["🧰 Kebutuhan Kerja","kebutuhan"],["📤 Bagikan Lokerin","share"]],v=>{
+ choices([["🔍 Cari Loker lagi","cari"],["📣 Pasang Lowongan","pasang"],["📄 Buat CV","cv"],["🎤 Tips Interview","interview"],["🚨 Lapor Penipuan","lapor"],["🧰 Kebutuhan Kerja","kebutuhan"],["📤 Bagikan Lokerin","share"]],v=>{
   if(v==="cari")cari();else if(v==="pasang")pasang();else if(v==="share")share();else{openPanel(v);again()}})}
 function share(){const u=location.href,t="Lokerin — Cari kerja, tanpa ribet. Loker resmi, bersih tanpa scam.";
  if(navigator.share)navigator.share({title:"Lokerin",text:t,url:u}).catch(()=>{});
@@ -182,7 +182,7 @@ document.getElementById("shareBtn").onclick=share;
 (async()=>{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
  await bot("Halo! Selamat datang di <b>Lokerin</b> 👋 Cari kerja, tanpa ribet — dari sumber resmi, bersih tanpa scam. Perusahaan asli tidak pernah minta bayaran dari pelamar.");
  await bot("Kamu mau apa hari ini?");
- choices([["🔍 Cari Loker","cari"],["📢 Pasang Loker (pemberi kerja)","pasang"]],v=>v==="cari"?cari():pasang())})();
+ choices([["🔍 Cari Loker","cari"],["📣 Pasang Lowongan (pemberi kerja)","pasang"]],v=>v==="cari"?cari():pasang())})();
 
 /* === Menu bawah: CV, Interview, Laporan, Kebutuhan (semua lokal) === */
 const panel=document.getElementById("panel"),pBody=document.getElementById("pBody"),pTitle=document.getElementById("pTitle");
