@@ -81,6 +81,7 @@ footer{text-align:center;font-size:12px;opacity:.6;padding:0 12px 8px}
   <button data-panel="kebutuhan"><i>🧰</i>Kebutuhan Kerja</button>
   <button data-panel="gaji"><i>🧮</i>Kalkulator Gaji</button>
   <button data-panel="umr"><i>📊</i>Info UMR</button>
+  <button onclick="window.open('https://t.me/Syaripxyz','_blank')"><i>👤</i>Hubungi Admin</button>
  </div>
 </nav>
 <div id="panel" role="dialog" aria-modal="true"><div class="pin2">
@@ -169,7 +170,7 @@ async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker dit
   const text=`PASANG LOKER LOKERIN\nPerusahaan: ${d.perusahaan}\nPosisi: ${d.posisi}\nBidang: ${d.bidang}\nKota: ${d.kota}\nGaji: ${d.gaji||"-"}\nDeskripsi: ${d.deskripsi}\nKontak: ${d.kontak}\n\nSaya setuju loker ditinjau admin dan tidak meminta bayaran dari pelamar.`;
   await bot("Ringkasan lokermu:<br><pre>"+text.replace(/</g,"&lt;")+"</pre>Kirim ke bot untuk ditinjau admin. Gratis, dan loker yang minta bayaran dari pelamar akan ditolak.");
   const row=document.createElement("div");row.className="row bot";
-  row.innerHTML=`<div class="cards"><a class="card" href="https://t.me/LalaGG_bot?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><b>📨 Kirim ke Bot Lokerin</b><span>Ditinjau admin dulu</span><em>Kirim →</em></a>
+  row.innerHTML=`<div class="cards"><a class="card" href="https://t.me/Syaripxyz?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><b>📨 Kirim ke Admin @Syaripxyz</b><span>Ditinjau admin dulu</span><em>Kirim →</em></a>
   <button class="card" id="copy"><b>📋 Salin format</b><span>Kirim manual ke @Syaripxyz</span><em>Salin</em></button></div>`;
   chat.appendChild(row);scroll();
   row.querySelector("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(text);e.currentTarget.querySelector("em").textContent="Tersalin ✓"}catch(_){}};
