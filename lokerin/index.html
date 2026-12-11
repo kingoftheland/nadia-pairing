@@ -81,7 +81,7 @@ footer{text-align:center;font-size:12px;opacity:.6;padding:0 12px 8px}
   <button data-panel="kebutuhan"><i>🧰</i>Kebutuhan Kerja</button>
   <button data-panel="gaji"><i>🧮</i>Kalkulator Gaji</button>
   <button data-panel="umr"><i>📊</i>Info UMR</button>
-  <button onclick="window.open('https://t.me/Syaripxyz','_blank')"><i>👤</i>Hubungi Admin</button>
+  <button data-panel="game"><i>🎮</i>Game</button>
  </div>
 </nav>
 <div id="panel" role="dialog" aria-modal="true"><div class="pin2">
@@ -170,13 +170,13 @@ async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker dit
   const text=`PASANG LOKER LOKERIN\nPerusahaan: ${d.perusahaan}\nPosisi: ${d.posisi}\nBidang: ${d.bidang}\nKota: ${d.kota}\nGaji: ${d.gaji||"-"}\nDeskripsi: ${d.deskripsi}\nKontak: ${d.kontak}\n\nSaya setuju loker ditinjau admin dan tidak meminta bayaran dari pelamar.`;
   await bot("Ringkasan lokermu:<br><pre>"+text.replace(/</g,"&lt;")+"</pre>Kirim ke bot untuk ditinjau admin. Gratis, dan loker yang minta bayaran dari pelamar akan ditolak.");
   const row=document.createElement("div");row.className="row bot";
-  row.innerHTML=`<div class="cards"><a class="card" href="https://t.me/Syaripxyz?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><b>📨 Kirim ke Admin @Syaripxyz</b><span>Ditinjau admin dulu</span><em>Kirim →</em></a>
+  row.innerHTML=`<div class="cards"><a class="card" href="https://t.me/LalaGG_bot?text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><b>📨 Kirim ke Bot Lokerin</b><span>Ditinjau admin dulu</span><em>Kirim →</em></a>
   <button class="card" id="copy"><b>📋 Salin format</b><span>Kirim manual ke @Syaripxyz</span><em>Salin</em></button></div>`;
   chat.appendChild(row);scroll();
   row.querySelector("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(text);e.currentTarget.querySelector("em").textContent="Tersalin ✓"}catch(_){}};
   again()})})})})})})})}
 async function again(){await bot("Mau lanjut apa lagi?");
- choices([["🔍 Cari Loker lagi","cari"],["📣 Pasang Lowongan","pasang"],["📄 Buat CV","cv"],["🎤 Tips Interview","interview"],["🚨 Lapor Penipuan","lapor"],["🧰 Kebutuhan Kerja","kebutuhan"],["🧮 Kalkulator Gaji","gaji"],["📊 Info UMR","umr"],["📤 Bagikan Lokerin","share"]],v=>{
+ choices([["🔍 Cari Loker lagi","cari"],["📣 Pasang Lowongan","pasang"],["📄 Buat CV","cv"],["🎤 Tips Interview","interview"],["🚨 Lapor Penipuan","lapor"],["🧰 Kebutuhan Kerja","kebutuhan"],["🧮 Kalkulator Gaji","gaji"],["📊 Info UMR","umr"],["🎮 Game","game"],["📤 Bagikan Lokerin","share"]],v=>{
   if(v==="cari")cari();else if(v==="pasang")pasang();else if(v==="share")share();else{openPanel(v);again()}})}
 function share(){const u=location.href,t="Lokerin — Cari kerja, tanpa ribet. Loker resmi, bersih tanpa scam.";
  if(navigator.share)navigator.share({title:"Lokerin",text:t,url:u}).catch(()=>{});
@@ -195,7 +195,7 @@ async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn
  catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
   try{document.execCommand("copy");if(btn)btn.textContent="Tersalin ✓"}catch(e){}ta.remove()}}
 function openPanel(name){
- const T={cv:"📄 Buat CV",interview:"🎤 Tips Interview",lapor:"🚨 Lapor Penipuan",kebutuhan:"🧰 Kebutuhan Kerja",gaji:"🧮 Kalkulator Gaji",umr:"📊 Info UMR 2026"};
+ const T={cv:"📄 Buat CV",interview:"🎤 Tips Interview",lapor:"🚨 Lapor Penipuan",kebutuhan:"🧰 Kebutuhan Kerja",gaji:"🧮 Kalkulator Gaji",umr:"📊 Info UMR 2026",game:"🎮 Game Lokerin"};
  pTitle.textContent=T[name];pBody.innerHTML=PANELS[name]();panel.classList.add("open");panel.scrollTop=0;
  if(PANELS[name+"_init"])PANELS[name+"_init"]();
 }
@@ -404,5 +404,315 @@ umr:()=>`
   <li>Waspada loker bergaji jauh di atas wajar tanpa seleksi: ciri umum penipuan.</li>
  </ul>`,
 
+game:()=>`<div id="gameRoot"></div>`,
+game_init:()=>{window.LokerinGames.mount(document.getElementById("gameRoot"))},
 };
-</script></body></html>
+</script>
+<style>
+.lg{font:inherit;color:inherit}
+.lg h3{margin:4px 0 8px}.lg p{font-size:14.5px;line-height:1.55}
+.lg .gmenu{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.lg .gmenu button,.lg .opt,.lg .gbtn{border:1.5px solid #cbd5e1;background:#fff;color:#111827;border-radius:14px;padding:12px 8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
+.lg .gmenu button i{display:block;font-size:24px;font-style:normal;margin-bottom:4px}
+.lg .gmenu button:active,.lg .opt:active,.lg .gbtn:active{transform:scale(.97)}
+.lg .opt{display:block;width:100%;text-align:left;margin:7px 0;font-weight:600}
+.lg .opt.ok{background:#dcfce7;border-color:#16a34a}.lg .opt.no{background:#fee2e2;border-color:#dc2626}
+.lg .gbtn{background:#2563eb;color:#fff;border-color:#2563eb;margin:8px 4px 0 0;padding:10px 16px}
+.lg .gbtn.alt{background:#fff;color:#2563eb}
+.lg .score{font-weight:800;margin:8px 0}
+.lg input.gin{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;margin:8px 0}
+.lg .board2048{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:320px;margin:10px auto;touch-action:none}
+.lg .tile{aspect-ratio:1;display:grid;place-items:center;border-radius:11px;background:#e2e8f0;font-weight:900;font-size:19px;color:#334155}
+.lg .tile.v2{background:#eff6ff}.lg .tile.v4{background:#dbeafe}.lg .tile.v8{background:#bfdbfe}
+.lg .tile.v16{background:#93c5fd;color:#fff}.lg .tile.v32{background:#60a5fa;color:#fff}
+.lg .tile.v64{background:#3b82f6;color:#fff}.lg .tile.v128{background:#2563eb;color:#fff;font-size:16px}
+.lg .tile.v256{background:#1d4ed8;color:#fff;font-size:16px}.lg .tile.v512{background:#f59e0b;color:#fff;font-size:16px}
+.lg .tile.v1024,.lg .tile.v2048{background:#d97706;color:#fff;font-size:14px}
+.lg .pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:8px 0}
+.lg .pad button{padding:11px 0;border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;font-size:17px;cursor:pointer}
+.lg .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:10px auto}
+.lg .mem button{aspect-ratio:1;font-size:26px;border-radius:13px;border:1.5px solid #cbd5e1;background:#2563eb;color:#fff;cursor:pointer}
+.lg .mem button.open{background:#fff;color:#111827}.lg .mem button.done{background:#dcfce7;border-color:#16a34a}
+.lg .ttt{display:grid;grid-template-columns:repeat(3,76px);gap:8px;justify-content:center;margin:12px 0}
+.lg .ttt button{height:76px;font-size:34px;font-weight:900;border-radius:15px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer;color:#1d4ed8}
+</style>
+<script>
+window.LokerinGames=(function(){
+"use strict";
+const KUIS=[["Perusahaan asli meminta biaya admin sebelum kamu diterima kerja. Itu tanda apa?", ["Normal, semua perusahaan begitu", "Penipuan, jangan transfer", "Harus dibayar biar cepat diterima", "Tanda perusahaan besar"], 1, "Perusahaan asli tidak pernah minta bayaran dari pelamar. Minta transfer = penipuan."], ["Dokumen apa yang paling utama disiapkan saat melamar kerja?", ["Foto liburan", "CV dan KTP", "Kartu kredit", "Buku tabungan"], 1, "CV + KTP adalah dasar lamaran. Jangan kirim foto KTP ke kontak tidak resmi."], ["Apa kepanjangan UMK?", ["Upah Minimum Kabupaten/Kota", "Uang Makan Karyawan", "Upah Maksimum Karyawan", "Uang Modal Kerja"], 0, "UMK = Upah Minimum Kabupaten/Kota, batas bawah gaji pekerja penuh waktu."], ["Saat interview, jawaban terbaik untuk 'Ceritakan tentang diri Anda' adalah?", ["Curhat masalah pribadi", "Ringkas: latar belakang, keahlian, kenapa cocok", "Diam saja", "Membaca CV kata per kata"], 1, "Jawab ringkas dan relevan dengan posisi yang dilamar."], ["Loker bergaji sangat besar, tanpa seleksi, langsung diterima via chat. Sikapmu?", ["Langsung kirim data pribadi", "Waspada, kemungkinan penipuan", "Transfer biaya adminnya", "Ajak teman ikut"], 1, "Gaji tidak wajar + tanpa seleksi adalah ciri umum loker palsu."], ["Apa itu THR?", ["Tunjangan Hari Raya", "Tabungan Hari Tua", "Tunjangan Harian Rutin", "Tambahan Hasil Rapat"], 0, "THR = Tunjangan Hari Raya, umumnya sebesar 1 bulan gaji setelah 12 bulan kerja."], ["BPJS Ketenagakerjaan JHT iuran karyawan sebesar berapa persen gaji?", ["1%", "2%", "5%", "10%"], 1, "JHT bagian karyawan 2%, perusahaan 3,7%."], ["Kalau diminta foto KTP oleh akun tidak resmi sebelum interview, sebaiknya?", ["Kirim saja", "Tolak, verifikasi dulu perusahaannya", "Kirim foto KK sekalian", "Kirim nomor rekening"], 1, "Data pribadi bisa disalahgunakan. Verifikasi perusahaan lewat kanal resmi."], ["Surat lamaran yang baik sebaiknya?", ["Sangat panjang 5 halaman", "Singkat, sopan, sesuai posisi", "Penuh emoji", "Tanpa nama pengirim"], 1, "Singkat, sopan, dan relevan lebih disukai perekrut."], ["Apa fungsi kartu kuning / AK-1 dari Disnaker?", ["Kartu diskon belanja", "Kartu tanda pencari kerja", "Kartu kredit", "Kartu parkir"], 1, "AK-1 adalah kartu tanda pencari kerja dari Dinas Ketenagakerjaan."], ["Datang interview sebaiknya berapa menit lebih awal?", ["Tepat waktu saja", "15 menit lebih awal", "1 jam lebih awal", "Telat 10 menit tidak apa-apa"], 1, "15 menit lebih awal menunjukkan disiplin tanpa berlebihan."], ["Gaji di bawah UMK untuk pekerja penuh waktu itu?", ["Boleh-boleh saja", "Melanggar aturan, pekerja berhak bertanya", "Wajib diterima", "Tanda perusahaan hemat"], 1, "Perusahaan wajib membayar minimal UMK. Kamu berhak bertanya ke perusahaan/Disnaker."], ["Apa yang sebaiknya ditanyakan di akhir interview?", ["Kapan saya bisa cuti panjang?", "Bagaimana langkah seleksi berikutnya?", "Berapa gaji bosnya?", "Boleh kerja sambil rebahan?"], 1, "Bertanya proses berikutnya menunjukkan keseriusan."], ["Karirhub adalah portal loker resmi milik siapa?", ["Kementerian Ketenagakerjaan", "Perusahaan swasta asing", "Media sosial", "Bank"], 0, "Karirhub dikelola Kemnaker, portal resmi pemerintah."], ["CV yang baik menonjolkan apa?", ["Semua riwayat hidup sejak kecil", "Pengalaman & keahlian yang relevan", "Hobi menonton film", "Foto selfie terbaik"], 1, "Fokus pada pengalaman dan keahlian yang nyambung dengan posisi."], ["Upah lembur dasar per jam dihitung dengan rumus?", ["Gaji dibagi 100", "1/173 gaji sebulan", "Gaji dibagi 30", "Sama dengan gaji sehari"], 1, "Upah sejam = 1/173 gaji sebulan; jam pertama lembur 1,5x, berikutnya 2x."], ["Akun loker meminta deposit untuk 'modal kerja' sebelum mulai. Itu?", ["Wajar untuk pemula", "Penipuan, jangan transfer", "Investasi yang bagus", "Syarat resmi pemerintah"], 1, "Deposit/modal dari pelamar adalah pola penipuan klasik."], ["Pakaian interview yang aman untuk kebanyakan posisi?", ["Kaos dan sandal", "Rapi dan sopan", "Piyama", "Kostum superhero"], 1, "Rapi dan sopan selalu aman."], ["Apa itu masa percobaan (probation)?", ["Masa kerja tanpa gaji", "Masa penilaian awal, tetap digaji", "Masa libur", "Masa pelatihan berbayar oleh karyawan"], 1, "Probation tetap digaji; maksimal umumnya 3 bulan."], ["Email lamaran sebaiknya memakai alamat?", ["Alamat alay penuh angka acak", "Alamat profesional dengan nama asli", "Alamat teman", "Tidak perlu email"], 1, "Email profesional memberi kesan serius."], ["SKCK diterbitkan oleh?", ["Kepolisian", "Sekolah", "Bank", "Kantor pos"], 0, "SKCK = Surat Keterangan Catatan Kepolisian."], ["Kalau lowongan hanya mencantumkan nomor WA pribadi tanpa nama perusahaan jelas, sikapmu?", ["Langsung percaya", "Verifikasi dulu, waspada penipuan", "Kirim uang tanda jadi", "Kirim foto KTP"], 1, "Identitas perusahaan yang kabur adalah tanda bahaya."], ["Negosiasi gaji sebaiknya berdasarkan apa?", ["Kebutuhan cicilan pribadi", "UMK, pengalaman, dan beban kerja", "Gaji teman di perusahaan lain saja", "Angka acak"], 1, "Jadikan UMK patokan bawah, sesuaikan pengalaman dan beban kerja."], ["Apa manfaat punya NPWP saat bekerja?", ["Syarat administrasi pajak penghasilan", "Buat diskon belanja", "Pengganti KTP", "Tidak ada manfaat"], 0, "NPWP dipakai untuk administrasi pajak penghasilan karyawan."], ["Interview lewat video call resmi biasanya?", ["Meminta kamu transfer dulu", "Gratis, terjadwal, dari akun perusahaan", "Lewat nomor tidak dikenal tengah malam", "Meminta kode OTP"], 1, "Interview resmi gratis dan terjadwal. Jangan pernah beri kode OTP ke siapa pun."], ["Kode OTP dari SMS/email boleh diberikan ke perekrut?", ["Boleh kalau dia sopan", "Tidak boleh ke siapa pun", "Boleh kalau gajinya besar", "Boleh lewat WA"], 1, "OTP adalah kunci akunmu. Perekrut asli tidak pernah memintanya."], ["Pengalaman kerja di CV sebaiknya ditulis dengan?", ["Cerita panjang tanpa hasil", "Posisi, perusahaan, tahun, pencapaian singkat", "Hanya nama perusahaan", "Dikosongkan saja"], 1, "Tulis posisi, perusahaan, periode, dan hasil kerja secara singkat."], ["Kalau sudah diterima kerja, hal penting yang harus jelas tertulis adalah?", ["Warna seragam saja", "Gaji, jam kerja, BPJS, dan masa percobaan di kontrak", "Nama kucing bos", "Menu kantin"], 1, "Kontrak harus jelas soal gaji, jam kerja, BPJS, dan probation."], ["Melamar banyak posisi sekaligus dengan CV yang sama persis itu?", ["Paling efektif", "Kurang baik, sesuaikan CV dengan posisi", "Dilarang hukum", "Wajib"], 1, "CV yang disesuaikan dengan posisi peluangnya lebih besar."], ["Sikap terbaik setelah interview selesai?", ["Menghilang", "Ucapkan terima kasih dan tunggu kabar dengan sopan", "Spam chat perekrut tiap jam", "Langsung minta gaji"], 1, "Terima kasih + sabar menunggu adalah sikap profesional."]],PROFESI=[["Barista", "Aku meracik kopi di cafe.", "Aku jago bikin latte art."], ["Kasir", "Aku melayani pembayaran di toko.", "Aku akrab dengan mesin EDC dan kembalian."], ["Kurir", "Aku mengantar paket ke rumahmu.", "Aku hafal jalan dan dikejar waktu."], ["Satpam", "Aku menjaga keamanan gedung.", "Aku patroli dan mencatat tamu."], ["Perawat", "Aku merawat pasien di rumah sakit.", "Aku membantu dokter dan memberi obat."], ["Guru", "Aku mengajar di kelas.", "Aku menyiapkan materi dan menilai tugas."], ["Programmer", "Aku menulis kode untuk aplikasi.", "Aku akrab dengan bug dan deadline."], ["Koki", "Aku memasak di dapur restoran.", "Aku mengatur rasa dan plating."], ["Supir", "Aku mengemudikan kendaraan untuk penumpang/barang.", "SIM adalah senjataku."], ["Admin", "Aku mengurus data dan dokumen kantor.", "Excel adalah teman setiaku."], ["Mekanik", "Aku memperbaiki kendaraan yang rusak.", "Aku akrab dengan kunci pas dan oli."], ["Petani", "Aku menanam dan memanen di sawah/ladang.", "Cuaca sangat menentukan hasil kerjaku."], ["Nelayan", "Aku menangkap ikan di laut.", "Aku berangkat sebelum subuh dengan perahu."], ["Tukang Las", "Aku menyambung besi dengan api.", "Percikan api adalah pemandangan harianku."], ["Apoteker", "Aku menyiapkan dan menjelaskan obat.", "Aku bekerja di apotek/rumah sakit."], ["Fotografer", "Aku mengabadikan momen dengan kamera.", "Aku mengatur cahaya dan sudut."], ["Desainer", "Aku membuat tampilan visual yang menarik.", "Aku akrab dengan warna dan tipografi."], ["Sales", "Aku menawarkan produk ke pelanggan.", "Target bulanan adalah tantanganku."], ["Petugas Gudang", "Aku mengatur stok dan packing barang.", "Aku cek barang masuk dan keluar."], ["Resepsionis", "Aku menyambut tamu di meja depan.", "Aku mengatur jadwal dan telepon masuk."]],SCAM=[["CONTOH: 'Dibutuhkan admin online, gaji Rp15jt/bulan, tanpa pengalaman, langsung diterima. Transfer biaya admin Rp250rb untuk aktivasi akun.'", true, "Gaji tidak wajar + tanpa seleksi + minta transfer = penipuan."], ["CONTOH: Lowongan kasir di situs resmi perusahaan, ada alamat toko jelas, lamar lewat formulir resmi, interview di toko.", false, "Identitas jelas, kanal resmi, tanpa pungutan = ciri loker asli."], ["CONTOH: 'Kerja like & subscribe dibayar Rp500rb/hari. Deposit dulu Rp100rb biar tugasnya terbuka.'", true, "Deposit untuk membuka tugas adalah pola penipuan."], ["CONTOH: Portal Karirhub Kemnaker menampilkan lowongan dengan nama perusahaan, kuota, dan batas lamar.", false, "Karirhub adalah portal resmi pemerintah."], ["CONTOH: Akun chat tidak dikenal menawarkan kerja, meminta foto KTP + kode OTP untuk 'verifikasi payroll'.", true, "OTP tidak boleh diberikan ke siapa pun. Ini pencurian akun."], ["CONTOH: Perusahaan mengundang interview terjadwal di kantornya, gratis, bawa CV dan ijazah fotokopi.", false, "Interview resmi gratis dan terjadwal di tempat jelas."], ["CONTOH: 'PT Maju (nama berubah-ubah) butuh staff, gaji 3x UMK, cukup chat WA, bayar seragam Rp300rb dulu.'", true, "Bayar seragam di muka + gaji tidak wajar = penipuan."], ["CONTOH: Lowongan di JobStreet dari perusahaan terverifikasi, deskripsi dan syarat jelas, lamar lewat portal.", false, "Portal terpercaya + perusahaan terverifikasi + tanpa pungutan."], ["CONTOH: 'Selamat Anda terpilih! Klaim pekerjaan impian dengan membayar biaya pelatihan Rp1jt hari ini juga.'", true, "Tekanan waktu + biaya pelatihan di muka = penipuan."], ["CONTOH: Toko cafe memasang poster lowongan di etalase, kontak pemilik jelas, interview langsung di cafe.", false, "Lokasi fisik jelas dan proses langsung = wajar untuk UMKM."]];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("lokerin-game-"+k));return v==null?d:v}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("lokerin-game-"+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function mount(el){
+ el.innerHTML='<div class="lg" id="lgRoot"></div>';
+ const root=el.querySelector("#lgRoot");
+ function menu(){
+  const skor=store.get("skor",{});
+  root.innerHTML='<h3>🎮 Game Lokerin</h3><p>Main sambil belajar soal kerja & anti-penipuan. Skor tersimpan di HP kamu, tanpa hadiah uang/token.</p>'
+  +'<div class="gmenu">'
+  +'<button data-g="harian"><i>📅</i>Kuis Harian</button>'
+  +'<button data-g="tebak"><i>🔤</i>Tebak Kata Profesi</button>'
+  +'<button data-g="duel"><i>⚔️</i>Duel Trivia Kerja</button>'
+  +'<button data-g="scam"><i>🕵️</i>Cek Scam atau Asli</button>'
+  +'<button data-g="santai"><i>🧩</i>Mini Game Santai</button>'
+  +'<button data-g="skor"><i>⭐</i>Skor Saya</button></div>'
+  +'<p class="score">⭐ Total skor: '+Object.values(skor).reduce((a,b)=>a+b,0)+'</p>'
+  +'<p>👤 Butuh bantuan? <a href="https://t.me/Syaripxyz" target="_blank" rel="noopener">Hubungi Admin @Syaripxyz</a><br><small>Dibuat oleh Syarip (@Syaripxyz)</small></p>';
+  root.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>G[b.dataset.g]());
+ }
+ function back(){return '<button class="gbtn alt" id="lgBack">🎮 Menu Game</button>'}
+ function wireBack(){const b=root.querySelector("#lgBack");if(b)b.onclick=menu}
+ function addSkor(g,p){const s=store.get("skor",{});s[g]=(s[g]||0)+p;store.set("skor",s);return s[g]}
+ function soalHTML(judul,q,opts,cb){
+  root.innerHTML='<h3>'+judul+'</h3><p><b>'+esc(q)+'</b></p>'
+   +opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")
+   +'<div id="lgFb"></div>';
+  root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>cb(+b.dataset.i,b));
+ }
+ const G={
+ harian(){
+  const now=new Date(),today=now.toDateString();
+  const idx=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%KUIS.length;
+  const st=store.get("harian",{});
+  if(st.tanggal===today){
+   root.innerHTML='<h3>📅 Kuis Harian</h3><p>Sudah kamu jawab hari ini: <b>'+(st.benar?"✅ Benar":"❌ Belum tepat")+'</b></p>'
+   +'<p class="score">🔥 Streak: '+st.streak+' hari · ⭐ Skor: '+(store.get("skor",{}).harian||0)+'</p><p>Soal baru besok ya!</p>'+back();
+   wireBack();return;
+  }
+  const [q,opts,benar,jelas]=KUIS[idx];
+  soalHTML('📅 Kuis Harian · 🔥 streak '+(st.streak||0),q,opts,(i,btn)=>{
+   root.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+   const ok=i===benar;btn.classList.add(ok?"ok":"no");
+   root.querySelectorAll(".opt")[benar].classList.add("ok");
+   const kemarin=new Date(now-864e5).toDateString();
+   const streak=ok?(st.tanggal===kemarin?(st.streak||0)+1:1):0;
+   store.set("harian",{tanggal:today,benar:ok,streak});
+   const total=ok?addSkor("harian",10):(store.get("skor",{}).harian||0);
+   root.querySelector("#lgFb").innerHTML='<p>'+(ok?"✅ <b>Benar! +10 poin</b>":"❌ <b>Belum tepat.</b>")+'<br>'+esc(jelas)
+    +'</p><p class="score">🔥 Streak: '+streak+' hari · ⭐ Skor: '+total+'</p>'+back();
+   wireBack();
+  });
+ },
+ tebak(){
+  const [nama,h1,h2]=PROFESI[Math.floor(Math.random()*PROFESI.length)];
+  let sisa=3;
+  root.innerHTML='<h3>🔤 Tebak Kata Profesi</h3><p>Petunjuk: <i>'+esc(h1)+'</i></p>'
+   +'<input class="gin" id="lgIn" placeholder="Profesi apa aku?" autocomplete="off">'
+   +'<button class="gbtn" id="lgGo">Tebak</button>'+back()+'<div id="lgFb"></div>';
+  wireBack();
+  const inp=root.querySelector("#lgIn");inp.focus();
+  function go(){
+   const v=inp.value.trim();if(!v)return;
+   if(v.toLowerCase()===nama.toLowerCase()){
+    const poin=sisa*10,total=addSkor("tebak",poin);
+    root.querySelector("#lgFb").innerHTML='<p>🎉 <b>Benar! Aku adalah '+esc(nama)+'.</b> +'+poin+' poin</p><p class="score">⭐ Total: '+total+'</p><button class="gbtn" id="lgAgain">Main Lagi</button>';
+    root.querySelector("#lgAgain").onclick=()=>G.tebak();inp.disabled=true;return;
+   }
+   sisa--;
+   root.querySelector("#lgFb").innerHTML=sisa<=0
+    ?'<p>😅 Kesempatan habis. Jawabannya: <b>'+esc(nama)+'</b>.</p><button class="gbtn" id="lgAgain">Coba Lagi</button>'
+    :'<p>❌ Belum tepat, sisa '+sisa+' kesempatan.<br>Petunjuk tambahan: <i>'+esc(h2)+'</i></p>';
+   if(sisa<=0){inp.disabled=true;root.querySelector("#lgAgain").onclick=()=>G.tebak()}
+   inp.value="";inp.focus();
+  }
+  root.querySelector("#lgGo").onclick=go;
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+ },
+ duel(){
+  const urutan=shuffle(KUIS.map((_,i)=>i)).slice(0,10);
+  let pos=0,poin=0,benarN=0,mulai=Date.now();
+  function soal(){
+   const [q,opts,benar,jelas]=KUIS[urutan[pos]];mulai=Date.now();
+   soalHTML('⚔️ Duel Trivia · soal '+(pos+1)+'/10 · poin '+poin,q,opts,(i,btn)=>{
+    root.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    const ok=i===benar;btn.classList.add(ok?"ok":"no");
+    root.querySelectorAll(".opt")[benar].classList.add("ok");
+    let dapat=0;
+    if(ok){const d=(Date.now()-mulai)/1000;dapat=10+(d<=10?5:d<=20?2:0);poin+=dapat;benarN++}
+    pos++;
+    root.querySelector("#lgFb").innerHTML='<p>'+(ok?"✅ Benar! +"+dapat+" poin":"❌ Salah.")+'<br><i>'+esc(jelas)+'</i></p>'
+     +(pos>=10?'<p class="score">⚔️ Selesai! Benar '+benarN+'/10 · poin '+poin+' · '+(poin>=120?"🏆 Master Trivia Kerja":poin>=90?"🥇 Ahli Loker":poin>=60?"🥈 Pencari Kerja Tangguh":poin>=30?"🥉 Pemula Berani":"🌱 Baru Mulai")+'<br>⭐ Total skor duel: '+addSkor("duel",poin)+'</p><button class="gbtn" id="lgAgain">Duel Lagi</button>'+back()
+              :'<button class="gbtn" id="lgNext">Soal Berikutnya</button>');
+    const n=root.querySelector("#lgNext");if(n)n.onclick=soal;
+    const a=root.querySelector("#lgAgain");if(a)a.onclick=()=>G.duel();
+    wireBack();
+   });
+  }
+  soal();
+ },
+ scam(){
+  const urutan=shuffle(SCAM.map((_,i)=>i));
+  let pos=0,benarN=0;
+  function soal(){
+   const [teks,isScam,jelas]=SCAM[urutan[pos]];
+   root.innerHTML='<h3>🕵️ Cek Scam atau Asli · '+(pos+1)+'/'+SCAM.length+'</h3><p>'+esc(teks)+'</p>'
+    +'<button class="opt" data-v="1">🚨 Scam</button><button class="opt" data-v="0">✅ Asli</button><div id="lgFb"></div>';
+   root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    root.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+    const ok=(+b.dataset.v===1)===isScam;b.classList.add(ok?"ok":"no");
+    if(ok){benarN++;addSkor("scam",10)}
+    pos++;
+    root.querySelector("#lgFb").innerHTML='<p>'+(ok?"✅ Tepat! +10 poin":"❌ Kurang tepat.")+'<br><i>'+esc(jelas)+'</i></p>'
+     +(pos>=SCAM.length?'<p class="score">🕵️ Selesai! Tepat '+benarN+'/'+SCAM.length+' · ⭐ Total: '+(store.get("skor",{}).scam||0)+'</p><p>Ingat: perusahaan asli tidak pernah minta bayaran. 🛡️</p><button class="gbtn" id="lgAgain">Main Lagi</button>'+back()
+                        :'<button class="gbtn" id="lgNext">Berikutnya</button>');
+    const n=root.querySelector("#lgNext");if(n)n.onclick=soal;
+    const a=root.querySelector("#lgAgain");if(a)a.onclick=()=>G.scam();
+    wireBack();
+   });
+  }
+  soal();
+ },
+ santai(){
+  root.innerHTML='<h3>🧩 Mini Game Santai</h3><div class="gmenu">'
+   +'<button data-s="g2048"><i>🔢</i>2048</button>'
+   +'<button data-s="mem"><i>🃏</i>Memori Pasangan</button>'
+   +'<button data-s="ttt"><i>❌</i>Tic-Tac-Toe</button></div>'+back();
+  wireBack();
+  root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>S[b.dataset.s]());
+ },
+ skor(){
+  const s=store.get("skor",{}),h=store.get("harian",{});
+  root.innerHTML='<h3>⭐ Skor Saya</h3><p>'
+   +'📅 Kuis Harian: '+(s.harian||0)+' (🔥 streak '+(h.streak||0)+' hari)<br>'
+   +'🔤 Tebak Kata: '+(s.tebak||0)+'<br>⚔️ Duel Trivia: '+(s.duel||0)+'<br>'
+   +'🕵️ Cek Scam: '+(s.scam||0)+'<br>🧩 Mini Game: '+(s.santai||0)+'</p>'
+   +'<p class="score">Total: '+Object.values(s).reduce((a,b)=>a+b,0)+'</p>'+back();
+  wireBack();
+ }
+ };
+ const S={
+ g2048(){
+  let g=Array(16).fill(0),skor=0,over=false;
+  const kosong=()=>g.map((v,i)=>v?null:i).filter(v=>v!==null);
+  function spawn(){const k=kosong();if(k.length)g[k[Math.floor(Math.random()*k.length)]]=Math.random()<0.9?2:4}
+  spawn();spawn();
+  function draw(msg){
+   root.innerHTML='<h3>🔢 2048</h3><p class="score">Skor: '+skor+' · Terbaik: '+store.get("best2048",0)+'</p>'
+    +'<div class="board2048" id="lgB">'+g.map(v=>'<div class="tile'+(v?" v"+v:"")+'">'+(v||"")+'</div>').join("")+'</div>'
+    +(msg?'<p>'+msg+'</p>':"")
+    +'<div class="pad"><span></span><button data-d="up">⬆️</button><span></span>'
+    +'<button data-d="left">⬅️</button><button data-d="down">⬇️</button><button data-d="right">➡️</button></div>'
+    +'<p><small>Geser di papan, tombol panah, atau keyboard.</small></p>'
+    +'<button class="gbtn" id="lgAgain">Ulang</button><button class="gbtn alt" id="lgSantai">🧩 Mini Game</button>'+back();
+   wireBack();
+   root.querySelector("#lgAgain").onclick=()=>S.g2048();
+   root.querySelector("#lgSantai").onclick=()=>G.santai();
+   root.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>move(b.dataset.d));
+   let sx=0,sy=0;const bd=root.querySelector("#lgB");
+   bd.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+   bd.addEventListener("touchend",e=>{
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+    move(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
+   },{passive:true});
+  }
+  function geserBaris(row){
+   let a=row.filter(v=>v),out=[];
+   for(let i=0;i<a.length;i++){
+    if(a[i]===a[i+1]){out.push(a[i]*2);skor+=a[i]*2;i++}else out.push(a[i]);
+   }
+   while(out.length<4)out.push(0);return out;
+  }
+  function move(dir){
+   if(over)return;
+   const lama=g.slice();let ng=Array(16).fill(0);
+   for(let r=0;r<4;r++){
+    let idx;
+    if(dir==="left")idx=[0,1,2,3].map(c=>r*4+c);
+    else if(dir==="right")idx=[3,2,1,0].map(c=>r*4+c);
+    else if(dir==="up")idx=[0,1,2,3].map(rr=>rr*4+r);
+    else idx=[3,2,1,0].map(rr=>rr*4+r);
+    const hasil=geserBaris(idx.map(i=>g[i]));
+    idx.forEach((ii,j)=>ng[ii]=hasil[j]);
+   }
+   if(ng.join()===lama.join())return;
+   g=ng;spawn();
+   if(skor>store.get("best2048",0))store.set("best2048",skor);
+   let msg="";
+   if(g.includes(2048)){msg="🎉 Kamu mencapai 2048!";addSkor("santai",50)}
+   else if(!kosong().length){
+    let bisa=false;
+    for(let i=0;i<16;i++){if((i%4<3&&g[i]===g[i+1])||(i<12&&g[i]===g[i+4]))bisa=true}
+    if(!bisa){over=true;msg="😅 Papan penuh. Skor akhir "+skor+".";addSkor("santai",Math.floor(skor/100))}
+   }
+   draw(msg);
+  }
+  draw("");
+  root.tabIndex=0;
+  root.onkeydown=e=>{
+   const m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"}[e.key];
+   if(m){e.preventDefault();move(m)}
+  };
+ },
+ mem(){
+  const ikon=["📄","💼","📍","☕","💻","📦","🎤","🧮"];
+  const kartu=shuffle(ikon.concat(ikon));
+  let terbuka=[],selesai=0,langkah=0,kunci=false;
+  root.innerHTML='<h3>🃏 Memori Pasangan</h3><p class="score" id="lgInfo">Langkah: 0 · Pasangan: 0/8</p>'
+   +'<div class="mem">'+kartu.map((v,i)=>'<button data-i="'+i+'">?</button>').join("")+'</div><div id="lgFb"></div>'
+   +'<button class="gbtn" id="lgAgain">Ulang</button><button class="gbtn alt" id="lgSantai">🧩 Mini Game</button>'+back();
+  wireBack();
+  root.querySelector("#lgAgain").onclick=()=>S.mem();
+  root.querySelector("#lgSantai").onclick=()=>G.santai();
+  root.querySelectorAll(".mem button").forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.i;
+   if(kunci||b.classList.contains("open")||b.classList.contains("done"))return;
+   b.textContent=kartu[i];b.classList.add("open");terbuka.push(b);
+   if(terbuka.length<2)return;
+   langkah++;
+   const [a,c]=terbuka;terbuka=[];
+   if(kartu[+a.dataset.i]===kartu[+c.dataset.i]){
+    a.classList.add("done");c.classList.add("done");selesai++;
+    if(selesai===8){
+     const poin=Math.max(10,80-langkah*2);addSkor("santai",poin);
+     root.querySelector("#lgFb").innerHTML='<p>🎉 <b>Semua pasangan ketemu dalam '+langkah+' langkah!</b> +'+poin+' poin</p>';
+    }
+   }else{
+    kunci=true;
+    setTimeout(()=>{[a,c].forEach(x=>{x.textContent="?";x.classList.remove("open")});kunci=false},700);
+   }
+   root.querySelector("#lgInfo").textContent="Langkah: "+langkah+" · Pasangan: "+selesai+"/8";
+  });
+ },
+ ttt(){
+  let g=Array(9).fill(""),selesai=false;
+  const garis=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const menang=p=>garis.some(l=>l.every(i=>g[i]===p));
+  function draw(msg){
+   root.innerHTML='<h3>❌ Tic-Tac-Toe lawan Bot</h3><p>Kamu ❌, bot ⭕. '+(msg||"Giliranmu!")+'</p>'
+    +'<div class="ttt">'+g.map((v,i)=>'<button data-i="'+i+'">'+v+'</button>').join("")+'</div>'
+    +'<button class="gbtn" id="lgAgain">Ulang</button><button class="gbtn alt" id="lgSantai">🧩 Mini Game</button>'+back();
+   wireBack();
+   root.querySelector("#lgAgain").onclick=()=>S.ttt();
+   root.querySelector("#lgSantai").onclick=()=>G.santai();
+   root.querySelectorAll(".ttt button").forEach(b=>b.onclick=()=>main(+b.dataset.i));
+  }
+  function botMove(){
+   const kosong=g.map((v,i)=>v?null:i).filter(v=>v!==null);
+   for(const p of ["⭕","❌"]){
+    for(const i of kosong){g[i]=p;const w=menang(p);g[i]="";if(w)return i}
+   }
+   if(!g[4])return 4;
+   return kosong[Math.floor(Math.random()*kosong.length)];
+  }
+  function main(i){
+   if(selesai||g[i])return;
+   g[i]="❌";
+   if(menang("❌")){selesai=true;addSkor("santai",30);draw("🎉 Kamu menang! +30 poin");return}
+   if(!g.includes("")){selesai=true;addSkor("santai",10);draw("🤝 Seri! +10 poin");return}
+   g[botMove()]="⭕";
+   if(menang("⭕")){selesai=true;draw("😅 Bot menang. Coba lagi!");return}
+   if(!g.includes("")){selesai=true;addSkor("santai",10);draw("🤝 Seri! +10 poin");return}
+   draw("");
+  }
+  draw("");
+ }
+ };
+ menu();
+}
+return {mount};
+})();
+</script>
+
+</body></html>
