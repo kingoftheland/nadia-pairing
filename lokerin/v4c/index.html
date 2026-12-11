@@ -39,7 +39,7 @@ footer{text-align:center;font-size:12px;opacity:.6;padding:0 12px 8px}
 /* === Menu bawah Lokerin: CV, Interview, Laporan, Kebutuhan === */
 #menu{max-width:760px;width:100%;margin:0 auto;padding:6px 14px 4px}
 #menu .mtitle{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin:2px 2px 7px}
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mgrid button{border:1.5px solid var(--line);background:var(--bot);color:var(--ink);border-radius:16px;padding:10px 4px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;line-height:1.25}
 .mgrid button i{display:block;font-size:21px;font-style:normal;margin-bottom:3px}
 .mgrid button:active{transform:scale(.95);border-color:#2563eb}
@@ -79,6 +79,8 @@ footer{text-align:center;font-size:12px;opacity:.6;padding:0 12px 8px}
   <button data-panel="interview"><i>🎤</i>Tips Interview</button>
   <button data-panel="lapor"><i>🚨</i>Lapor Penipuan</button>
   <button data-panel="kebutuhan"><i>🧰</i>Kebutuhan Kerja</button>
+  <button data-panel="gaji"><i>🧮</i>Kalkulator Gaji</button>
+  <button data-panel="umr"><i>📊</i>Info UMR</button>
  </div>
 </nav>
 <div id="panel" role="dialog" aria-modal="true"><div class="pin2">
@@ -173,7 +175,7 @@ async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker dit
   row.querySelector("#copy").onclick=async e=>{try{await navigator.clipboard.writeText(text);e.currentTarget.querySelector("em").textContent="Tersalin ✓"}catch(_){}};
   again()})})})})})})})}
 async function again(){await bot("Mau lanjut apa lagi?");
- choices([["🔍 Cari Loker lagi","cari"],["📣 Pasang Lowongan","pasang"],["📄 Buat CV","cv"],["🎤 Tips Interview","interview"],["🚨 Lapor Penipuan","lapor"],["🧰 Kebutuhan Kerja","kebutuhan"],["📤 Bagikan Lokerin","share"]],v=>{
+ choices([["🔍 Cari Loker lagi","cari"],["📣 Pasang Lowongan","pasang"],["📄 Buat CV","cv"],["🎤 Tips Interview","interview"],["🚨 Lapor Penipuan","lapor"],["🧰 Kebutuhan Kerja","kebutuhan"],["🧮 Kalkulator Gaji","gaji"],["📊 Info UMR","umr"],["📤 Bagikan Lokerin","share"]],v=>{
   if(v==="cari")cari();else if(v==="pasang")pasang();else if(v==="share")share();else{openPanel(v);again()}})}
 function share(){const u=location.href,t="Lokerin — Cari kerja, tanpa ribet. Loker resmi, bersih tanpa scam.";
  if(navigator.share)navigator.share({title:"Lokerin",text:t,url:u}).catch(()=>{});
@@ -192,7 +194,7 @@ async function copyText(t,btn){try{await navigator.clipboard.writeText(t);if(btn
  catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
   try{document.execCommand("copy");if(btn)btn.textContent="Tersalin ✓"}catch(e){}ta.remove()}}
 function openPanel(name){
- const T={cv:"📄 Buat CV",interview:"🎤 Tips Interview",lapor:"🚨 Lapor Penipuan",kebutuhan:"🧰 Kebutuhan Kerja"};
+ const T={cv:"📄 Buat CV",interview:"🎤 Tips Interview",lapor:"🚨 Lapor Penipuan",kebutuhan:"🧰 Kebutuhan Kerja",gaji:"🧮 Kalkulator Gaji",umr:"📊 Info UMR 2026"};
  pTitle.textContent=T[name];pBody.innerHTML=PANELS[name]();panel.classList.add("open");panel.scrollTop=0;
  if(PANELS[name+"_init"])PANELS[name+"_init"]();
 }
@@ -320,14 +322,6 @@ kebutuhan:()=>`
  <div class="out" id="slOut"></div>
  <button class="pbtn alt" id="slCopy" style="display:none">📋 Salin Surat Lamaran</button>
 
- <h3>💰 Soal Gaji &amp; UMR/UMK</h3>
- <ul>
-  <li>Upah minimum ditetapkan per provinsi/kota (UMP/UMK) dan diperbarui tiap tahun — cek angka resmi terbaru kotamu di situs Disnaker setempat atau Kemnaker.</li>
-  <li>Saat nego gaji, jadikan UMK kota tujuan sebagai patokan bawah, lalu sesuaikan dengan pengalaman dan beban kerja.</li>
-  <li>Pastikan jelas: gaji pokok, tunjangan, jam kerja/lembur, BPJS, dan masa percobaan — minta tertulis di kontrak.</li>
-  <li>Waspada loker bergaji jauh di atas wajar tanpa seleksi: ciri umum penipuan.</li>
- </ul>
-
  <h3>🗂️ Dokumen yang Perlu Disiapkan</h3>
  <ul>
   <li><b>KTP</b> — identitas utama, wajib hampir di semua lamaran.</li>
@@ -355,6 +349,59 @@ kebutuhan_init:()=>{
   out.scrollIntoView({behavior:reduced?"auto":"smooth"});
  };
  document.getElementById("slCopy").onclick=e=>copyText(teks,e.currentTarget);
-}
+},
+gaji:()=>`
+ <p>Hitung estimasi gaji bersih, upah per hari, lembur, THR prorata, dan bandingkan dengan UMK kotamu. <b>Semua lokal di HP kamu.</b></p>
+ <div class="fld"><label>Gaji pokok bulanan (Rp) *</label><input id="gjPokok" inputmode="numeric" placeholder="Contoh: 5729876"></div>
+ <div class="fld"><label>Tunjangan tetap bulanan (Rp)</label><input id="gjTunj" inputmode="numeric" placeholder="Contoh: 500000 (boleh kosong)"></div>
+ <div class="fld"><label>Lama kerja (bulan, buat THR prorata)</label><input id="gjBulan" inputmode="numeric" placeholder="0–12, contoh: 6"></div>
+ <div class="fld"><label>Hari kerja per bulan</label><select id="gjHari"><option value="25">25 hari (6 hari/minggu)</option><option value="21">21 hari (5 hari/minggu)</option></select></div>
+ <div class="fld"><label>Bandingkan dengan UMK kota</label><select id="gjKota"><option value="5729876">Jakarta (UMP) — Rp5.729.876</option><option value="5999443">Kota Bekasi — Rp5.999.443</option><option value="5522662">Kota Depok — Rp5.522.662</option><option value="5437203">Kota Bogor — Rp5.437.203</option><option value="5399405">Kota Tangerang — Rp5.399.405</option><option value="5288796">Kota Surabaya — Rp5.288.796</option><option value="4737678">Kota Bandung — Rp4.737.678</option><option value="4335198">Kota Medan — Rp4.335.198</option><option value="4148719">Kota Makassar — Rp4.148.719</option><option value="3701709">Kota Semarang — Rp3.701.709</option><option value="2827593">Kota Yogyakarta — Rp2.827.593</option></select></div>
+ <div class="out" id="gjOut" style="display:block">Isi gaji pokok, hasil hitungan langsung muncul di sini.</div>
+ <div class="note">Estimasi potongan BPJS karyawan: Kesehatan 1% (batas upah Rp12.000.000), JHT 2%, JP 1% dari gaji pokok. Pajak PPh 21, tunjangan tidak tetap, dan aturan tiap perusahaan bisa beda — cek slip gaji/kontrakmu. UMK: SK Gubernur, berlaku 1 Januari 2026; cek SK terbaru di Disnaker/Kemnaker.</div>`,
+gaji_init:()=>{
+ const num=id=>{const v=parseInt((document.getElementById(id).value||"").replace(/[^0-9]/g,""),10);return isNaN(v)?0:v};
+ const fmt=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+ const hitung=()=>{
+  const pokok=num("gjPokok"),tunj=num("gjTunj");
+  const bulan=Math.min(12,Math.max(0,num("gjBulan")));
+  const hari=parseInt(document.getElementById("gjHari").value,10);
+  const sel=document.getElementById("gjKota"),umk=parseInt(sel.value,10);
+  const kota=sel.options[sel.selectedIndex].text.split(" — ")[0];
+  const out=document.getElementById("gjOut");
+  if(!pokok){out.textContent="Isi gaji pokok, hasil hitungan langsung muncul di sini.";return}
+  const kes=Math.min(pokok,12000000)*0.01,jht=pokok*0.02,jp=pokok*0.01;
+  const pot=kes+jht+jp,bersih=pokok+tunj-pot,lembur=pokok/173,thr=pokok*bulan/12;
+  const banding=pokok>=umk
+   ?"✅ Di atas UMK "+kota+" ("+fmt(umk)+"), selisih +"+fmt(pokok-umk)+"."
+   :"⚠️ Di bawah UMK "+kota+" ("+fmt(umk)+"), selisih -"+fmt(umk-pokok)+". Perusahaan wajib membayar minimal UMK untuk pekerja penuh waktu — kamu berhak bertanya ke perusahaan/Disnaker.";
+  out.textContent=
+   "Gaji pokok: "+fmt(pokok)+(tunj?"\nTunjangan tetap: "+fmt(tunj):"")+
+   "\nPotongan BPJS (estimasi): Kesehatan 1% -"+fmt(kes)+" · JHT 2% -"+fmt(jht)+" · JP 1% -"+fmt(jp)+
+   "\n💵 Estimasi gaji bersih: "+fmt(bersih)+
+   "\n📅 Upah per hari: "+fmt(pokok/hari)+" (÷"+hari+" hari)"+
+   "\n⏰ Lembur dasar: "+fmt(lembur)+"/jam (1/173) · jam pertama 1,5× "+fmt(lembur*1.5)+" · berikutnya 2× "+fmt(lembur*2)+
+   "\n🎁 THR prorata ("+bulan+" bulan): "+fmt(thr)+
+   "\n📊 "+banding;
+ };
+ ["gjPokok","gjTunj","gjBulan","gjHari","gjKota"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",hitung);
+  document.getElementById(id).addEventListener("change",hitung)});
+ hitung();
+},
+umr:()=>`
+ <p>Upah minimum kota/provinsi (UMK/UMP) tahun <b>2026</b>. Perusahaan wajib membayar minimal sebesar ini untuk pekerja penuh waktu.</p>
+ <table style="width:100%;border-collapse:collapse;font-size:14.5px">
+  <tr><th style="text-align:left;padding:8px 4px;border-bottom:2px solid var(--line)">Kota</th><th style="text-align:right;padding:8px 4px;border-bottom:2px solid var(--line)">UMK 2026 / bulan</th></tr>
+  <tr><td>Jakarta (UMP)</td><td style="text-align:right"><b>Rp5.729.876</b></td></tr><tr><td>Kota Bekasi</td><td style="text-align:right"><b>Rp5.999.443</b></td></tr><tr><td>Kota Depok</td><td style="text-align:right"><b>Rp5.522.662</b></td></tr><tr><td>Kota Bogor</td><td style="text-align:right"><b>Rp5.437.203</b></td></tr><tr><td>Kota Tangerang</td><td style="text-align:right"><b>Rp5.399.405</b></td></tr><tr><td>Kota Surabaya</td><td style="text-align:right"><b>Rp5.288.796</b></td></tr><tr><td>Kota Bandung</td><td style="text-align:right"><b>Rp4.737.678</b></td></tr><tr><td>Kota Medan</td><td style="text-align:right"><b>Rp4.335.198</b></td></tr><tr><td>Kota Makassar</td><td style="text-align:right"><b>Rp4.148.719</b></td></tr><tr><td>Kota Semarang</td><td style="text-align:right"><b>Rp3.701.709</b></td></tr><tr><td>Kota Yogyakarta</td><td style="text-align:right"><b>Rp2.827.593</b></td></tr>
+ </table>
+ <div class="note">Sumber: SK Gubernur, berlaku 1 Januari 2026. Cek SK terbaru di Disnaker/Kemnaker ya. Kota lain menyusul setelah terverifikasi.</div>
+ <p>Mau tahu gajimu di atas atau di bawah UMK? Buka menu <b>🧮 Kalkulator Gaji</b>.</p>
+ <ul>
+  <li>Saat nego gaji, jadikan UMK kota tujuan patokan bawah, sesuaikan pengalaman &amp; beban kerja.</li>
+  <li>Pastikan jelas: gaji pokok, tunjangan, jam kerja/lembur, BPJS, masa percobaan — minta tertulis di kontrak.</li>
+  <li>Waspada loker bergaji jauh di atas wajar tanpa seleksi: ciri umum penipuan.</li>
+ </ul>`,
+
 };
 </script></body></html>
