@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lokerin — Cari kerja, tanpa ribet</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--tg-theme-bg-color, #f4f7fd);
+    color: var(--tg-theme-text-color, #14213d);
+    min-height: 100vh; padding: 20px 16px 36px;
+  }
+  .brand { text-align:center; margin-bottom: 6px; }
+  .logo { font-size: 38px; font-weight: 800; letter-spacing:-1px; }
+  .logo .hitam { color: var(--tg-theme-text-color, #111); }
+  .logo .biru { color: #1f7ae0; }
+  .tagline { opacity:.7; font-size:15px; margin-top:2px; }
+  .kredit { opacity:.55; font-size:12.5px; margin-top:4px; }
+  .warn {
+    background: linear-gradient(135deg,#fff4e0,#ffe9c4); color:#7a4a00;
+    border:1.5px solid #f2b04a; border-radius:16px; padding:14px 16px;
+    margin:18px 0; font-size:14px; line-height:1.55;
+  }
+  .warn b { color:#9a5b00; }
+  h2 { font-size:17px; margin:18px 2px 10px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid.kota { grid-template-columns:1fr 1fr 1fr; }
+  button {
+    font: inherit; cursor:pointer; border:none; border-radius:14px;
+    padding:14px 10px; font-size:14.5px; font-weight:600;
+    background: var(--tg-theme-secondary-bg-color, #ffffff);
+    color: var(--tg-theme-text-color, #14213d);
+    box-shadow: 0 2px 8px rgba(20,60,140,.10);
+    transition: transform .08s ease;
+  }
+  button:active { transform: scale(.97); }
+  button.pilih { background:#1f7ae0; color:#fff; }
+  .link-btn {
+    display:block; text-decoration:none; text-align:left;
+    background: var(--tg-theme-secondary-bg-color, #ffffff);
+    color: var(--tg-theme-text-color, #14213d);
+    border-radius:14px; padding:15px 16px; margin-bottom:10px;
+    font-size:15px; font-weight:600;
+    box-shadow: 0 2px 8px rgba(20,60,140,.10);
+  }
+  .link-btn small { display:block; font-weight:400; opacity:.65; font-size:12.5px; margin-top:3px; }
+  .link-btn.utama { background:linear-gradient(135deg,#1f7ae0,#155fb4); color:#fff; }
+  .link-btn.utama small { opacity:.85; }
+  .share {
+    display:block; text-align:center; text-decoration:none;
+    background:#22a35c; color:#fff; border-radius:14px;
+    padding:15px; font-size:15px; font-weight:700; margin-top:16px;
+  }
+  .balik { background:none; box-shadow:none; color:#1f7ae0; padding:8px 2px; font-size:14.5px; }
+  .ringkas { font-size:14px; opacity:.8; margin:0 2px 12px; line-height:1.5; }
+  .sembunyi { display:none; }
+  footer { text-align:center; opacity:.5; font-size:12px; margin-top:26px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <div class="logo"><span class="hitam">Loker</span><span class="biru">in</span></div>
+    <div class="tagline">Cari kerja, tanpa ribet</div>
+    <div class="kredit">Dibuat oleh Syarip (@Syaripxyz)</div>
+  </div>
+
+  <div class="warn">
+    🛡️ <b>Peringatan keamanan:</b> loker di sini dari <b>sumber resmi</b>.
+    Perusahaan asli <b>TIDAK PERNAH</b> minta uang, biaya admin, atau transfer
+    untuk melamar. Kalau ada yang minta transfer, itu <b>PENIPUAN</b> — abaikan dan laporkan!
+  </div>
+
+  <section id="layar-kategori">
+    <h2>🔍 Mau cari loker bidang apa?</h2>
+    <div class="grid" id="grid-kategori"></div>
+  </section>
+
+  <section id="layar-kota" class="sembunyi">
+    <button class="balik" onclick="keKategori()">⬅️ Ganti kategori</button>
+    <h2>📍 Di kota mana?</h2>
+    <div class="grid kota" id="grid-kota"></div>
+  </section>
+
+  <section id="layar-hasil" class="sembunyi">
+    <button class="balik" onclick="keKota()">⬅️ Ganti kota</button>
+    <h2>💼 Loker resmi buat kamu</h2>
+    <p class="ringkas" id="ringkas"></p>
+    <div id="daftar-link"></div>
+    <a class="share" id="tombol-bagikan" href="#" target="_blank" rel="noopener">📤 Bagikan ke Teman</a>
+  </section>
+
+  <footer>
+    Lokerin by Syarip — Cari kerja, tanpa ribet<br>
+    Lamar selalu lewat situs resmi perusahaan/portal ya. Semangat! 💪
+  </footer>
+
+<script>
+  if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+
+  // Kategori + keyword + jobFunction Karirhub — pola sama persis dengan bot responder.py
+  const CATEGORIES = {
+    it:         { label: "💻 IT & Teknologi",     keyword: "programmer",        func: null },
+    web3:       { label: "🌐 Web3 & Kripto",      keyword: "blockchain",        func: null },
+    dagang:     { label: "🛒 Dagang & Retail",    keyword: "sales",             func: ["f8fc2163-d996-b82f-a170-7c308957b440", "Penjualan dan Pemasaran"] },
+    cafe:       { label: "☕ Cafe & Resto",       keyword: "barista",           func: null },
+    gudang:     { label: "📦 Gudang & Logistik",  keyword: "gudang",            func: ["a874da33-386e-be80-d2f5-d2600b4b077f", "Logistik"] },
+    admin:      { label: "🏢 Admin & CS",         keyword: "admin",             func: ["35ccaa13-417a-6fed-4c06-9f251b80e325", "Layanan Pelanggan"] },
+    pabrik:     { label: "🏭 Pabrik & Produksi",  keyword: "operator produksi", func: ["563989b6-27cd-2ded-68d0-5922156df1e3", "Operator"] },
+    driver:     { label: "🚗 Driver & Kurir",     keyword: "kurir",             func: ["a874da33-386e-be80-d2f5-d2600b4b077f", "Logistik"] },
+    kesehatan:  { label: "🏥 Kesehatan",          keyword: "perawat",           func: null },
+    pendidikan: { label: "🎓 Pendidikan",         keyword: "guru",              func: ["5e54322d-323f-c431-27bf-f3d21e7b7b0e", "Edukasi"] },
+    semua:      { label: "🌈 Semua Bidang",       keyword: "",                  func: null }
+  };
+  const CITIES = ["Jakarta","Depok","Bogor","Bekasi","Tangerang","Bandung",
+                  "Surabaya","Semarang","Yogyakarta","Medan","Makassar","Semua Kota / Remote"];
+  const KARIRHUB_LIST = "https://karirhub.kemnaker.go.id/lowongan-dalam-negeri/lowongan";
+  const BOT_URL = "https://t.me/LalaGG_bot";
+
+  let kategoriPilih = null, kotaPilih = null;
+
+  const slug = t => encodeURIComponent(t.trim().toLowerCase().replace(/ /g, "-"));
+  const semuaKota = c => !c || c.startsWith("Semua");
+
+  function karirhubUrl(key) {
+    const f = CATEGORIES[key].func;
+    if (!f) return KARIRHUB_LIST;
+    const q = new URLSearchParams({ "jobFunctions[0][id]": f[0], "jobFunctions[0][label]": f[1] });
+    return KARIRHUB_LIST + "?" + q.toString();
+  }
+  function jobstreetUrl(keyword, city) {
+    let base = keyword ? `https://id.jobstreet.com/id/${slug(keyword)}-jobs`
+                       : "https://id.jobstreet.com/id/jobs";
+    if (!semuaKota(city)) base += `/in-${slug(city)}`;
+    return base;
+  }
+  function glintsUrl(keyword, city) {
+    const p = new URLSearchParams({ country: "ID" });
+    if (keyword) p.set("keyword", keyword);
+    if (!semuaKota(city)) p.set("locationName", city);
+    return "https://glints.com/id/opportunities/jobs/explore?" + p.toString();
+  }
+  function kalibrrUrl(keyword, city) {
+    let words = keyword;
+    if (!semuaKota(city)) words = (words + " " + city).trim();
+    if (!words) return "https://www.kalibrr.id/id-ID/home";
+    return `https://www.kalibrr.id/id-ID/home/te/${slug(words)}`;
+  }
+  function searchLinks(key, city) {
+    const keyword = CATEGORIES[key].keyword;
+    const links = [{ label: "🏛️ Karirhub Kemnaker", sub: "Portal resmi pemerintah — sumber utama", url: karirhubUrl(key), utama: true }];
+    if (key === "web3") {
+      links.push({ label: "🌐 Web3.career — Remote", sub: "Loker Web3 remote global", url: "https://web3.career/remote-jobs" });
+      links.push({ label: "⛓️ Web3.career — Blockchain", sub: "Loker blockchain & kripto", url: "https://web3.career/blockchain-jobs" });
+    }
+    links.push({ label: "🔎 Cari juga di JobStreet", sub: "Sudah terfilter kategori + kota pilihanmu", url: jobstreetUrl(keyword, city) });
+    links.push({ label: "🔎 Cari juga di Glints", sub: "Sudah terfilter kategori + kota pilihanmu", url: glintsUrl(keyword, city) });
+    links.push({ label: "🔎 Cari juga di Kalibrr", sub: "Sudah terfilter kategori + kota pilihanmu", url: kalibrrUrl(keyword, city) });
+    return links;
+  }
+
+  function tampil(id) {
+    ["layar-kategori","layar-kota","layar-hasil"].forEach(s =>
+      document.getElementById(s).classList.toggle("sembunyi", s !== id));
+    window.scrollTo(0, 0);
+  }
+  function keKategori() { tampil("layar-kategori"); }
+  function keKota() { tampil("layar-kota"); }
+
+  const gridKategori = document.getElementById("grid-kategori");
+  Object.entries(CATEGORIES).forEach(([key, cat]) => {
+    const b = document.createElement("button");
+    b.textContent = cat.label;
+    b.onclick = () => { kategoriPilih = key; tampil("layar-kota"); };
+    gridKategori.appendChild(b);
+  });
+
+  const gridKota = document.getElementById("grid-kota");
+  CITIES.forEach(city => {
+    const b = document.createElement("button");
+    b.textContent = (city.startsWith("Semua") ? "🌏 " : "📍 ") + city;
+    b.onclick = () => { kotaPilih = city; tampilHasil(); };
+    gridKota.appendChild(b);
+  });
+
+  function tampilHasil() {
+    const cat = CATEGORIES[kategoriPilih];
+    document.getElementById("ringkas").textContent =
+      `${cat.label} • ${kotaPilih} — tombol di bawah membuka halaman resmi yang sudah terfilter. Ingat: perusahaan asli tidak pernah minta bayaran untuk melamar.`;
+    const daftar = document.getElementById("daftar-link");
+    daftar.innerHTML = "";
+    searchLinks(kategoriPilih, kotaPilih).forEach(l => {
+      const a = document.createElement("a");
+      a.className = "link-btn" + (l.utama ? " utama" : "");
+      a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = "";
+      a.appendChild(document.createTextNode(l.label));
+      const s = document.createElement("small"); s.textContent = l.sub; a.appendChild(s);
+      daftar.appendChild(a);
+    });
+    const shareText = encodeURIComponent("Cari loker asli dari sumber resmi, gratis di Lokerin by Syarip 👇");
+    document.getElementById("tombol-bagikan").href =
+      `https://t.me/share/url?url=${encodeURIComponent(BOT_URL)}&text=${shareText}`;
+    tampil("layar-hasil");
+  }
+</script>
+</body>
+</html>
