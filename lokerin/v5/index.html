@@ -1,329 +1,132 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lokerin V5 Gradient Berani — Cari kerja, tanpa ribet</title>
-<meta name="description" content="Cari loker semua bidang dari sumber resmi, atau pasang loker gratis. Anti penipuan: perusahaan asli tidak pernah minta uang.">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-:root{--bg:#F4F7FD;--card:#fff;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--blue:#1D4ED8;--blue2:#3B82F6;--tint:#EAF0FF;--ok:#047857;--okbg:#E7F8F0;--warn:#92400E;--warnbg:#FFF4DB;--err:#B91C1C;--errbg:#FEE2E2;--shadow:0 6px 20px rgba(15,23,42,.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#0B1220;--card:#131C2E;--ink:#E6EBF5;--mut:#94A3B8;--line:#24304A;--blue:#6C9BFF;--blue2:#8DB2FF;--tint:#1A2745;--ok:#5EE0A8;--okbg:#0F2A21;--warn:#F6C66A;--warnbg:#2B2210;--err:#FCA5A5;--errbg:#3B1212;--shadow:0 6px 20px rgba(0,0,0,.35)}}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
-/* hero hidup */
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1D4ED8,#3B82F6,#0EA5E9,#1D4ED8);background-size:300% 300%;animation:heroFlow 12s ease infinite;color:#fff;padding:30px 16px 66px;text-align:center}
-@keyframes heroFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14);animation:blob 9s ease-in-out infinite}
-.hero::before{width:180px;height:180px;left:-60px;top:-70px}
-.hero::after{width:130px;height:130px;right:-40px;bottom:-50px;animation-delay:-4s}
-@keyframes blob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(16px) scale(1.08)}}
-.hero .in{position:relative;z-index:1;max-width:560px;margin:0 auto;animation:rise .6s ease both}
-.brand{display:flex;align-items:center;justify-content:center;gap:12px}
-.brand b{font-size:36px;letter-spacing:-.5px;color:#0F172A;background:#fff;border-radius:14px;padding:2px 14px;box-shadow:var(--shadow)}
-.brand b i{font-style:normal;color:#1D4ED8}
-.pin{animation:floaty 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-.hero p{margin-top:10px;font-size:16px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.2)}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.trust{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:-42px 0 18px;box-shadow:var(--shadow);position:relative;z-index:2;animation:rise .6s .1s ease both}
-.trust svg{flex:none;animation:pulseShield 2.8s ease-in-out infinite}
-@keyframes pulseShield{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.trust small{display:block;color:var(--mut);font-size:13.5px;line-height:1.45;margin-top:2px}
-.trust strong{font-size:15px}
-/* tab dua jalur */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);animation:rise .6s .18s ease both}
-.tab{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--mut);border-radius:12px;padding:12px 6px;cursor:pointer;transition:all .25s ease}
-.tab small{display:block;font-weight:500;font-size:12px;margin-top:1px}
-.tab.on{background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff;box-shadow:0 6px 16px rgba(29,78,216,.35);transform:translateY(-1px)}
-.tab:active{transform:scale(.97)}
-.panel{display:none}
-.panel.on{display:block;animation:panelIn .35s ease both}
-@keyframes panelIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-h2{font-size:17px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
-h2 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;flex:none}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.cat{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;font-size:14.5px;color:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s ease;animation:rise .45s ease both}
-.cat em{font-style:normal;font-size:22px;transition:transform .2s ease}
-.cat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.cat:active{transform:scale(.96)}
-.cat.on{border-color:var(--blue);background:var(--tint);color:var(--blue);font-weight:700;box-shadow:0 4px 14px rgba(29,78,216,.18)}
-.cat.on em{transform:scale(1.25) rotate(-6deg)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;color:inherit;cursor:pointer;transition:all .2s ease}
-.chip:active{transform:scale(.94)}
-.chip.on{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(29,78,216,.3)}
-.head{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px}
-.head h2{margin:0}.head small{color:var(--mut)}
-.src{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:all .2s ease;animation:rise .45s ease both}
-.src:active{transform:scale(.98)}
-.src .ic{font-size:26px;flex:none}
-.src b{display:block;font-size:15.5px}
-.src small{color:var(--mut);font-size:13px}
-.src .go{margin-left:auto;color:var(--blue);font-weight:800;font-size:20px;animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
-.tag{background:var(--tint);color:var(--blue);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600}
-.share{display:block;width:100%;margin-top:20px;background:var(--card);border:1.5px solid var(--blue);color:var(--blue);border-radius:14px;padding:12px;font:inherit;font-weight:700;cursor:pointer;transition:all .2s ease}
-.share:active{transform:scale(.97)}
-.tip{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:20px}
-.note{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:14px;font-weight:600}
-/* form pasang */
-label{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
-label small{color:var(--mut);font-weight:500}
-input,textarea,select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;transition:border-color .2s ease,box-shadow .2s ease}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--tint)}
-textarea{resize:vertical;min-height:84px}
-.err{display:none;background:var(--errbg);color:var(--err);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin-top:16px;animation:shake .35s ease}
-.err.on{display:block}
-@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.bigbtn{display:block;width:100%;margin-top:18px;background:linear-gradient(135deg,#1D4ED8,#3B82F6);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(29,78,216,.35);transition:all .2s ease}
-.bigbtn:active{transform:scale(.97)}
-.ghostbtn{display:block;width:100%;margin-top:10px;background:var(--card);color:var(--blue);border:1.5px solid var(--blue);border-radius:14px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
-.ghostbtn:active{transform:scale(.97)}
-footer{text-align:center;color:var(--mut);font-size:13px;margin-top:26px}
-footer a{color:var(--blue)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>V5 Dashboard Grid — Lokerin</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer}button:active{transform:scale(.97)}
+.logo b{color:#111}.logo i{font-style:normal;color:#1f7ae0}
+.fld{display:block;margin:0 0 12px}.fld span{display:block;font-size:13px;font-weight:700;margin-bottom:5px;opacity:.75}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;font:inherit;background:#fff;color:#111}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{background:#0f172a;color:#e2e8f0;min-height:100vh}
+#drawer{position:fixed;inset:0 auto 0 0;width:264px;background:#111c33;z-index:20;transform:translateX(-105%);transition:transform .4s cubic-bezier(.22,1,.36,1);padding:22px}
+#drawer.on{transform:none;box-shadow:20px 0 50px rgba(0,0,0,.5)}
+#drawer a{display:block;color:#e2e8f0;text-decoration:none;padding:13px 6px;font-weight:700;border-bottom:1px solid #1e293b}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:19}
+#shade.on{opacity:1;pointer-events:auto}
+header{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#111c33;position:sticky;top:0;z-index:5}
+#burger{border:none;background:#1e293b;color:#fff;font-size:20px;border-radius:12px;width:46px;height:46px}
+.logo{font-size:25px;font-weight:800}.logo b{color:#fff}.logo i{color:#38bdf8}
+.tag{font-size:12px;opacity:.65}.share{margin-left:auto;border:none;background:#1f7ae0;color:#fff;border-radius:999px;padding:10px 15px;font-weight:800}
+main{padding:18px 16px 44px;max-width:860px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#16233f;border:1px solid #24365c;border-radius:17px;padding:15px 8px;text-align:center;animation:up .5s both}
+.stat b{display:block;font-size:25px;color:#38bdf8}.stat span{font-size:11.5px;opacity:.7}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.warn{background:#3a2b07;border:1.5px solid #f59e0b;color:#fde68a;border-radius:15px;padding:14px 16px;font-size:14px;margin-bottom:20px}
+h2{font-size:18px;margin:20px 0 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{border:2px solid #24365c;background:#16233f;color:#e2e8f0;border-radius:19px;padding:19px 14px;text-align:left;font-weight:800;transition:.25s;animation:up .5s both}
+.tile em{display:block;font-size:30px;font-style:normal;margin-bottom:8px}
+.tile.on{border-color:#38bdf8;background:#123a63;transform:translateY(-3px)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar select{flex:1;min-width:190px;padding:14px;border-radius:14px;border:2px solid #24365c;background:#16233f;color:#fff;font:inherit;font-weight:700}
+.srcgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.srcgrid{grid-template-columns:1fr 1fr}}
+.src{display:block;background:#1f7ae0;color:#fff;border-radius:15px;padding:16px;text-decoration:none;font-weight:800}
+.panel{background:#16233f;border:1px solid #24365c;border-radius:21px;padding:20px;margin-top:8px}
+.formgrid{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media(min-width:640px){.formgrid{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+.fld span{color:#cbd5e1}.fld input,.fld select,.fld textarea{background:#0f172a;border-color:#334155;color:#fff}
+.big{width:100%;border:none;background:#f59e0b;color:#111;border-radius:14px;padding:16px;font-weight:900;font-size:16px}
+.ghost{width:100%;border:2px solid #38bdf8;background:none;color:#38bdf8;border-radius:14px;padding:13px;font-weight:800;margin-top:10px}
+.msg{font-size:14px;margin-top:12px}.foot{text-align:center;font-size:13px;opacity:.7;margin-top:28px}.foot a{color:#7dd3fc}
+</style></head><body>
+<div id="shade"></div><aside id="drawer"><div class="logo"><b>Loker</b><i>in</i></div>
+<p class="tag" style="margin:4px 0 14px">Cari kerja, tanpa ribet</p>
+<a href="#cari">🔍 Cari Loker</a><a href="#pasang">📢 Pasang Loker</a>
+<a href="https://t.me/lokerinid" target="_blank" rel="noopener">📣 Channel @lokerinid</a>
+<a href="https://t.me/diskusilokerin" target="_blank" rel="noopener">💬 Grup @diskusilokerin</a>
+<a href="https://t.me/LalaGG_bot" target="_blank" rel="noopener">🤖 Bot Lokerin</a></aside>
+<header><button id="burger">☰</button><div><div class="logo"><b>Loker</b><i>in</i></div><div class="tag">Dashboard loker resmi · anti-scam</div></div>
+<button class="share" onclick="shareLokerin()">📤 Bagikan</button></header>
+<main>
+<div class="stats"><div class="stat"><b>11</b><span>Bidang</span></div><div class="stat"><b>12</b><span>Kota</span></div>
+<div class="stat"><b>5</b><span>Sumber resmi</span></div><div class="stat"><b>Rp0</b><span>Biaya lamar</span></div></div>
+<div class="warn" id="warn"></div>
+<h2 id="cari">🔍 Cari Loker — pilih bidang</h2><div class="tiles" id="tiles"></div>
+<h2>📍 Kota & sumber resmi</h2>
+<div class="toolbar"><select id="citySel"></select></div><div class="srcgrid" id="srcs"></div>
+<h2 id="pasang">📢 Pasang Loker <span style="font-size:13px;opacity:.65">(pemberi kerja · gratis · ditinjau dulu)</span></h2>
+<div class="panel"><div class="formgrid" id="form"></div>
+<button class="big" id="send">Kirim via Bot @LalaGG_bot</button>
+<button class="ghost" id="copy">Salin format ke admin @Syaripxyz</button><p class="msg" id="msg"></p></div>
+<p class="foot" id="credit"></p></main><script>
+const CATS=[
+["it","💻 IT & Teknologi","programmer",null],
+["web3","🌐 Web3 & Kripto","blockchain",null],
+["dagang","🛒 Dagang & Retail","sales",["f8fc2163-d996-b82f-a170-7c308957b440","Penjualan dan Pemasaran"]],
+["cafe","☕ Cafe & Resto","barista",null],
+["gudang","📦 Gudang & Logistik","gudang",["a874da33-386e-be80-d2f5-d2600b4b077f","Logistik"]],
+["admin","🏢 Admin & CS","admin",["35ccaa13-417a-6fed-4c06-9f251b80e325","Layanan Pelanggan"]],
+["pabrik","🏭 Pabrik & Produksi","operator produksi",["563989b6-27cd-2ded-68d0-5922156df1e3","Operator"]],
+["driver","🚗 Driver & Kurir","kurir",["a874da33-386e-be80-d2f5-d2600b4b077f","Logistik"]],
+["kesehatan","🏥 Kesehatan","perawat",null],
+["pendidikan","🎓 Pendidikan","guru",["5e54322d-323f-c431-27bf-f3d21e7b7b0e","Edukasi"]],
+["semua","🌈 Semua Bidang","",null]];
+const CITIES=["Jakarta","Depok","Bogor","Bekasi","Tangerang","Bandung","Surabaya","Semarang","Yogyakarta","Medan","Makassar","Semua Kota / Remote"];
+const KL="https://karirhub.kemnaker.go.id/lowongan-dalam-negeri/lowongan";
+const slug=t=>encodeURIComponent(t.trim().toLowerCase().replace(/ /g,"-"));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function linksFor(key,city){const c=CATS.find(x=>x[0]===key),kw=c[2],semua=!city||city.startsWith("Semua");
+ let kh=KL; if(c[3])kh=KL+"?"+new URLSearchParams({"jobFunctions[0][id]":c[3][0],"jobFunctions[0][label]":c[3][1]});
+ const out=[["🏛️ Karirhub Kemnaker (resmi pemerintah)",kh]];
+ if(key==="web3"){out.push(["🌐 Web3.career — Remote","https://web3.career/remote-jobs"],["⛓️ Web3.career — Blockchain","https://web3.career/blockchain-jobs"]);}
+ out.push(["🔎 Cari juga di JobStreet","https://id.jobstreet.com/id/"+(kw?slug(kw)+"-jobs":"jobs")+(semua?"":"/in-"+slug(city))]);
+ const gp=new URLSearchParams({country:"ID"}); if(kw)gp.set("keyword",kw); if(!semua)gp.set("locationName",city);
+ out.push(["🔎 Cari juga di Glints","https://glints.com/id/opportunities/jobs/explore?"+gp]);
+ const words=(kw+" "+(semua?"":city)).trim();
+ out.push(["🔎 Cari juga di Kalibrr",words?"https://www.kalibrr.id/id-ID/home/te/"+slug(words):"https://www.kalibrr.id/id-ID/home"]);
+ return out;}
+const linkBtns=(key,city,cls)=>linksFor(key,city).map(l=>`<a class="${cls}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("");
+const catLabel=k=>CATS.find(c=>c[0]===k)[1];
+const BANNED=/(biaya\s*admin|transfer\s*(dulu|uang|ke)|deposit|uang\s*muka|bayar\s*dulu|admin\s*fee|dp\s*dulu|pelamar\s*(wajib\s*)?(bayar|transfer))/i;
+function pasangText(d){return "📢 PASANG LOKER — Lokerin\n\n🏢 Perusahaan: "+d.perusahaan+"\n💼 Posisi: "+d.posisi+"\n🗂️ Bidang: "+catLabel(d.bidang)+"\n📍 Kota: "+d.kota+(d.gaji?"\n💰 Gaji: "+d.gaji:"")+(d.deskripsi?"\n📝 Deskripsi: "+d.deskripsi:"")+"\n📞 Kontak: "+d.kontak+(d.link?"\n🔗 Link lamar: "+d.link:"")+"\n\nMohon ditinjau untuk tayang di channel @lokerinid. Terima kasih!";}
+function validatePasang(d){const req=[["perusahaan","nama perusahaan/toko"],["posisi","posisi"],["kota","kota"],["kontak","kontak"]];
+ for(const[k,n]of req)if(!d[k]||!String(d[k]).trim())return "Lengkapi dulu: "+n+".";
+ if(BANNED.test([d.perusahaan,d.posisi,d.gaji,d.deskripsi,d.kontak].join(" ")))return "🚫 Ditolak: loker tidak boleh meminta bayaran/transfer/biaya admin dari pelamar. Lokerin bersih tanpa scam.";
+ return null;}
+function submitPasang(d,msgEl){const err=validatePasang(d);if(err){if(msgEl)msgEl.textContent=err;return false;}
+ const t=pasangText(d);window.open("https://t.me/LalaGG_bot?text="+encodeURIComponent(t),"_blank");
+ if(msgEl)msgEl.textContent="✅ Terbuka chat bot @LalaGG_bot dengan format terisi — tekan kirim di sana. Loker ditinjau admin dulu sebelum tayang di @lokerinid (gratis).";return true;}
+function copyPasang(d,msgEl){const err=validatePasang(d);if(err){if(msgEl)msgEl.textContent=err;return false;}
+ const t=pasangText(d);if(navigator.clipboard)navigator.clipboard.writeText(t);
+ if(msgEl)msgEl.innerHTML='📋 Format tersalin. Tempel & kirim ke admin <a href="https://t.me/Syaripxyz" target="_blank" rel="noopener">@Syaripxyz</a> untuk ditinjau.';return true;}
+function collect(root){const d={};root.querySelectorAll("[data-f]").forEach(el=>d[el.dataset.f]=el.value.trim());return d;}
+function shareLokerin(){const u="https://t.me/lokerinid",x="Cari kerja, tanpa ribet — loker resmi semua bidang, bersih tanpa scam di Lokerin";
+ if(navigator.share)navigator.share({title:"Lokerin",text:x,url:u}).catch(()=>{});
+ else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x),"_blank");}
+try{const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();}}catch(e){}
+const WARN="🛡️ <b>Anti-penipuan:</b> perusahaan asli <b>TIDAK PERNAH</b> minta uang, biaya admin, atau transfer untuk melamar. Ada yang minta = penipuan, abaikan & laporkan!";
+const CREDIT='Dibuat oleh Syarip (<a href="https://t.me/Syaripxyz" target="_blank" rel="noopener">@Syaripxyz</a>) · Channel <a href="https://t.me/lokerinid" target="_blank" rel="noopener">@lokerinid</a>';
+function fieldHTML(f,label,ph,type){return `<label class="fld"><span>${label}</span><input data-f="${f}" type="${type||"text"}" placeholder="${ph||""}"></label>`;}
+function bidangSelect(){return `<label class="fld"><span>Bidang *</span><select data-f="bidang">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select></label>`;}
+function kotaSelect(){return `<label class="fld"><span>Kota *</span><select data-f="kota">${CITIES.map(c=>`<option>${c}</option>`).join("")}</select></label>`;}
 
 
-:root{--bg:#F5F3FF;--card:#FFFFFF;--ink:#1E1B4B;--mut:#6D6A8F;--line:#E4DEFF;--blue:#7C3AED;--blue2:#EC4899;--tint:#F1EAFF;--ok:#047857;--okbg:#E7F8F0;--warn:#92400E;--warnbg:#FFF4DB;--shadow:0 14px 34px rgba(124,58,237,.22)}
-.hero{background:linear-gradient(120deg,#7C3AED,#EC4899,#F59E0B,#06B6D4,#7C3AED);background-size:320% 320%;animation:heroFlow 8s ease infinite;padding-bottom:78px}
-.brand b{transform:rotate(-2deg);border-radius:18px}
-.trust{transform:rotate(-.6deg);border-radius:22px}
-.cat{border-radius:20px;box-shadow:0 8px 20px rgba(124,58,237,.12)}
-.cat:nth-child(odd){transform:rotate(-.7deg)}
-.cat:nth-child(even){transform:rotate(.7deg)}
-.cat:hover{transform:translateY(-3px) rotate(0)}
-.cat.on{background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;border-color:transparent}
-.src{border-radius:20px}
-.tab.on{background:linear-gradient(135deg,#7C3AED,#EC4899);box-shadow:0 10px 22px rgba(236,72,153,.4)}
-.chip.on{background:linear-gradient(135deg,#7C3AED,#EC4899);border-color:transparent}
-.bigbtn{background:linear-gradient(120deg,#7C3AED,#EC4899,#F59E0B);background-size:200% 200%;animation:heroFlow 5s ease infinite;border-radius:18px;box-shadow:0 12px 26px rgba(236,72,153,.4)}
-h2 span{background:linear-gradient(135deg,#7C3AED,#EC4899)}
-
-.variant{text-align:center;font-size:12px;color:var(--mut);margin-top:14px;letter-spacing:1px;text-transform:uppercase}
-</style>
-</head>
-<body>
-<header class="hero"><div class="in">
- <div class="brand">
-  <svg class="pin" width="54" height="54" viewBox="142 24 96 96" role="img" aria-label="Logo Lokerin"><rect x="142" y="24" width="96" height="96" rx="24" fill="#fff"/><path d="M190 106C178 92 168 84 168 72a22 22 0 1 1 44 0c0 12-10 20-22 34Z" fill="#1D4ED8"/><path d="M185 66v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="179" y="66" width="22" height="15" rx="3" fill="#fff"/><path d="M179 73h22" stroke="#1D4ED8" stroke-width="1.5"/></svg>
-  <b>Loker<i>in</i></b>
- </div>
- <p>Cari kerja, tanpa ribet</p>
-</div></header>
-
-<main class="wrap">
- <div class="trust">
-  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-  <div><strong>🛡️ Bersih tanpa scam</strong><small>Perusahaan asli <b>TIDAK PERNAH</b> minta uang, biaya admin, atau transfer untuk melamar. Kalau diminta, itu penipuan — abaikan dan laporkan!</small></div>
- </div>
-
- <div class="tabs" role="tablist">
-  <button class="tab on" id="tab-cari" role="tab">🔍 Cari Loker<small>buat pencari kerja</small></button>
-  <button class="tab" id="tab-pasang" role="tab">📣 Pasang Loker<small>buat pemberi kerja</small></button>
- </div>
-
- <!-- ===== JALUR PENCARI ===== -->
- <section class="panel on" id="panel-cari">
-  <h2><span>1</span> Bidang apa yang kamu cari?</h2>
-  <div class="grid" id="cats"></div>
-  <h2><span>2</span> Di kota mana?</h2>
-  <div class="chips" id="cities"></div>
-  <div class="head"><h2>🎯 Loker untuk kamu</h2><small id="pick"></small></div>
-  <div id="sources"></div>
-  <div class="tip">Tombol di atas membuka pencarian <b>resmi</b> yang sudah terfilter bidang + kota pilihanmu. Lamar selalu lewat situs resmi perusahaan/portal ya. Semangat! 💪</div>
- </section>
-
- <!-- ===== JALUR PEMBERI KERJA ===== -->
- <section class="panel" id="panel-pasang">
-  <div class="note">📣 Pasang loker <b>GRATIS</b> di Lokerin. Isi form di bawah, kirim ke bot, lalu lokermu <b>ditinjau admin dulu</b> sebelum tayang di channel <b>@lokerinid</b> — biar bersih dari scam. Tidak tayang otomatis.</div>
-
-  <h2><span>1</span> Bidang lokernya apa?</h2>
-  <div class="grid" id="pcats"></div>
-
-  <h2><span>2</span> Di kota mana?</h2>
-  <div class="chips" id="pcities"></div>
-
-  <h2><span>3</span> Detail loker</h2>
-  <label>Nama perusahaan / toko *</label>
-  <input id="f-company" placeholder="Contoh: PT Maju Bersama / Toko Berkah" autocomplete="organization">
-  <label>Posisi yang dicari *</label>
-  <input id="f-title" placeholder="Contoh: Barista">
-  <label>Gaji <small>(opsional, tapi bikin loker lebih dilirik)</small></label>
-  <input id="f-salary" placeholder="Contoh: Rp3,2–4 jt / bulan">
-  <label>Deskripsi singkat</label>
-  <textarea id="f-desc" placeholder="Syarat, jam kerja, benefit, cara lamar…"></textarea>
-  <label>Kontak WhatsApp / email *</label>
-  <input id="f-contact" placeholder="Contoh: 08xxxxxxxxxx atau hrd@perusahaan.id">
-  <label>Link lamar <small>(opsional)</small></label>
-  <input id="f-url" placeholder="https://…" inputmode="url">
-
-  <div class="err" id="form-err"></div>
-  <button class="bigbtn" id="submit-post">📨 Kirim ke Bot Lokerin</button>
-  <button class="ghostbtn" id="copy-post">📋 Salin Format Loker</button>
-  <div class="tip">⚠️ Loker yang meminta bayaran ke pelamar (biaya admin, transfer, deposit, dll) <b>pasti ditolak</b>. Perusahaan asli tidak pernah minta uang untuk melamar.</div>
- </section>
-
- <button class="share" id="share">📤 Bagikan ke Teman</button>
- <div class="variant">Desain V5 Gradient Berani</div>
- <footer>Lokerin by Syarip · Dibuat oleh Syarip (@Syaripxyz)<br>
- 📢 <a href="https://t.me/lokerinid">Channel @lokerinid</a> · 💬 <a href="https://t.me/diskusilokerin">Grup @diskusilokerin</a> · 🤖 <a href="https://t.me/LalaGG_bot">Bot @LalaGG_bot</a></footer>
-</main>
-
-<script>
-var tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
-function haptic(){ try{ tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred("light"); }catch(e){} }
-function openLink(u){ if (tg && tg.openLink) tg.openLink(u); else window.open(u,"_blank"); }
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-
-/* kategori & kota persis dari bot responder */
-var CATS=[
- {key:"it",label:"IT & Teknologi",icon:"💻",kw:"programmer",func:null},
- {key:"web3",label:"Web3 & Kripto",icon:"🌐",kw:"blockchain",func:null},
- {key:"dagang",label:"Dagang & Retail",icon:"🛒",kw:"sales",func:["f8fc2163-d996-b82f-a170-7c308957b440","Penjualan dan Pemasaran"]},
- {key:"cafe",label:"Cafe & Resto",icon:"☕",kw:"barista",func:null},
- {key:"gudang",label:"Gudang & Logistik",icon:"📦",kw:"gudang",func:["a874da33-386e-be80-d2f5-d2600b4b077f","Logistik"]},
- {key:"admin",label:"Admin & CS",icon:"🏢",kw:"admin",func:["35ccaa13-417a-6fed-4c06-9f251b80e325","Layanan Pelanggan"]},
- {key:"pabrik",label:"Pabrik & Produksi",icon:"🏭",kw:"operator produksi",func:["563989b6-27cd-2ded-68d0-5922156df1e3","Operator"]},
- {key:"driver",label:"Driver & Kurir",icon:"🚗",kw:"kurir",func:["a874da33-386e-be80-d2f5-d2600b4b077f","Logistik"]},
- {key:"kesehatan",label:"Kesehatan",icon:"🏥",kw:"perawat",func:null},
- {key:"pendidikan",label:"Pendidikan",icon:"🎓",kw:"guru",func:["5e54322d-323f-c431-27bf-f3d21e7b7b0e","Edukasi"]},
- {key:"semua",label:"Semua Bidang",icon:"🌈",kw:"",func:null}
-];
-var CITIES=["Jakarta","Depok","Bogor","Bekasi","Tangerang","Bandung","Surabaya","Semarang","Yogyakarta","Medan","Makassar","Semua Kota / Remote"];
-var KARIRHUB="https://karirhub.kemnaker.go.id/lowongan-dalam-negeri/lowongan";
-function slug(t){return encodeURIComponent(t.trim().toLowerCase().replace(/ /g,"-"))}
-function karirhubUrl(c){ if(!c.func) return KARIRHUB;
-  return KARIRHUB+"?"+new URLSearchParams({"jobFunctions[0][id]":c.func[0],"jobFunctions[0][label]":c.func[1]}).toString(); }
-function jobstreetUrl(kw,city){ var b=kw?"https://id.jobstreet.com/id/"+slug(kw)+"-jobs":"https://id.jobstreet.com/id/jobs";
-  if(city&&city.indexOf("Semua")!==0) b+="/in-"+slug(city); return b; }
-function glintsUrl(kw,city){ var p=new URLSearchParams({country:"ID"});
-  if(kw)p.set("keyword",kw); if(city&&city.indexOf("Semua")!==0)p.set("locationName",city);
-  return "https://glints.com/id/opportunities/jobs/explore?"+p.toString(); }
-function kalibrrUrl(kw,city){ var w=kw; if(city&&city.indexOf("Semua")!==0)w=(w+" "+city).trim();
-  if(!w)return "https://www.kalibrr.id/id-ID/home";
-  return "https://www.kalibrr.id/id-ID/home/te/"+slug(w); }
-
-var S={cat:CATS[10],city:"Semua Kota / Remote"};
-var P={cat:CATS[3],city:"Jakarta"};
-
-function drawCats(el,state,attr){
-  el.innerHTML=CATS.map(function(c,i){
-    return '<button class="cat'+(state.cat.key===c.key?' on':'')+'" style="animation-delay:'+(i*35)+'ms" data-'+attr+'="'+c.key+'"><em>'+c.icon+'</em>'+esc(c.label)+'</button>';
-  }).join("");
-}
-function drawCities(el,state,attr){
-  el.innerHTML=CITIES.map(function(c){
-    return '<button class="chip'+(state.city===c?' on':'')+'" data-'+attr+'="'+esc(c)+'">'+(c.indexOf("Semua")===0?"🌏 ":"📍 ")+esc(c)+'</button>';
-  }).join("");
-}
-function drawSources(){
-  var c=S.cat, city=S.city;
-  document.getElementById("pick").textContent=c.icon+" "+c.label+" · "+city;
-  var rows=[
-    ["🏛️","Karirhub Kemnaker","Portal resmi pemerintah","RESMI",karirhubUrl(c)]
-  ];
-  if(c.key==="web3"){
-    rows.push(["🌐","Web3.career — Remote","Khusus loker Web3 & kripto","WEB3","https://web3.career/remote-jobs"]);
-    rows.push(["⛓️","Web3.career — Blockchain","Khusus loker Web3 & kripto","WEB3","https://web3.career/blockchain-jobs"]);
-  }
-  rows.push(["🔎","JobStreet","Cari "+(c.kw||"semua loker")+(city.indexOf("Semua")!==0?" di "+city:""),"",jobstreetUrl(c.kw,city)]);
-  rows.push(["🔎","Glints","Cari "+(c.kw||"semua loker")+(city.indexOf("Semua")!==0?" di "+city:""),"",glintsUrl(c.kw,city)]);
-  rows.push(["🔎","Kalibrr","Cari "+(c.kw||"semua loker")+(city.indexOf("Semua")!==0?" di "+city:""),"",kalibrrUrl(c.kw,city)]);
-  document.getElementById("sources").innerHTML=rows.map(function(r,i){
-    return '<a class="src" style="animation-delay:'+(i*60)+'ms" href="'+esc(r[4])+'" target="_blank" rel="noopener noreferrer"><span class="ic">'+r[0]+'</span><span><b>'+esc(r[1])+(r[3]?' <span class="tag">'+r[3]+'</span>':'')+'</b><small>'+esc(r[2])+'</small></span><span class="go">›</span></a>';
-  }).join("");
-}
-function drawAll(){
-  drawCats(document.getElementById("cats"),S,"c");
-  drawCities(document.getElementById("cities"),S,"k");
-  drawCats(document.getElementById("pcats"),P,"pc");
-  drawCities(document.getElementById("pcities"),P,"pk");
-  drawSources();
-}
-document.addEventListener("click",function(e){
-  var t=e.target.closest("button"); if(!t) return;
-  var find=function(k){return CATS.filter(function(c){return c.key===k})[0]};
-  if(t.dataset.c){S.cat=find(t.dataset.c);haptic();drawAll();}
-  else if(t.dataset.k){S.city=t.dataset.k;haptic();drawAll();}
-  else if(t.dataset.pc){P.cat=find(t.dataset.pc);haptic();drawAll();}
-  else if(t.dataset.pk){P.city=t.dataset.pk;haptic();drawAll();}
-});
-
-/* tab */
-var tabCari=document.getElementById("tab-cari"),tabPasang=document.getElementById("tab-pasang");
-function showTab(which){
-  haptic();
-  tabCari.classList.toggle("on",which==="cari");
-  tabPasang.classList.toggle("on",which==="pasang");
-  document.getElementById("panel-cari").classList.toggle("on",which==="cari");
-  document.getElementById("panel-pasang").classList.toggle("on",which==="pasang");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-tabCari.onclick=function(){showTab("cari")};
-tabPasang.onclick=function(){showTab("pasang")};
-if(location.hash==="#pasang") showTab("pasang");
-
-/* pasang loker */
-var BAD=["biaya admin","biaya pendaftaran","biaya registrasi","transfer dulu","transfer ke","deposit","uang jaminan","bayar dulu","pembayaran di awal","biaya pelatihan wajib","top up","topup","setoran awal","uang muka untuk melamar"];
-function val(id){return document.getElementById(id).value.trim()}
-function buildPost(){
-  var company=val("f-company"),title=val("f-title"),salary=val("f-salary"),
-      desc=val("f-desc"),contact=val("f-contact"),url=val("f-url");
-  var err=document.getElementById("form-err");
-  function fail(msg){err.textContent=msg;err.classList.add("on");
-    err.scrollIntoView({behavior:"smooth",block:"center"});return null;}
-  err.classList.remove("on");
-  if(!company||!title||!contact)
-    return fail("⚠️ Isi dulu yang bertanda *: nama perusahaan/toko, posisi, dan kontak.");
-  var all=(company+" "+title+" "+salary+" "+desc+" "+contact+" "+url).toLowerCase();
-  for(var i=0;i<BAD.length;i++){
-    if(all.indexOf(BAD[i])!==-1)
-      return fail("🚫 Loker ditolak: terdeteksi permintaan bayaran ke pelamar (\""+BAD[i]+"\"). Lokerin bersih tanpa scam — perusahaan asli tidak pernah minta uang untuk melamar.");
-  }
-  if(url&&!/^https?:\/\//i.test(url))
-    return fail("⚠️ Link lamar harus diawali https:// ya.");
-  var lines=["📣 PASANG LOKER — Lokerin","",
-    "💼 Posisi: "+title,
-    "🏢 Perusahaan: "+company,
-    "🗂️ Bidang: "+P.cat.icon+" "+P.cat.label,
-    "📍 Kota: "+P.city];
-  if(salary)lines.push("💰 Gaji: "+salary);
-  if(desc)lines.push("","📝 Deskripsi:",""+desc);
-  lines.push("","📲 Kontak: "+contact);
-  if(url)lines.push("🔗 Link lamar: "+url);
-  lines.push("","— Dikirim via Mini App Lokerin, mohon ditinjau admin 🙏");
-  return lines.join("\n");
-}
-document.getElementById("submit-post").onclick=function(){
-  var text=buildPost(); if(!text)return; haptic();
-  openLink("https://t.me/LalaGG_bot?text="+encodeURIComponent(text));
-};
-document.getElementById("copy-post").onclick=function(){
-  var text=buildPost(); if(!text)return; haptic();
-  var btn=this;
-  function done(){btn.textContent="✅ Tersalin! Tempel ke @LalaGG_bot atau admin @Syaripxyz";
-    setTimeout(function(){btn.textContent="📋 Salin Format Loker"},3500);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
-  } else fallback();
-  function fallback(){
-    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-    ta.select();try{document.execCommand("copy");done();}catch(e){}
-    document.body.removeChild(ta);
-  }
-};
-
-/* bagikan */
-document.getElementById("share").onclick=function(){
-  haptic();
-  var u="https://kingoftheland.github.io/nadia-pairing/lokerin/",
-      x="🔍 Cari loker asli dari sumber resmi, gratis di Lokerin by Syarip — bersih tanpa scam! 👇";
-  openLink("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x));
-};
-drawAll();
-</script>
-</body>
-</html>
+warn.innerHTML=WARN;credit.innerHTML=CREDIT;
+let S={cat:"semua",city:"Semua Kota / Remote"};
+citySel.innerHTML=CITIES.map(c=>`<option ${c===S.city?"selected":""}>${c}</option>`).join("");
+function draw(){tiles.innerHTML=CATS.map((c,i)=>{const p=c[1].split(" ");
+return `<button class="tile ${S.cat===c[0]?'on':''}" data-c="${c[0]}" style="animation-delay:${i*45}ms"><em>${p[0]}</em>${p.slice(1).join(" ")}</button>`}).join("");
+srcs.innerHTML=linkBtns(S.cat,S.city,"src");}
+tiles.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){S.cat=b.dataset.c;draw();}});
+citySel.onchange=()=>{S.city=citySel.value;draw();};
+const drawerEl=document.getElementById("drawer"),shade=document.getElementById("shade");
+const tog=o=>{drawerEl.classList.toggle("on",o);shade.classList.toggle("on",o);};
+burger.onclick=()=>tog(true);shade.onclick=()=>tog(false);
+drawerEl.addEventListener("click",e=>{if(e.target.tagName==="A")tog(false);});
+form.innerHTML=fieldHTML("perusahaan","Nama perusahaan / toko *","cth. nama toko kamu")+fieldHTML("posisi","Posisi *","cth. Barista")+bidangSelect()+kotaSelect()+fieldHTML("gaji","Gaji (opsional)","cth. Rp3–4 jt")+fieldHTML("kontak","Kontak WhatsApp / email *","cth. 08xx")+`<label class="fld wide"><span>Deskripsi singkat</span><textarea data-f="deskripsi" rows="3"></textarea></label><div class="wide">${fieldHTML("link","Link lamar (opsional)","https://…")}</div>`;
+send.onclick=()=>submitPasang(collect(form),msg);copy.onclick=()=>copyPasang(collect(form),msg);
+draw();</script></body></html>
