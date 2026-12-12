@@ -28,9 +28,9 @@ main{flex:1;overflow:hidden;position:relative}
 .chatrow time{font-size:11.5px;color:var(--mut);display:block}
 .badge{background:var(--badge);color:#fff;border-radius:50%;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11.5px;font-weight:700;padding:0 5px;margin-top:4px}
 nav.tabs{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:50;pointer-events:auto}
-nav.tabs button{flex:1;background:none;border:0;padding:8px 0 7px;font:inherit;font-size:12.5px;color:var(--mut);cursor:pointer}
+nav.tabs button{flex:1;background:none;border:0;padding:8px 0 7px;font:inherit;font-size:11.5px;color:var(--mut);cursor:pointer;transition:color .2s,transform .15s}nav.tabs button:active{transform:scale(.92)}
 nav.tabs button span{display:block;font-size:21px}
-nav.tabs button.on{color:var(--teal);font-weight:700}
+nav.tabs button.on{color:var(--teal);font-weight:700}nav.tabs button.on span{transform:translateY(-2px) scale(1.12)}nav.tabs button span{transition:transform .2s}.screen{animation:tabIn .25s ease}@keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.screen{animation:none}nav.tabs button,nav.tabs button span{transition:none}}
 #room{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--chatbg);background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1.4px);background-size:22px 22px;transform:translateX(100%);transition:transform .3s ease;z-index:8}
 #room.open{transform:none}
 #roomHead{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px}
@@ -138,6 +138,29 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <button class="bigbtn alt" id="share-grup" type="button">📤 Bagikan Grup ke Teman</button></div>
 <div class="foot">Dibuat oleh Syarip (@Syaripxyz) · Lokerin — Cari kerja, tanpa ribet</div>
 </div></section>
+<section class="screen hide" id="tab-game"><div class="sec"><h2>🎮 Game Lokerin</h2>
+<p>Main sambil belajar soal kerja &amp; anti-penipuan. Skor tersimpan di HP kamu.</p></div>
+<div id="gameTab" style="padding:0 14px 18px"></div></section>
+<section class="screen hide" id="tab-status"><div class="sec"><h2>🌍 Status Global</h2>
+<p>Semua anggota bisa lihat statusmu di chat global — lagi cari kerja atau lagi rekrut, langsung interaksi di grup.</p></div>
+<div class="chan-info">
+<div class="chan-card"><h3>🙋 Lagi Cari Kerja</h3>
+<ul><li>📣 Pasang status keahlian &amp; kotamu</li>
+<li>👀 Dilihat semua anggota grup global</li>
+<li>💬 Pemberi kerja bisa langsung chat kamu</li></ul>
+<a class="bigbtn" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Lewat Bot</a></div>
+<div class="chan-card"><h3>🏢 Lagi Rekrut</h3>
+<ul><li>📣 Umumkan kebutuhan karyawanmu</li>
+<li>✅ Status ditinjau admin dulu sebelum tayang — bersih tanpa scam</li>
+<li>❤️ Anggota bisa kasih reaksi &amp; komentar</li></ul>
+<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Rekrut</a></div>
+<div class="chan-card"><h3>💬 Chat Global</h3>
+<ul><li>🌍 Lihat status semua anggota</li>
+<li>🤝 Komentar, reaksi, dan saling bantu</li>
+<li>🚫 Dilarang spam &amp; loker minta bayaran</li></ul>
+<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/diskusilokerin" target="_blank" rel="noopener">🌍 Lihat Chat Global</a></div>
+<div class="foot">Dibuat oleh Syarip (@Syaripxyz) · Lokerin — Cari kerja, tanpa ribet</div>
+</div></section>
 <section class="screen hide" id="tab-profil"><div class="sec"><h2>Profil Saya</h2>
 <p>Tersimpan di HP ini.</p>
 <div class="pf-top"><div class="pf-photo" id="pf-photobox">👤</div>
@@ -173,8 +196,10 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 </main>
 <nav class="tabs">
 <button data-tab="chat" class="on"><span>💬</span>Chat</button>
+<button data-tab="status"><span>🌍</span>Status</button>
+<button data-tab="game"><span>🎮</span>Game</button>
 <button data-tab="saluran"><span>📢</span>Saluran</button>
-<button data-tab="profil"><span>👤</span>Profil Saya</button>
+<button data-tab="profil"><span>👤</span>Profil</button>
 </nav></div>
 <script>
 "use strict";
@@ -233,7 +258,8 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
  if(window.closeRoom)window.closeRoom();else $("room").classList.remove("open");
  if(document.activeElement)document.activeElement.blur();
  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
- ["chat","saluran","profil"].forEach(t=>$("tab-"+t).classList.toggle("hide",t!==b.dataset.tab));});
+ ["chat","status","game","saluran","profil"].forEach(t=>$("tab-"+t).classList.toggle("hide",t!==b.dataset.tab));
+ if(b.dataset.tab==="game"&&window.LokerinGames)window.LokerinGames.mount($("gameTab"));});
 function share(){const u="https://t.me/LalaGG_bot",x="Cari kerja tanpa ribet dan anti penipuan di Lokerin";
  if(navigator.share)navigator.share({title:"Lokerin",text:x,url:u}).catch(()=>{});
  else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x),"_blank");}
