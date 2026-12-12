@@ -73,6 +73,10 @@ input[type=tel],input[type=email],input[type=date]{width:100%;border:1.5px solid
 .pf-msg.err{color:#B91C1C}.pf-msg.ok{color:#047857}
 .pf-check{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--ink);margin:12px 0 0;cursor:pointer}
 .pf-check input{width:18px;height:18px;accent-color:var(--teal)}
+.pf-sosmed-h{font-weight:800;color:var(--ink);margin:18px 0 2px;font-size:15px}
+.pf-sosmed-row{display:flex;gap:8px;align-items:stretch}
+.pf-sosmed-row input{flex:1;min-width:0}
+.pf-open{border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:12px;padding:0 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .bigbtn.danger{background:#fff;color:#B91C1C;border:1.5px solid #FCA5A5}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
@@ -117,6 +121,12 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <label>Kota</label><input type="text" id="pf-kota" maxlength="80" placeholder="mis. Depok">
 <label>Keahlian / posisi diinginkan</label><input type="text" id="pf-skill" maxlength="80" placeholder="mis. Barista, Admin, Driver">
 <label>Status</label><select id="pf-status"><option>Lagi cari kerja</option><option>Lagi rekrut karyawan</option><option>Sudah kerja</option></select>
+<div class="pf-sosmed-h">🔗 Kaitkan Sosmed (opsional)</div>
+<p style="margin:2px 0 4px;font-size:13px">Buat verifikasi keaslian profil oleh admin Lokerin.</p>
+<label>📸 Instagram</label><div class="pf-sosmed-row"><input type="text" id="pf-ig" maxlength="120" placeholder="mis. @budi.santoso" autocomplete="off"><button type="button" class="pf-open" id="pf-open-ig">Buka</button></div>
+<label>👥 Facebook</label><div class="pf-sosmed-row"><input type="text" id="pf-fb" maxlength="160" placeholder="mis. facebook.com/budi.santoso" autocomplete="off"><button type="button" class="pf-open" id="pf-open-fb">Buka</button></div>
+<label>🎵 TikTok</label><div class="pf-sosmed-row"><input type="text" id="pf-tiktok" maxlength="120" placeholder="mis. @budi.santoso" autocomplete="off"><button type="button" class="pf-open" id="pf-open-tiktok">Buka</button></div>
+<label>💼 LinkedIn</label><div class="pf-sosmed-row"><input type="text" id="pf-linkedin" maxlength="160" placeholder="mis. linkedin.com/in/budi-santoso" autocomplete="off"><button type="button" class="pf-open" id="pf-open-linkedin">Buka</button></div>
 <div class="pf-msg" id="pf-msg" aria-live="polite"></div>
 <button class="bigbtn" id="pf-save">Simpan Profil</button>
 <label class="pf-check"><input type="checkbox" id="pf-inc-telp" maxlength="80"> Sertakan nomor HP saat bagikan profil</label>
@@ -201,7 +211,7 @@ function share(){const u="https://t.me/LalaGG_bot",x="Cari kerja tanpa ribet dan
  if(navigator.share)navigator.share({title:"Lokerin",text:x,url:u}).catch(()=>{});
  else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x),"_blank");}
 $("shareTop").onclick=share;$("pf-share").onclick=share;
-const PF_FIELDS=["nama","telp","email","lahir","skill","kota","status"];
+const PF_FIELDS=["nama","telp","email","lahir","skill","kota","status","ig","fb","tiktok","linkedin"];
 let pfFoto="";
 function pfMsg(t,ok){const m=$("pf-msg");m.textContent=t;m.className="pf-msg "+(ok?"ok":"err");}
 function pfUmur(iso){if(!iso)return null;const d=new Date(iso+"T00:00:00");if(isNaN(d))return null;
@@ -215,6 +225,35 @@ function pfLoad(){try{const p=JSON.parse(localStorage.getItem("lokerin-profil")|
  PF_FIELDS.forEach(k=>{if(p[k])$("pf-"+k).value=p[k];});
  pfFoto=typeof p.foto==="string"&&p.foto.startsWith("data:image/")?p.foto:"";}catch(e){pfFoto="";}
  pfShowFoto();pfShowUmur();}
+const SOSMED_DOM={ig:["instagram.com"],fb:["facebook.com","fb.com","m.facebook.com","www.facebook.com"],tiktok:["tiktok.com","www.tiktok.com"],linkedin:["linkedin.com","www.linkedin.com","id.linkedin.com"]};
+const SOSMED_LBL={ig:"Instagram",fb:"Facebook",tiktok:"TikTok",linkedin:"LinkedIn"};
+function validSosmed(platform,text){
+ let t=String(text||"").trim();
+ if(!t||t.length>200||/[<>"' \t\n]/.test(t))return null;
+ if(/^(javascript|data|vbscript|file):/i.test(t))return null;
+ t=t.replace(/^https?:\/\//i,"").replace(/^(www\.|m\.)/i,"");
+ let path=t;
+ if(t.includes("/")){const i=t.indexOf("/"),dom=t.slice(0,i).toLowerCase();
+  if(!SOSMED_DOM[platform].includes(dom)&&!SOSMED_DOM[platform].includes("www."+dom))return null;
+  path=t.slice(i+1);}
+ else if(t.includes(".")&&!t.startsWith("@")&&platform!=="ig"&&/^[A-Za-z0-9-]+\.[A-Za-z]{2,}$/.test(t))return null;
+ path=path.replace(/^\/+|\/+$/g,"").split("?")[0].split("#")[0];
+ if(platform==="ig"){const u=path.replace(/^@/,"");
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(u)||u.startsWith(".")||u.endsWith(".")||u.includes(".."))return null;
+  return "https://instagram.com/"+u;}
+ if(platform==="tiktok"){const u=path.replace(/^@/,"");
+  if(!/^[A-Za-z0-9._]{2,24}$/.test(u)||u.endsWith("."))return null;
+  return "https://www.tiktok.com/@"+u;}
+ if(platform==="fb"){
+  if(/^profile\.php/i.test(path)){const m=(t.includes("/")?t.slice(t.indexOf("/")+1):t).match(/^profile\.php\?id=(\d{5,20})$/i);
+   return m?"https://www.facebook.com/profile.php?id="+m[1]:null;}
+  const u=path.replace(/^@/,"");
+  if(!/^[A-Za-z0-9.]{5,50}$/.test(u)||u.startsWith(".")||u.endsWith(".")||u.includes(".."))return null;
+  return "https://www.facebook.com/"+u;}
+ const m=path.match(/^(in|company)\/([A-Za-z0-9-]{3,100})$/i);
+ if(m)return "https://www.linkedin.com/"+m[1].toLowerCase()+"/"+m[2];
+ if(/^[A-Za-z0-9-]{3,100}$/.test(path))return "https://www.linkedin.com/in/"+path;
+ return null;}
 function pfValidate(p){
  if(p.nama.length<3)return "Isi nama lengkap dulu ya.";
  const tel=p.telp.replace(/[\s.\-()]/g,"");
@@ -223,8 +262,16 @@ function pfValidate(p){
  const a=pfUmur(p.lahir);
  if(a===null)return "Isi tanggal lahir dulu ya.";
  if(a<15||a>70)return "Tanggal lahir untuk profil kerja: umur 15–70 tahun.";
+ for(const k of ["ig","fb","tiktok","linkedin"]){
+  if(p[k]){const url=validSosmed(k,p[k]);
+   if(!url)return SOSMED_LBL[k]+" belum valid, isi username/link "+SOSMED_LBL[k]+" resmi ya.";
+   p[k]=url;$("pf-"+k).value=url;}}
  return "";}
 pfLoad();
+["ig","fb","tiktok","linkedin"].forEach(k=>{$("pf-open-"+k).onclick=()=>{
+ const url=validSosmed(k,$("pf-"+k).value.trim());
+ if(!url){pfMsg(SOSMED_LBL[k]+" belum diisi/valid, isi dulu ya.",false);return;}
+ window.open(url,"_blank","noopener");};});
 $("pf-lahir").addEventListener("change",pfShowUmur);
 $("pf-photobtn").onclick=()=>$("pf-foto").click();
 $("pf-photodel").onclick=()=>{pfFoto="";$("pf-foto").value="";pfShowFoto();pfMsg("Foto dihapus. Ketuk Simpan Profil untuk menyimpan perubahan.",true);};
@@ -255,6 +302,7 @@ $("pf-share-profile").onclick=()=>{const p={};PF_FIELDS.forEach(k=>p[k]=$("pf-"+
  if(a!==null)lines.push("Umur: "+a+" tahun");
  if(p.kota)lines.push("Kota: "+p.kota);
  if(p.skill)lines.push("Keahlian / posisi: "+p.skill);
+ for(const k of ["ig","fb","tiktok","linkedin"])if(p[k])lines.push(SOSMED_LBL[k]+": "+p[k]);
  if($("pf-inc-telp").checked)lines.push("HP/WA: "+p.telp);
  if($("pf-inc-email").checked)lines.push("Gmail: "+p.email);
  lines.push("Lokerin: https://t.me/LalaGG_bot");
@@ -351,7 +399,7 @@ pasang(){const d={};bub("📣 Pasang Lowongan — gratis, ditinjau admin dulu se
   const txt="📣 LOWONGAN BARU\n\n🏢 "+d.perusahaan+"\n💼 Posisi: "+d.posisi+"\n🗂️ Bidang: "+d.bidang+"\n📍 Kota: "+d.kota+(d.gaji?"\n💰 Gaji: "+d.gaji:"")+"\n\n"+d.deskripsi+"\n\n📩 Lamar ke: "+d.kontak+"\n\nvia Lokerin — Cari kerja, tanpa ribet";
   bub("Ringkasan lowonganmu:\n\n"+txt);
   bub("Kirim ke admin buat ditinjau, nanti tayang di @lokerinid. Gratis.");
-  linkCard("📨 Kirim ke Admin @Syaripxyz","Kirim ringkasan di atas ke admin","https://t.me/Syaripxyz");
+  linkCard("📨 Kirim Lewat Bot Lokerin","Tercatat, admin langsung dapat pemberitahuan & verifikasi","https://t.me/LalaGG_bot?start=pasang");
   copyText(txt,"📋 Salin lowongan");};
  next(0);},
 cv(){const d={};bub("📄 Buat CV — jawab 7 pertanyaan, CV langsung jadi. Data cuma di HP kamu, tidak dikirim ke server.");
@@ -408,7 +456,7 @@ lapor(){bub("🚨 Lapor Penipuan\n\nCiri loker scam:\n• Minta biaya admin / tr
  const d={};const qs=[["Nama perusahaan / akun penipunya?","siapa"],["Link / nomor kontaknya?","kontak"],["Kronologi singkatnya?","kronologi"]];
  const next=i=>{if(i<qs.length)return ask(qs[i][0],v=>{d[qs[i][1]]=v;next(i+1);});
   const txt="🚨 LAPORAN LOKER PENIPUAN\n\nPerusahaan/akun: "+d.siapa+"\nLink/nomor: "+d.kontak+"\nKronologi: "+d.kronologi+"\n\nDilaporkan via Lokerin";
-  bub(txt);linkCard("📨 Kirim ke Admin @Syaripxyz","Kirim laporan di atas ke admin","https://t.me/Syaripxyz");
+  bub(txt);linkCard("📨 Kirim Lewat Bot Lokerin","Tercatat, admin langsung dapat pemberitahuan","https://t.me/LalaGG_bot?start=lapor");
   copyText(txt,"📋 Salin laporan");};
  chips(["📝 Buat laporan"],()=>next(0));},
 kebutuhan(){bub("🧰 Kebutuhan Kerja — mau yang mana?");
