@@ -96,7 +96,7 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 .foot{text-align:center;color:var(--mut);font-size:12.5px;padding:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><style id="lk-aurora-v4">
-.lk-card{position:relative;isolation:isolate;color:#fff;background:linear-gradient(120deg,#052f73,#0b5ed7,#00a6c8,#123f9e,#052f73);background-size:300% 300%;animation:lkIn .7s cubic-bezier(.2,1.4,.4,1),lkAurora 14s ease-in-out infinite;box-shadow:0 10px 28px rgba(5,47,115,.35)}
+.lk-card{position:relative;isolation:isolate;color:#fff;background:linear-gradient(120deg,#052f73,#0b5ed7,#006d9e,#123f9e,#052f73);background-size:300% 300%;animation:lkIn .7s cubic-bezier(.2,1.4,.4,1),lkAurora 14s ease-in-out infinite;box-shadow:0 10px 28px rgba(5,47,115,.35)}
 @keyframes lkAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .lk-card::before{content:"💼   📌   📄   🎤   🧮   💼   📌";position:absolute;inset:auto 0 8px 0;z-index:0;font-size:26px;letter-spacing:14px;white-space:nowrap;opacity:.16;pointer-events:none;animation:lkFloat 7s ease-in-out infinite alternate}
 @keyframes lkFloat{from{transform:translateY(10px) rotate(-1deg)}to{transform:translateY(-46px) rotate(1deg)}}
@@ -974,13 +974,13 @@ return {mount};
  background:#0b5ed7;color:#fff;padding:10px 18px;border-radius:999px;font:600 14px system-ui,sans-serif;
  box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:.3s;pointer-events:none;max-width:88vw;text-align:center}
 .lk-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.lk-card{margin:12px;border-radius:18px;overflow:hidden;background:#fff;color:#123;
- box-shadow:0 6px 22px rgba(11,94,215,.18);animation:lkIn .7s cubic-bezier(.2,1.4,.4,1)}
+.lk-card{margin:12px;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#052f73,#0b5ed7,#006d9e,#123f9e,#052f73);background-size:300% 300%;color:#fff;
+ box-shadow:0 10px 28px rgba(5,47,115,.35);animation:lkIn .7s cubic-bezier(.2,1.4,.4,1),lkAurora 14s ease-in-out infinite}
 @keyframes lkIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
 .lk-card img{width:100%;display:block}
 .lk-card .lk-body{padding:12px 14px 14px;font-family:system-ui,sans-serif}
 .lk-card h2{margin:0 0 4px;font-size:17px}
-.lk-card p{margin:0 0 10px;font-size:13.5px;color:#456;line-height:1.45}
+.lk-card p{margin:0 0 10px;font-size:13.5px;color:#eaf4ff;line-height:1.45}
 .lk-quick{display:flex;gap:8px;flex-wrap:wrap}
 .lk-quick a,.lk-quick button{border:0;cursor:pointer;text-decoration:none;background:#e8f1fe;color:#0b5ed7;
  font:600 13px system-ui,sans-serif;padding:8px 13px;border-radius:999px;transition:.15s}
