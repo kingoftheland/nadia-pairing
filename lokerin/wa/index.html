@@ -18,6 +18,7 @@ main{flex:1;overflow:hidden;position:relative}
 .screen{position:absolute;inset:0;overflow-y:auto;background:#fff;transition:transform .28s ease,opacity .28s ease}
 .screen.hide{transform:translateX(24px);opacity:0;pointer-events:none}
 .searchbar{margin:10px 14px;background:#F0F2F5;border-radius:24px;padding:9px 14px;color:var(--mut);font-size:14px}
+.status-card{cursor:pointer}
 .chatrow{display:flex;gap:13px;padding:11px 16px;cursor:pointer;align-items:center}
 .chatrow:active{background:#F0F2F5}
 .av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:24px;flex:none;color:#fff}
@@ -144,21 +145,21 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <section class="screen hide" id="tab-status"><div class="sec"><h2>🌍 Status Global</h2>
 <p>Semua anggota bisa lihat statusmu di chat global — lagi cari kerja atau lagi rekrut, langsung interaksi di grup.</p></div>
 <div class="chan-info">
-<div class="chan-card"><h3>🙋 Lagi Cari Kerja</h3>
+<div class="chan-card status-card" data-status-chat="cari"><h3>🙋 Lagi Cari Kerja</h3>
 <ul><li>📣 Pasang status keahlian &amp; kotamu</li>
 <li>👀 Dilihat semua anggota grup global</li>
 <li>💬 Pemberi kerja bisa langsung chat kamu</li></ul>
-<a class="bigbtn" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Lewat Bot</a></div>
-<div class="chan-card"><h3>🏢 Lagi Rekrut</h3>
+<a class="bigbtn" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Lewat Bot</a><button class="bigbtn alt status-chat-btn" type="button" data-status-chat="cari" style="width:100%;margin-top:8px">💬 Chat</button></div>
+<div class="chan-card status-card" data-status-chat="rekrut"><h3>🏢 Lagi Rekrut</h3>
 <ul><li>📣 Umumkan kebutuhan karyawanmu</li>
 <li>✅ Status ditinjau admin dulu sebelum tayang — bersih tanpa scam</li>
 <li>❤️ Anggota bisa kasih reaksi &amp; komentar</li></ul>
-<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Rekrut</a></div>
-<div class="chan-card"><h3>💬 Chat Global</h3>
+<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Rekrut</a><button class="bigbtn alt status-chat-btn" type="button" data-status-chat="rekrut" style="width:100%;margin-top:8px">💬 Chat</button></div>
+<div class="chan-card status-card" data-status-chat="global"><h3>💬 Chat Global</h3>
 <ul><li>🌍 Lihat status semua anggota</li>
 <li>🤝 Komentar, reaksi, dan saling bantu</li>
 <li>🚫 Dilarang spam &amp; loker minta bayaran</li></ul>
-<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/diskusilokerin" target="_blank" rel="noopener">🌍 Lihat Chat Global</a></div>
+<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/diskusilokerin" target="_blank" rel="noopener">🌍 Lihat Chat Global</a><button class="bigbtn alt status-chat-btn" type="button" data-status-chat="global" style="width:100%;margin-top:8px">💬 Chat</button></div>
 <div class="foot">Dibuat oleh Syarip (@Syaripxyz) · Lokerin — Cari kerja, tanpa ribet</div>
 </div></section>
 <section class="screen hide" id="tab-profil"><div class="sec"><h2>Profil Saya</h2>
@@ -177,10 +178,10 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <label>✏️ Bio (opsional)</label><textarea id="pf-bio" maxlength="160" rows="2" placeholder="Opsional"></textarea><div class="pf-bio-count" id="pf-bio-count">0/160</div>
 <div class="pf-sosmed-h">🔗 Kaitkan Sosmed (opsional)</div>
 <p style="margin:2px 0 4px;font-size:13px">Buat verifikasi keaslian profil oleh admin Lokerin.</p>
-<label>📸 Instagram</label><div class="pf-sosmed-row"><input type="text" id="pf-ig" maxlength="120" placeholder="Link profil Instagram" autocomplete="off"><button type="button" class="pf-open" id="pf-open-ig">Buka</button></div>
-<label>👥 Facebook</label><div class="pf-sosmed-row"><input type="text" id="pf-fb" maxlength="160" placeholder="Link profil Facebook" autocomplete="off"><button type="button" class="pf-open" id="pf-open-fb">Buka</button></div>
-<label>🎵 TikTok</label><div class="pf-sosmed-row"><input type="text" id="pf-tiktok" maxlength="120" placeholder="Link profil TikTok" autocomplete="off"><button type="button" class="pf-open" id="pf-open-tiktok">Buka</button></div>
-<label>💼 LinkedIn</label><div class="pf-sosmed-row"><input type="text" id="pf-linkedin" maxlength="160" placeholder="Link profil LinkedIn" autocomplete="off"><button type="button" class="pf-open" id="pf-open-linkedin">Buka</button></div>
+<label>📸 Instagram</label><div class="pf-sosmed-row"><input type="text" id="pf-ig" maxlength="120" placeholder="Opsional" autocomplete="off"><button type="button" class="pf-open" id="pf-open-ig">Buka</button></div>
+<label>👥 Facebook</label><div class="pf-sosmed-row"><input type="text" id="pf-fb" maxlength="160" placeholder="Opsional" autocomplete="off"><button type="button" class="pf-open" id="pf-open-fb">Buka</button></div>
+<label>🎵 TikTok</label><div class="pf-sosmed-row"><input type="text" id="pf-tiktok" maxlength="120" placeholder="Opsional" autocomplete="off"><button type="button" class="pf-open" id="pf-open-tiktok">Buka</button></div>
+<label>💼 LinkedIn</label><div class="pf-sosmed-row"><input type="text" id="pf-linkedin" maxlength="160" placeholder="Opsional" autocomplete="off"><button type="button" class="pf-open" id="pf-open-linkedin">Buka</button></div>
 <div class="pf-msg" id="pf-msg" aria-live="polite"></div>
 <button class="bigbtn" id="pf-save">Simpan Profil</button>
 <label class="pf-check"><input type="checkbox" id="pf-inc-telp" maxlength="80"> Sertakan nomor HP saat bagikan profil</label>
@@ -234,6 +235,7 @@ function links(catKey,city){const c=CATS.find(x=>x[0]===catKey),kw=c[2];
  return out;}
 const CONTACTS=[
 ["admin","📌","#075E54","Admin Lokerin","Selamat datang di Lokerin! 👋","06.41",1],
+["status","🌍","#0E7490","Status Global","Status anggota — ketuk buat interaksi","06.49",0],
 ["cari","🔍","#2563EB","Cari Loker","Pilih bidang, langsung ke sumber resmi","06.40",11],
 ["pasang","📣","#7C3AED","Pasang Lowongan","Buat perusahaan/toko yang lagi rekrut","06.39",0],
 ["cv","📄","#0891B2","Buat CV","7 pertanyaan, CV langsung jadi","06.38",0],
@@ -317,8 +319,8 @@ function pfValidate(p){
  if(p.bio.length>160)return "Bio maksimal 160 karakter ya.";
  if(p.nama.length<3)return "Isi nama lengkap dulu ya.";
  const tel=p.telp.replace(/[\s.\-()]/g,"");
- if(!/^(\+62|62|0)8\d{7,11}$/.test(tel))return "Nomor HP belum sesuai format Indonesia, mis. 081234567890.";
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email))return "Gmail belum sesuai format, mis. nama@gmail.com.";
+ if(!/^(\+62|62|0)8\d{7,11}$/.test(tel))return "Nomor HP belum sesuai format Indonesia.";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email))return "Gmail belum sesuai format.";
  const a=pfUmur(p.lahir);
  if(a===null)return "Isi tanggal lahir dulu ya.";
  if(a<15||a>70)return "Tanggal lahir untuk profil kerja: umur 15–70 tahun.";
@@ -430,11 +432,23 @@ function openRoom(id){const c=CONTACTS.find(x=>x[0]===id);if(!c)return;
 window.closeRoom=()=>{flow=null;$("room").classList.remove("open");};
 $("back").onclick=()=>window.closeRoom();
 document.querySelectorAll(".chatrow").forEach(r=>r.onclick=()=>openRoom(r.dataset.id));
+document.querySelectorAll("[data-status-chat]").forEach(el=>el.addEventListener("click",e=>{if(e.target.closest("a"))return;e.stopPropagation();gotoChatFromStatus(el.dataset.statusChat);}));
 function send(){const v=$("input").value.trim();if(!v)return;$("input").value="";bub(v,true);
  if(/^(batal|cancel)$/i.test(v)&&flow){flow=null;bub("❌ Oke, dibatalkan. Ketuk ← buat pilih menu lain ya.");}
  else if(flow){const f=flow;flow=null;f.cb(v);}else bub("Pilih menu lewat tombol di atas ya, atau ketuk ← buat balik ke daftar chat. 👈");}
 $("send").onclick=send;$("input").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+let statusCtx="";
+function gotoChatFromStatus(ctx){statusCtx=ctx||"";const t=document.querySelector('nav.tabs button[data-tab="chat"]');if(t)t.click();openRoom("status");}
+window.gotoChatFromStatus=gotoChatFromStatus;
 const FLOWS={
+status(){const ctx=statusCtx;statusCtx="";
+ const judul=ctx==="cari"?"🙋 Status: Lagi Cari Kerja":ctx==="rekrut"?"🏢 Status: Lagi Rekrut":"🌍 Status Global";
+ bub(judul+"\n\nIni ruang chat Status Global Lokerin — kayak WA, dari status langsung masuk chat. 💬");
+ bub(ctx==="cari"?"Mau pasang status cari kerja, atau mau chat pemberi kerja? Statusmu ditinjau admin dulu sebelum tayang di grup global, bersih tanpa scam.":ctx==="rekrut"?"Mau umumkan lagi rekrut, atau mau chat pelamar? Status rekrut ditinjau admin dulu sebelum tayang di grup global, bersih tanpa scam.":"Lihat status semua anggota, kasih reaksi ❤️👍, komentar, dan saling bantu di chat global.");
+ linkCard("✏️ Buat Status Lewat Bot","Pasang statusmu, ditinjau admin dulu","https://t.me/LalaGG_bot?start=status");
+ linkCard("🌍 Chat Global","@diskusilokerin — status & interaksi semua anggota","https://t.me/diskusilokerin");
+ linkCard("👤 Hubungi Admin","Chat langsung admin @Syaripxyz","https://t.me/Syaripxyz");
+ bub("Ketuk ← buat balik ke daftar chat, atau pindah tab di bawah kapan saja. 👇");},
 game(){const d=document.createElement("div");d.className="bub bot";d.style.maxWidth="94%";msgs.appendChild(d);window.LokerinGames.mount(d);msgs.scrollTop=msgs.scrollHeight;},
 admin(){bub("📌 Selamat datang di Lokerin!\n\nChannel ini dibuat oleh Syarip (@Syaripxyz) buat bantu kamu dapat kerja dari sumber resmi, tanpa scam. Cari kerja, tanpa ribet. 🙌");
  bub("⚠️ Perusahaan asli TIDAK PERNAH minta bayaran dari pelamar. Ada yang minta transfer = penipuan, laporkan lewat menu Lapor Penipuan.");
