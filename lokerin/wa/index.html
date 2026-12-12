@@ -27,7 +27,7 @@ main{flex:1;overflow:hidden;position:relative}
 .chatrow .meta{text-align:right;flex:none}
 .chatrow time{font-size:11.5px;color:var(--mut);display:block}
 .badge{background:var(--badge);color:#fff;border-radius:50%;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11.5px;font-weight:700;padding:0 5px;margin-top:4px}
-nav.tabs{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:50;pointer-events:auto}
 nav.tabs button{flex:1;background:none;border:0;padding:8px 0 7px;font:inherit;font-size:12.5px;color:var(--mut);cursor:pointer}
 nav.tabs button span{display:block;font-size:21px}
 nav.tabs button.on{color:var(--teal);font-weight:700}
@@ -66,6 +66,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .foot{text-align:center;color:var(--mut);font-size:12.5px;padding:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="lk-aurora-v4">
+.lk-card{position:relative;isolation:isolate;color:#fff;background:linear-gradient(120deg,#052f73,#0b5ed7,#00a6c8,#123f9e,#052f73);background-size:300% 300%;animation:lkIn .7s cubic-bezier(.2,1.4,.4,1),lkAurora 14s ease-in-out infinite;box-shadow:0 10px 28px rgba(5,47,115,.35)}
+@keyframes lkAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.lk-card::before{content:"💼   📌   📄   🎤   🧮   💼   📌";position:absolute;inset:auto 0 8px 0;z-index:0;font-size:26px;letter-spacing:14px;white-space:nowrap;opacity:.16;pointer-events:none;animation:lkFloat 7s ease-in-out infinite alternate}
+@keyframes lkFloat{from{transform:translateY(10px) rotate(-1deg)}to{transform:translateY(-46px) rotate(1deg)}}
+.lk-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:lkShine 5.5s ease-in-out infinite}
+@keyframes lkShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.lk-card img{position:relative;z-index:1;mix-blend-mode:multiply;filter:saturate(1.15)}
+.lk-card .lk-body{position:relative;z-index:3}
+.lk-card h2{color:#fff;text-shadow:0 1px 8px rgba(0,20,60,.45)}
+.lk-card p{color:#eaf4ff;text-shadow:0 1px 6px rgba(0,20,60,.4)}
+.lk-quick a,.lk-quick button{background:rgba(255,255,255,.94);color:#0747a6;box-shadow:0 3px 10px rgba(0,20,60,.25)}
+@media (prefers-reduced-motion:reduce){.lk-card,.lk-card::before,.lk-card::after{animation:none!important}.lk-card{background-position:50% 50%}}
 </style></head><body>
 <div id="app">
 <header><div class="logo">📍</div><div><h1>Loker<i>in</i></h1><p>Cari kerja, tanpa ribet</p></div><div class="sp"></div>
@@ -154,6 +167,8 @@ $("chanlist").innerHTML=CHANS.map(c=>
  <div class="mid"><b>${c[2]}</b><small>${c[3]}</small></div>
  ${c[4]?`<a class="follow" href="${c[4]}" target="_blank" rel="noopener">${c[5]}</a>`:`<span class="follow soon">${c[5]}</span>`}</div>`).join("");
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+ if(window.closeRoom)window.closeRoom();else $("room").classList.remove("open");
+ if(document.activeElement)document.activeElement.blur();
  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
  ["chat","saluran","profil"].forEach(t=>$("tab-"+t).classList.toggle("hide",t!==b.dataset.tab));});
 function share(){const u="https://t.me/LalaGG_bot",x="Cari kerja tanpa ribet dan anti penipuan di Lokerin";
@@ -213,7 +228,8 @@ const SCAM=/biaya admin|transfer|deposit|uang muka|bayar dulu|admin fee|top ?up/
 function openRoom(id){const c=CONTACTS.find(x=>x[0]===id);if(!c)return;
  $("roomName").textContent=c[3];const av=$("roomAv");av.textContent=c[1];av.style.background=c[2];
  msgs.innerHTML="";flow=null;$("room").classList.add("open");FLOWS[id]();}
-$("back").onclick=()=>$("room").classList.remove("open");
+window.closeRoom=()=>{flow=null;$("room").classList.remove("open");};
+$("back").onclick=()=>window.closeRoom();
 document.querySelectorAll(".chatrow").forEach(r=>r.onclick=()=>openRoom(r.dataset.id));
 function send(){const v=$("input").value.trim();if(!v)return;$("input").value="";bub(v,true);
  if(/^(batal|cancel)$/i.test(v)&&flow){flow=null;bub("❌ Oke, dibatalkan. Ketuk ← buat pilih menu lain ya.");}
