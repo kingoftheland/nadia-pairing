@@ -266,7 +266,7 @@ function links(catKey,city){const c=CATS.find(x=>x[0]===catKey),kw=c[2];
 const CONTACTS=[
 ["admin","📌","#075E54","Admin Lokerin","Selamat datang di Lokerin","06.41",1],
 ["status","🌍","#0E7490","Status Global","Status anggota — ketuk buat interaksi","06.49",0],
-["cari","🔍","#2563EB","Cari Loker","Pilih bidang, langsung ke sumber resmi","06.40",11],
+["cari","🔍","#2563EB","Cari Loker","Loker live Jabodetabek, sumber resmi","06.40",11],
 ["pasang","📣","#7C3AED","Pasang Lowongan","Buat perusahaan/toko yang lagi rekrut","06.39",0],
 ["cv","📄","#0891B2","Buat CV","7 pertanyaan, CV langsung jadi","06.38",0],
 ["interview","🎤","#DB2777","Tips Interview","Persiapan + contoh jawab","06.37",0],
@@ -486,12 +486,34 @@ admin(){bub("Selamat datang di Lokerin\n\nLowongan tak terbatas dari sumber resm
  linkCard("📢 Channel Lokerin","@lokerinid — loker tiap hari","https://t.me/lokerinid");
  linkCard("💬 Grup Diskusi","@diskusilokerin","https://t.me/diskusilokerin");
  bub("Semoga yang lagi cari kerja segera dapat rezeki yang halal dan berkah. Aamiin 🤲\n\nKetuk ← lalu pilih menu yang kamu butuh.");},
-cari(){bub("🔍 Mau cari loker bidang apa?");chips(CATS.map(c=>c[1]),label=>{
- const cat=CATS.find(c=>c[1]===label);bub("Di kota mana?");chips(CITIES,city=>{
-  bub("Ini loker "+label+" di "+city+" dari sumber resmi. Ketuk buat buka: 👇");
-  links(cat[0],city).forEach(l=>linkCard(l[0],l[1],l[2]));
+cari(){bub("🔍 Loker live Jabodetabek dari Karirhub Kemnaker & SIAPkerja — batas lamarannya belum lewat. Pilih kotamu:");
+ const kota=["🌈 Semua Jabodetabek","Jakarta","Bogor","Depok","Tangerang","Bekasi"];
+ chips(kota,pilih=>{
+  const city=pilih.replace("🌈 ","");
+  const jobs=(window.JOBS_LIVE||[]).map((j,i)=>({j,i})).filter(x=>city.startsWith("Semua")||x.j[3]===city);
+  bub("💼 "+jobs.length+" loker live "+(city.startsWith("Semua")?"Jabodetabek":"di "+city)+", dicek 12 Des 2026:");
+  const sv=()=>{try{return JSON.parse(localStorage.getItem("lokerin_saved_jobs")||"[]")}catch(e){return[]}};
+  jobs.forEach(x=>{const j=x.j,d=document.createElement("div");d.className="bub bot";d.style.maxWidth="94%";
+   const is=sv().indexOf(x.i)>=0;
+   d.innerHTML='<article class="jobcard" style="margin:0"><h3>'+j[0]+'</h3><div class="co">'+j[1]+'</div>'
+   +'<div class="sal">'+j[2]+'</div><ul><li><b>Lokasi:</b> '+j[5]+'</li><li><b>Info:</b> '+j[6]+'</li></ul>'
+   +'<div class="jobbtns"><a href="'+j[7]+'" target="_blank" rel="noopener">Lamar sekarang</a>'
+   +'<button type="button" data-csave="'+x.i+'" class="'+(is?"saved":"")+'">'+(is?"⭐ Tersimpan":"☆ Simpan")+'</button></div></article>';
+   msgs.appendChild(d);
+   d.querySelector("[data-csave]").onclick=function(){let a=sv(),k=a.indexOf(x.i);
+    if(k>=0)a.splice(k,1);else a.push(x.i);
+    try{localStorage.setItem("lokerin_saved_jobs",JSON.stringify(a))}catch(e){}
+    this.textContent=a.indexOf(x.i)>=0?"⭐ Tersimpan":"☆ Simpan";this.className=a.indexOf(x.i)>=0?"saved":"";};});
+  msgs.scrollTop=msgs.scrollHeight;
+  bub("Portal resmi lainnya (tombol kecil, buat cari lebih banyak):");
+  const row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0";
+  [["🏛️ Karirhub","https://karirhub.kemnaker.go.id/lowongan-dalam-negeri/lowongan"],["JobStreet","https://id.jobstreet.com/id/jobs"],["Glints","https://glints.com/id/opportunities/jobs/explore?country=ID"],["Kalibrr","https://www.kalibrr.id/id-ID/home"]].forEach(l=>{
+   const a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];
+   a.style.cssText="font-size:12.5px;padding:6px 10px;border:1px solid var(--line,#ddd);border-radius:999px;text-decoration:none;color:inherit;background:#fff";
+   row.appendChild(a);});
+  msgs.appendChild(row);msgs.scrollTop=msgs.scrollHeight;
   bub("Ingat: perusahaan asli tidak pernah minta bayaran. Semoga cepat dapat kerja! 🤲");
-  chips(["🔍 Cari lagi"],()=>FLOWS.cari());});});},
+  chips(["🔍 Kota lain"],()=>FLOWS.cari());});},
 pasang(){const d={};bub("📣 Pasang Lowongan — gratis, ditinjau admin dulu sebelum tayang di @lokerinid.");
  const steps=[["Nama perusahaan / toko?","perusahaan"],["Posisi yang dibuka?","posisi"]];
  const next=i=>{if(i<steps.length)return ask(steps[i][0],v=>{d[steps[i][1]]=v;next(i+1);});
@@ -1136,7 +1158,7 @@ var JOBS=[
 ["Teknisi","PT Mattel Indonesia","Gaji tidak dicantumkan","Bekasi","Teknisi, min. SMK","Cikarang Utara, Kab. Bekasi","Penuh waktu, butuh 2 orang, batas lamaran 23 Jan 2027","https://disnaker.semarangkota.go.id/lowongan/siapkerja?pendidikan=4&daerah=1&page=2"],
 ["Operator Produksi","PT Chandra Nugerah Cipta","Gaji tidak dicantumkan","Bekasi","Produksi, min. SMK","Cikarang Selatan, Kab. Bekasi","Kontrak, butuh 40 orang, batas lamaran 30 Des 2026","https://disnaker.semarangkota.go.id/lowongan/siapkerja?pendidikan=4&daerah=1&page=2"],
 ["Asst. SPV QC","Bo Sung Indonesia","Rp5,94–6,9 jt","Bekasi","Quality control","Kab. Bekasi","Lowongan terkini Karirhub, dicek 12 Des 2026","https://paskerid.kemnaker.go.id/?utm_source"]];
-var KEY="lokerin_saved_jobs",filter="Semua";
+window.JOBS_LIVE=JOBS;var KEY="lokerin_saved_jobs",filter="Semua";
 function saved(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var cats=["Semua","Jakarta","Bogor","Depok","Tangerang","Bekasi","⭐ Tersimpan"];
