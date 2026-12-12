@@ -78,9 +78,9 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <div id="chanlist"></div></section>
 <section class="screen hide" id="tab-profil"><div class="sec"><h2>Profil Saya</h2>
 <p>Profil ini tersimpan lokal di HP kamu saja, tidak dikirim ke server.</p>
-<label>Nama</label><input type="text" id="pf-nama" placeholder="Nama kamu">
-<label>Keahlian / posisi diinginkan</label><input type="text" id="pf-skill" placeholder="mis. Barista, Admin, Driver">
-<label>Kota</label><input type="text" id="pf-kota" placeholder="mis. Depok">
+<label>Nama</label><input type="text" id="pf-nama" maxlength="80" placeholder="Nama kamu">
+<label>Keahlian / posisi diinginkan</label><input type="text" id="pf-skill" maxlength="80" placeholder="mis. Barista, Admin, Driver">
+<label>Kota</label><input type="text" id="pf-kota" maxlength="80" placeholder="mis. Depok">
 <label>Status</label><select id="pf-status"><option>Lagi cari kerja</option><option>Lagi rekrut karyawan</option><option>Sudah kerja</option></select>
 <button class="bigbtn" id="pf-save">Simpan Profil</button>
 <button class="bigbtn alt" id="pf-share">📤 Bagikan Lokerin ke Teman</button>
@@ -89,7 +89,7 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <div id="room"><div id="roomHead"><button id="back">←</button><div class="av" id="roomAv">💬</div>
 <div><b id="roomName">Lokerin</b><small>online · membalas otomatis</small></div></div>
 <div id="msgs"></div>
-<div id="composer"><input id="input" placeholder="Ketik pesan…" autocomplete="off"><button id="send">➤</button></div></div>
+<div id="composer"><input id="input" placeholder="Ketik pesan…" autocomplete="off" maxlength="500"><button id="send">➤</button></div></div>
 </main>
 <nav class="tabs">
 <button data-tab="chat" class="on"><span>💬</span>Chat</button>
@@ -211,7 +211,13 @@ function parseHitungBebas(v){const s=String(v).toLowerCase();const nums=angkaBeb
 function parseNominal(v){const s=String(v).trim().toLowerCase().replace(/^rp\s*/,"");
  if(!/^\d[\d.,]*\s*(juta|jt|ribu|rb|k)?$/.test(s))return 0;
  const nums=angkaBebas(s);return nums.length===1?nums[0].v:0;}
-const SCAM=/biaya admin|transfer|deposit|uang muka|bayar dulu|admin fee|top ?up/i;
+function mintaBayaran(s){let t=String(s||"").toLowerCase().replace(/[013457@$]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"}[c]));
+ t=t.replace(/[^a-z0-9]+/g," ").replace(/(.)\1+/g,"$1");
+ t=t.replace(/\b(di ?transfer|ditransferkan|transfer gaji|gaji transfer)\b/g," ");
+ t=t.replace(/\b(tanpa|bebas|no) (biaya|admin|deposit|transfer|bayaran|pungutan|fe+e?)( admin| pendaftaran)?\b/g," ");
+ t=t.replace(/\btidak (ada|pernah)( minta)? (biaya|bayaran|pungutan|transfer|deposit)( admin)?\b/g," ");
+ const re=/biaya ?(admin|pendaftaran|pelatihan|seragam|masuk|training|registrasi|interview|tes|mcu)|admin ?fe+e?|registration ?fe+e?|training ?fe+e?|deposit|uang ?jaminan|jaminan ?uang|uang ?muka|(transfer|tf|kirim|bayar|setor|top ?up|investasi|modal) ?(dulu|di ?muka|awal|sekarang)|minta ?(transfer|uang|bayaran|deposit)|bayar ?(seragam|pendaftaran|pelatihan|admin|biaya)|setor ?(modal|uang|dana)|kirim ?uang|pembayaran ?di ?awal|pendaftaran ?berbayar/;
+ return re.test(t)||re.test(t.replace(/ /g,""))}
 function openRoom(id){const c=CONTACTS.find(x=>x[0]===id);if(!c)return;
  $("roomName").textContent=c[3];const av=$("roomAv");av.textContent=c[1];av.style.background=c[2];
  msgs.innerHTML="";flow=null;$("room").classList.add("open");FLOWS[id]();}
@@ -245,7 +251,7 @@ pasang(){const d={};bub("📣 Pasang Lowongan — gratis, ditinjau admin dulu se
   if(i===5)return ask("Deskripsi singkat + syaratnya?",v=>{d.deskripsi=v;next(6);});
   if(i===6)return ask("Kontak pelamar (WhatsApp / email)?",v=>{d.kontak=v;done();});};
  const done=()=>{const all=Object.values(d).join(" ");
-  if(SCAM.test(all)){bub("🚨 Ditolak: lowongan tidak boleh minta bayaran/biaya admin/transfer dari pelamar. Lokerin bersih tanpa scam.");return;}
+  if(mintaBayaran(all)){bub("🚨 Ditolak: lowongan tidak boleh minta bayaran/biaya admin/transfer dari pelamar. Lokerin bersih tanpa scam.");return;}
   const txt="📣 LOWONGAN BARU\n\n🏢 "+d.perusahaan+"\n💼 Posisi: "+d.posisi+"\n🗂️ Bidang: "+d.bidang+"\n📍 Kota: "+d.kota+(d.gaji?"\n💰 Gaji: "+d.gaji:"")+"\n\n"+d.deskripsi+"\n\n📩 Lamar ke: "+d.kontak+"\n\nvia Lokerin — Cari kerja, tanpa ribet";
   bub("Ringkasan lowonganmu:\n\n"+txt);
   bub("Kirim ke admin buat ditinjau, nanti tayang di @lokerinid. Gratis.");
@@ -264,9 +270,9 @@ cv(){const d={};bub("📄 Buat CV — jawab 7 pertanyaan, CV langsung jadi. Data
   const w=document.createElement("div");w.className="chips";
   const dl=document.createElement("button");dl.textContent="⬇️ Unduh CV (.txt)";
   dl.onclick=()=>{const a=document.createElement("a");
-   a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="CV-"+d.nama.replace(/\s+/g,"-")+".txt";a.click();};
+   a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="CV-"+d.nama.replace(/[^a-zA-Z0-9 _-]/g,"").trim().replace(/\s+/g,"-").slice(0,60)+".txt";a.click();};
   const pr=document.createElement("button");pr.textContent="🖨️ Cetak / PDF";
-  pr.onclick=()=>{const win=window.open("","_blank");win.document.write("<pre style='font:14px/1.6 sans-serif;white-space:pre-wrap'>"+txt.replace(/</g,"&lt;")+"</pre>");win.document.close();win.print();};
+  pr.onclick=()=>{const win=window.open("","_blank");win.document.write("<pre style='font:14px/1.6 sans-serif;white-space:pre-wrap'>"+txt.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</pre>");win.document.close();win.print();};
   w.append(dl,pr);msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight;};
  next(0);},
 interview(){bub("🎤 Tips Interview — mau bahas yang mana?");

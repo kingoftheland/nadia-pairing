@@ -136,12 +136,13 @@ function bot(text){progress();return new Promise(res=>{
  if(reduced){bubble(text);res();return}
  const t=bubble('<span class="typing"><i></i><i></i><i></i></span>');
  setTimeout(()=>{t.remove();bubble(text);res()},520)})}
-function user(text){bubble(text.replace(/</g,"&lt;"),"user")}
+function escHtml(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function user(text){bubble(escHtml(text),"user")}
 function choices(items,cb){tray.innerHTML="";const wrap=document.createElement("div");wrap.className="choices";
  items.forEach(([label,val])=>{const b=document.createElement("button");b.textContent=label;
   b.onclick=()=>{tray.innerHTML="";user(label);cb(val)};wrap.appendChild(b)});
  tray.appendChild(wrap);scroll()}
-function askText(ph,cb,optional=false){tray.innerHTML=`<form class="composer"><input id="inp" placeholder="${ph}" autocomplete="off">
+function askText(ph,cb,optional=false){tray.innerHTML=`<form class="composer"><input id="inp" placeholder="${ph}" autocomplete="off" maxlength="500">
  <button type="submit">Kirim</button>${optional?'<button type="button" id="skip">Lewati</button>':""}</form>`;
  const inp=document.getElementById("inp");inp.focus();
  tray.querySelector("form").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();
@@ -156,7 +157,13 @@ async function cari(){await bot("Siap! Kamu mau cari loker bidang apa?");
    row.innerHTML='<div class="cards">'+links(cat,city).map(([t,d,u])=>
     `<a class="card" href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${d}</span><em>Buka loker →</em></a>`).join("")+"</div>";
    chat.appendChild(row);scroll();again()})})}
-const BAD=/biaya admin|transfer|deposit|bayar dulu|uang muka|admin fee|top ?up/i;
+function mintaBayaran(s){let t=String(s||"").toLowerCase().replace(/[013457@$]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"}[c]));
+ t=t.replace(/[^a-z0-9]+/g," ").replace(/(.)\1+/g,"$1");
+ t=t.replace(/\b(di ?transfer|ditransferkan|transfer gaji|gaji transfer)\b/g," ");
+ t=t.replace(/\b(tanpa|bebas|no) (biaya|admin|deposit|transfer|bayaran|pungutan|fe+e?)( admin| pendaftaran)?\b/g," ");
+ t=t.replace(/\btidak (ada|pernah)( minta)? (biaya|bayaran|pungutan|transfer|deposit)( admin)?\b/g," ");
+ const re=/biaya ?(admin|pendaftaran|pelatihan|seragam|masuk|training|registrasi|interview|tes|mcu)|admin ?fe+e?|registration ?fe+e?|training ?fe+e?|deposit|uang ?jaminan|jaminan ?uang|uang ?muka|(transfer|tf|kirim|bayar|setor|top ?up|investasi|modal) ?(dulu|di ?muka|awal|sekarang)|minta ?(transfer|uang|bayaran|deposit)|bayar ?(seragam|pendaftaran|pelatihan|admin|biaya)|setor ?(modal|uang|dana)|kirim ?uang|pembayaran ?di ?awal|pendaftaran ?berbayar/;
+ return re.test(t)||re.test(t.replace(/ /g,""))}
 async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker ditinjau admin dulu sebelum tayang di @lokerinid. Nama perusahaan/toko?");
  askText("Nama perusahaan / toko",async v=>{d.perusahaan=v;await bot("Posisi yang dibuka?");
  askText("Posisi",async v=>{d.posisi=v;await bot("Bidangnya?");
@@ -166,7 +173,7 @@ async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker dit
  askText("Deskripsi singkat",async v=>{d.deskripsi=v;await bot("Kontak pelamar (WhatsApp/email)?");
  askText("Kontak",async v=>{d.kontak=v;
   const all=Object.values(d).join(" ");
-  if(BAD.test(all)){await bot("⚠️ Maaf, loker yang meminta bayaran/transfer/biaya admin dari pelamar tidak bisa dipasang di Lokerin. Perbaiki dulu ya.");again();return}
+  if(mintaBayaran(all)){await bot("⚠️ Maaf, loker yang meminta bayaran/transfer/biaya admin dari pelamar tidak bisa dipasang di Lokerin. Perbaiki dulu ya.");again();return}
   const text=`PASANG LOKER LOKERIN\nPerusahaan: ${d.perusahaan}\nPosisi: ${d.posisi}\nBidang: ${d.bidang}\nKota: ${d.kota}\nGaji: ${d.gaji||"-"}\nDeskripsi: ${d.deskripsi}\nKontak: ${d.kontak}\n\nSaya setuju loker ditinjau admin dan tidak meminta bayaran dari pelamar.`;
   await bot("Ringkasan lokermu:<br><pre>"+text.replace(/</g,"&lt;")+"</pre>Kirim ke bot untuk ditinjau admin. Gratis, dan loker yang minta bayaran dari pelamar akan ditolak.");
   const row=document.createElement("div");row.className="row bot";
@@ -240,7 +247,7 @@ cv_init:()=>{
  document.getElementById("cvDl").onclick=()=>{
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([cvText],{type:"text/plain;charset=utf-8"}));
-  a.download="CV-"+(val("cvNama")||"Lokerin").replace(/\s+/g,"-")+".txt";a.click();
+  a.download="CV-"+(val("cvNama")||"Lokerin").replace(/[^a-zA-Z0-9 _-]/g,"").trim().replace(/\s+/g,"-").slice(0,60)+".txt";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  document.getElementById("cvPrintBtn").onclick=()=>{
   document.getElementById("cvPrint").textContent=cvText;window.print()};
