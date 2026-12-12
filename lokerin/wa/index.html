@@ -18,6 +18,7 @@ main{flex:1;overflow:hidden;position:relative}
 .screen{position:absolute;inset:0;overflow-y:auto;background:#fff;transition:transform .28s ease,opacity .28s ease}
 .screen.hide{transform:translateX(24px);opacity:0;pointer-events:none}
 .searchbar{margin:10px 14px;background:#F0F2F5;border-radius:24px;padding:9px 14px;color:var(--mut);font-size:14px}
+.status-card{cursor:pointer}
 .chatrow{display:flex;gap:13px;padding:11px 16px;cursor:pointer;align-items:center}
 .chatrow:active{background:#F0F2F5}
 .av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:24px;flex:none;color:#fff}
@@ -144,21 +145,21 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <section class="screen hide" id="tab-status"><div class="sec"><h2>🌍 Status Global</h2>
 <p>Semua anggota bisa lihat statusmu di chat global — lagi cari kerja atau lagi rekrut, langsung interaksi di grup.</p></div>
 <div class="chan-info">
-<div class="chan-card"><h3>🙋 Lagi Cari Kerja</h3>
+<div class="chan-card status-card" data-status-chat="cari"><h3>🙋 Lagi Cari Kerja</h3>
 <ul><li>📣 Pasang status keahlian &amp; kotamu</li>
 <li>👀 Dilihat semua anggota grup global</li>
 <li>💬 Pemberi kerja bisa langsung chat kamu</li></ul>
-<a class="bigbtn" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Lewat Bot</a></div>
-<div class="chan-card"><h3>🏢 Lagi Rekrut</h3>
+<a class="bigbtn" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Lewat Bot</a><button class="bigbtn alt status-chat-btn" type="button" data-status-chat="cari" style="width:100%;margin-top:8px">💬 Chat</button></div>
+<div class="chan-card status-card" data-status-chat="rekrut"><h3>🏢 Lagi Rekrut</h3>
 <ul><li>📣 Umumkan kebutuhan karyawanmu</li>
 <li>✅ Status ditinjau admin dulu sebelum tayang — bersih tanpa scam</li>
 <li>❤️ Anggota bisa kasih reaksi &amp; komentar</li></ul>
-<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Rekrut</a></div>
-<div class="chan-card"><h3>💬 Chat Global</h3>
+<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/LalaGG_bot?start=status" target="_blank" rel="noopener">✏️ Buat Status Rekrut</a><button class="bigbtn alt status-chat-btn" type="button" data-status-chat="rekrut" style="width:100%;margin-top:8px">💬 Chat</button></div>
+<div class="chan-card status-card" data-status-chat="global"><h3>💬 Chat Global</h3>
 <ul><li>🌍 Lihat status semua anggota</li>
 <li>🤝 Komentar, reaksi, dan saling bantu</li>
 <li>🚫 Dilarang spam &amp; loker minta bayaran</li></ul>
-<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/diskusilokerin" target="_blank" rel="noopener">🌍 Lihat Chat Global</a></div>
+<a class="bigbtn alt" style="display:block;text-align:center;text-decoration:none" href="https://t.me/diskusilokerin" target="_blank" rel="noopener">🌍 Lihat Chat Global</a><button class="bigbtn alt status-chat-btn" type="button" data-status-chat="global" style="width:100%;margin-top:8px">💬 Chat</button></div>
 <div class="foot">Dibuat oleh Syarip (@Syaripxyz) · Lokerin — Cari kerja, tanpa ribet</div>
 </div></section>
 <section class="screen hide" id="tab-profil"><div class="sec"><h2>Profil Saya</h2>
@@ -234,6 +235,7 @@ function links(catKey,city){const c=CATS.find(x=>x[0]===catKey),kw=c[2];
  return out;}
 const CONTACTS=[
 ["admin","📌","#075E54","Admin Lokerin","Selamat datang di Lokerin! 👋","06.41",1],
+["status","🌍","#0E7490","Status Global","Status anggota — ketuk buat interaksi","06.49",0],
 ["cari","🔍","#2563EB","Cari Loker","Pilih bidang, langsung ke sumber resmi","06.40",11],
 ["pasang","📣","#7C3AED","Pasang Lowongan","Buat perusahaan/toko yang lagi rekrut","06.39",0],
 ["cv","📄","#0891B2","Buat CV","7 pertanyaan, CV langsung jadi","06.38",0],
@@ -430,11 +432,23 @@ function openRoom(id){const c=CONTACTS.find(x=>x[0]===id);if(!c)return;
 window.closeRoom=()=>{flow=null;$("room").classList.remove("open");};
 $("back").onclick=()=>window.closeRoom();
 document.querySelectorAll(".chatrow").forEach(r=>r.onclick=()=>openRoom(r.dataset.id));
+document.querySelectorAll("[data-status-chat]").forEach(el=>el.addEventListener("click",e=>{if(e.target.closest("a"))return;e.stopPropagation();gotoChatFromStatus(el.dataset.statusChat);}));
 function send(){const v=$("input").value.trim();if(!v)return;$("input").value="";bub(v,true);
  if(/^(batal|cancel)$/i.test(v)&&flow){flow=null;bub("❌ Oke, dibatalkan. Ketuk ← buat pilih menu lain ya.");}
  else if(flow){const f=flow;flow=null;f.cb(v);}else bub("Pilih menu lewat tombol di atas ya, atau ketuk ← buat balik ke daftar chat. 👈");}
 $("send").onclick=send;$("input").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+let statusCtx="";
+function gotoChatFromStatus(ctx){statusCtx=ctx||"";const t=document.querySelector('nav.tabs button[data-tab="chat"]');if(t)t.click();openRoom("status");}
+window.gotoChatFromStatus=gotoChatFromStatus;
 const FLOWS={
+status(){const ctx=statusCtx;statusCtx="";
+ const judul=ctx==="cari"?"🙋 Status: Lagi Cari Kerja":ctx==="rekrut"?"🏢 Status: Lagi Rekrut":"🌍 Status Global";
+ bub(judul+"\n\nIni ruang chat Status Global Lokerin — kayak WA, dari status langsung masuk chat. 💬");
+ bub(ctx==="cari"?"Mau pasang status cari kerja, atau mau chat pemberi kerja? Statusmu ditinjau admin dulu sebelum tayang di grup global, bersih tanpa scam.":ctx==="rekrut"?"Mau umumkan lagi rekrut, atau mau chat pelamar? Status rekrut ditinjau admin dulu sebelum tayang di grup global, bersih tanpa scam.":"Lihat status semua anggota, kasih reaksi ❤️👍, komentar, dan saling bantu di chat global.");
+ linkCard("✏️ Buat Status Lewat Bot","Pasang statusmu, ditinjau admin dulu","https://t.me/LalaGG_bot?start=status");
+ linkCard("🌍 Chat Global","@diskusilokerin — status & interaksi semua anggota","https://t.me/diskusilokerin");
+ linkCard("👤 Hubungi Admin","Chat langsung admin @Syaripxyz","https://t.me/Syaripxyz");
+ bub("Ketuk ← buat balik ke daftar chat, atau pindah tab di bawah kapan saja. 👇");},
 game(){const d=document.createElement("div");d.className="bub bot";d.style.maxWidth="94%";msgs.appendChild(d);window.LokerinGames.mount(d);msgs.scrollTop=msgs.scrollHeight;},
 admin(){bub("📌 Selamat datang di Lokerin!\n\nChannel ini dibuat oleh Syarip (@Syaripxyz) buat bantu kamu dapat kerja dari sumber resmi, tanpa scam. Cari kerja, tanpa ribet. 🙌");
  bub("⚠️ Perusahaan asli TIDAK PERNAH minta bayaran dari pelamar. Ada yang minta transfer = penipuan, laporkan lewat menu Lapor Penipuan.");
@@ -583,7 +597,6 @@ function mount(el){
   +'<button data-g="duel"><i>⚔️</i>Duel Trivia Kerja</button>'
   +'<button data-g="scam"><i>🕵️</i>Cek Scam atau Asli</button>'
   +'<button data-g="santai"><i>🧩</i>Mini Game Santai</button>'
-  +'<button data-g="stiker"><i>🖼️</i>Foto Jadi Stiker</button>'
   +'<button data-g="kepribadian"><i>🔮</i>Tes Kepribadian Kerja</button>'
   +'<button data-g="skor"><i>⭐</i>Skor Saya</button></div>'
   +'<p class="score">⭐ Total skor: '+Object.values(skor).reduce((a,b)=>a+b,0)+'</p>'
@@ -691,66 +704,6 @@ function mount(el){
    });
   }
   soal();
- },
- stiker(){
-  root.innerHTML='<h3>🖼️ Foto Jadi Stiker</h3><p>Unggah foto, pilih bingkai, tambah teks lucu, unduh PNG-nya. Semua diproses di HP kamu, foto tidak dikirim ke server. ✨</p>'
-   +'<input type="file" id="stkFile" accept="image/*" style="width:100%;margin:8px 0">'
-   +'<div style="text-align:center"><canvas id="stkCv" width="512" height="512" style="max-width:280px;width:100%;border-radius:14px;background:repeating-conic-gradient(#e5e7eb 0% 25%,#fff 0% 50%) 0 0/22px 22px"></canvas></div>'
-   +'<p style="margin:10px 0 4px"><b>Bingkai:</b></p><div class="gmenu" style="grid-template-columns:repeat(3,1fr)">'
-   +'<button data-fr="putih">⬜ Putih Tebal</button><button data-fr="lingkaran">⭕ Lingkaran</button><button data-fr="membulat">▢ Membulat</button></div>'
-   +'<p style="margin:10px 0 4px"><b>Latar:</b></p><div class="gmenu" style="grid-template-columns:repeat(4,1fr)">'
-   +'<button data-bg="transparan">Transparan</button><button data-bg="#ffffff">Putih</button><button data-bg="#2563eb">Biru</button><button data-bg="#facc15">Kuning</button></div>'
-   +'<input id="stkTxt" maxlength="30" placeholder="Teks stiker (opsional, maks 30)" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:12px;margin:10px 0;box-sizing:border-box">'
-   +'<button class="gbtn" id="stkDl" disabled>⬇️ Unduh Stiker PNG</button><div id="stkMsg"></div>'+back();
-  wireBack();
-  let img=null,frame="putih",bg="transparan";
-  const cv=root.querySelector("#stkCv"),ctx=cv.getContext("2d");
-  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-  function draw(){
-   ctx.clearRect(0,0,512,512);
-   if(bg!=="transparan"){ctx.fillStyle=bg;ctx.fillRect(0,0,512,512)}
-   if(!img){ctx.fillStyle="#64748b";ctx.font="bold 30px sans-serif";ctx.textAlign="center";ctx.fillText("📷 Pilih foto dulu",256,266);return}
-   const txt=root.querySelector("#stkTxt").value.trim().slice(0,30);
-   const extra=txt?86:0,pad=frame==="putih"?30:18;
-   const availW=512-pad*2,availH=512-pad*2-extra;
-   const sc=Math.min(availW/img.width,availH/img.height);
-   const w=img.width*sc,h=img.height*sc,x=(512-w)/2,y=pad+(availH-h)/2;
-   ctx.save();
-   ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=10;ctx.shadowOffsetY=4;
-   ctx.fillStyle="#fff";
-   if(frame==="lingkaran"){ctx.beginPath();ctx.arc(256,pad+availH/2,Math.min(availW,availH)/2+pad*0.7,0,7);ctx.fill()}
-   else{rr(x-pad*0.75,y-pad*0.75,w+pad*1.5,h+pad*1.5+extra,frame==="putih"?46:34);ctx.fill()}
-   ctx.restore();
-   ctx.save();
-   if(frame==="lingkaran"){ctx.beginPath();ctx.arc(256,pad+availH/2,Math.min(availW,availH)/2,0,7);ctx.clip();
-    const cs=Math.max(availW/img.width,availH/img.height),cw=img.width*cs,ch=img.height*cs;
-    ctx.drawImage(img,256-cw/2,pad+availH/2-ch/2,cw,ch);}
-   else{rr(x,y,w,h,frame==="putih"?32:26);ctx.clip();ctx.drawImage(img,x,y,w,h)}
-   ctx.restore();
-   if(txt){let fs=46;ctx.textAlign="center";ctx.textBaseline="middle";
-    do{ctx.font="900 "+fs+"px 'Comic Sans MS','Chalkboard SE',sans-serif";fs-=3}while(ctx.measureText(txt).width>452&&fs>16);
-    ctx.lineWidth=8;ctx.strokeStyle="#fff";ctx.strokeText(txt,256,512-48);
-    ctx.fillStyle="#111827";ctx.fillText(txt,256,512-48);}
-   root.querySelector("#stkDl").disabled=false;
-  }
-  draw();
-  root.querySelector("#stkFile").onchange=e=>{
-   const f=e.target.files&&e.target.files[0];if(!f)return;
-   const url=URL.createObjectURL(f),im=new Image();
-   im.onload=()=>{img=im;draw();root.querySelector("#stkMsg").innerHTML='<p class="score">✅ Foto siap! Atur bingkai/teks lalu unduh.</p>'};
-   im.onerror=()=>{root.querySelector("#stkMsg").innerHTML='<p>🙏 Foto gagal dibaca, coba foto lain ya.</p>'};
-   im.src=url;
-  };
-  root.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{frame=b.dataset.fr;draw()});
-  root.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{bg=b.dataset.bg;draw()});
-  root.querySelector("#stkTxt").oninput=draw;
-  root.querySelector("#stkDl").onclick=()=>{
-   cv.toBlob(bl=>{if(!bl)return;const a=document.createElement("a");
-    a.href=URL.createObjectURL(bl);a.download="stiker-lokerin.png";a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    root.querySelector("#stkMsg").innerHTML='<p class="score">🎉 Stiker terunduh! Bagikan ke teman ya.</p>';
-   },"image/png");
-  };
  },
  santai(){
   root.innerHTML='<h3>🧩 Mini Game Santai</h3><div class="gmenu">'
