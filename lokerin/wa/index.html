@@ -58,6 +58,17 @@ nav.tabs button.on{color:var(--teal);font-weight:700}
 .chan .mid{flex:1}.chan b{display:block}.chan small{color:var(--mut)}
 .follow{border:0;border-radius:18px;padding:8px 16px;font:inherit;font-weight:700;background:var(--badge);color:#fff;cursor:pointer;text-decoration:none;font-size:13.5px}
 .follow.soon{background:#E9EDEF;color:var(--mut)}
+.chan{margin:0 14px 12px;padding:18px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#fff,#F0F7FF);box-shadow:0 6px 18px rgba(11,94,215,.10);animation:pop .35s ease}
+.chan .av{width:62px;height:62px;font-size:30px;animation:lkBounce 2.6s ease-in-out infinite}
+.chan b{font-size:17px}.chan small{font-size:13.5px;line-height:1.45;display:block;margin-top:3px}
+.chan .follow{padding:11px 20px;font-size:14.5px;flex:none}
+.chan-info{padding:2px 14px 18px;display:flex;flex-direction:column;gap:12px}
+.chan-card{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;box-shadow:0 4px 14px rgba(11,94,215,.07);animation:pop .4s ease}
+.chan-card h3{font-size:15.5px;margin:0 0 8px}.chan-card h3:not(:first-child){margin-top:14px}
+.chan-card ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:7px}
+.chan-card li{font-size:14px;color:#334155;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.chan,.chan .av,.chan-card{animation:none!important}}
+
 label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 5px}
 input[type=text],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:#fff}
 .bigbtn{display:block;width:100%;border:0;border-radius:24px;padding:13px;font:inherit;font-weight:700;background:var(--teal);color:#fff;cursor:pointer;margin-top:18px;text-align:center;text-decoration:none}
@@ -105,9 +116,27 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <main>
 <section class="screen" id="tab-chat"><div class="searchbar">🔍 Cari menu Lokerin…</div><div id="chatlist"></div>
 <div class="foot">Dibuat oleh Syarip (@Syaripxyz) · Loker resmi, bersih tanpa scam</div></section>
-<section class="screen hide" id="tab-saluran"><div class="sec"><h2>Saluran Loker</h2>
-<p>Ikuti saluran resmi Lokerin. Saluran per bidang/kota menyusul — yang belum ada kami labeli "segera", bukan saluran palsu.</p></div>
-<div id="chanlist"></div></section>
+<section class="screen hide" id="tab-saluran"><div class="sec"><h2>Saluran Lokerin</h2>
+<p>Channel &amp; grup resmi Lokerin — loker terverifikasi, bersih tanpa scam.</p></div>
+<div id="chanlist"></div>
+<div class="chan-info">
+<div class="chan-card"><h3>📢 Isi Channel @lokerinid</h3>
+<ul><li>🔥 Loker web3, remote &amp; lokal tiap hari</li>
+<li>✅ Setiap lowongan ditinjau admin sebelum tayang</li>
+<li>🛡️ Tanpa scam — perusahaan asli tidak pernah minta bayaran</li>
+<li>📌 Pengumuman &amp; info penting Lokerin</li></ul>
+<button class="bigbtn alt" id="share-chan" type="button">📤 Bagikan Channel ke Teman</button></div>
+<div class="chan-card"><h3>💬 Isi Grup @diskusilokerin</h3>
+<ul><li>🙋 Tanya-tanya soal loker &amp; lamaran</li>
+<li>📤 Berbagi info lowongan yang kamu tahu</li>
+<li>🤝 Saling bantu sesama pencari kerja</li></ul>
+<h3>📜 Aturan Singkat Grup</h3>
+<ul><li>Dilarang spam &amp; promosi tanpa izin admin</li>
+<li>Dilarang loker yang minta bayaran/transfer</li>
+<li>Sopan, jangan sebar data pribadi orang lain</li></ul>
+<button class="bigbtn alt" id="share-grup" type="button">📤 Bagikan Grup ke Teman</button></div>
+<div class="foot">Dibuat oleh Syarip (@Syaripxyz) · Lokerin — Cari kerja, tanpa ribet</div>
+</div></section>
 <section class="screen hide" id="tab-profil"><div class="sec"><h2>Profil Saya</h2>
 <p>Tersimpan di HP ini.</p>
 <div class="pf-top"><div class="pf-photo" id="pf-photobox">👤</div>
@@ -192,12 +221,8 @@ $("chatlist").innerHTML=CONTACTS.map(c=>
  `<div class="chatrow" data-id="${c[0]}"><div class="av" style="background:${c[2]}">${c[1]}</div>
  <div class="mid"><b>${c[3]}</b><div class="last">${c[4]}</div></div>
  <div class="meta"><time>${c[5]}</time>${c[6]?`<span class="badge">${c[6]}</span>`:""}</div></div>`).join("");
-const CHANS=[["📢","#075E54","Lokerin | Web3 • Remote • Lokal","Channel resmi @lokerinid — loker tiap hari","https://t.me/lokerinid","Ikuti"],
-["💬","#2563EB","Diskusi Lokerin","Grup resmi @diskusilokerin — tanya & berbagi","https://t.me/diskusilokerin","Gabung"],
-["📍","#94A3B8","Saluran Loker Depok","Per kota — segera hadir",null,"Segera"],
-["☕","#94A3B8","Saluran Cafe & Resto","Per bidang — segera hadir",null,"Segera"],
-["🌐","#94A3B8","Saluran Web3","Per bidang — segera hadir",null,"Segera"],
-["📦","#94A3B8","Saluran Gudang & Logistik","Per bidang — segera hadir",null,"Segera"]];
+const CHANS=[["📢","#075E54","Lokerin | Web3 • Remote • Lokal","Channel resmi @lokerinid — loker terverifikasi tiap hari, tanpa scam","https://t.me/lokerinid","Ikuti"],
+["💬","#2563EB","Diskusi Lokerin","Grup resmi @diskusilokerin — tanya loker, berbagi info, saling bantu","https://t.me/diskusilokerin","Gabung"]];
 $("chanlist").innerHTML=CHANS.map(c=>
  `<div class="chan"><div class="av" style="background:${c[1]}">${c[0]}</div>
  <div class="mid"><b>${c[2]}</b><small>${c[3]}</small></div>
@@ -211,6 +236,10 @@ function share(){const u="https://t.me/LalaGG_bot",x="Cari kerja tanpa ribet dan
  if(navigator.share)navigator.share({title:"Lokerin",text:x,url:u}).catch(()=>{});
  else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x),"_blank");}
 $("shareTop").onclick=share;$("pf-share").onclick=share;
+function shareLink(u,x){if(navigator.share)navigator.share({title:"Lokerin",text:x,url:u}).catch(()=>{});
+ else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x),"_blank");}
+$("share-chan").onclick=()=>shareLink("https://t.me/lokerinid","Ikuti channel Lokerin — loker terverifikasi tiap hari, tanpa scam");
+$("share-grup").onclick=()=>shareLink("https://t.me/diskusilokerin","Gabung grup Diskusi Lokerin — tanya loker & berbagi info kerja");
 const PF_FIELDS=["nama","telp","email","lahir","skill","kota","status","ig","fb","tiktok","linkedin"];
 let pfFoto="";
 function pfMsg(t,ok){const m=$("pf-msg");m.textContent=t;m.className="pf-msg "+(ok?"ok":"err");}
