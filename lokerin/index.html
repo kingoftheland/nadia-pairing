@@ -506,6 +506,7 @@ function mount(el){
   +'<button data-g="duel"><i>⚔️</i>Duel Trivia Kerja</button>'
   +'<button data-g="scam"><i>🕵️</i>Cek Scam atau Asli</button>'
   +'<button data-g="santai"><i>🧩</i>Mini Game Santai</button>'
+  +'<button data-g="stiker"><i>🖼️</i>Foto Jadi Stiker</button>'
   +'<button data-g="skor"><i>⭐</i>Skor Saya</button></div>'
   +'<p class="score">⭐ Total skor: '+Object.values(skor).reduce((a,b)=>a+b,0)+'</p>'
   +'<p>👤 Butuh bantuan? <a href="https://t.me/Syaripxyz" target="_blank" rel="noopener">Hubungi Admin @Syaripxyz</a><br><small>Dibuat oleh Syarip (@Syaripxyz)</small></p>';
@@ -612,6 +613,66 @@ function mount(el){
    });
   }
   soal();
+ },
+ stiker(){
+  root.innerHTML='<h3>🖼️ Foto Jadi Stiker</h3><p>Unggah foto, pilih bingkai, tambah teks lucu, unduh PNG-nya. Semua diproses di HP kamu, foto tidak dikirim ke server. ✨</p>'
+   +'<input type="file" id="stkFile" accept="image/*" style="width:100%;margin:8px 0">'
+   +'<div style="text-align:center"><canvas id="stkCv" width="512" height="512" style="max-width:280px;width:100%;border-radius:14px;background:repeating-conic-gradient(#e5e7eb 0% 25%,#fff 0% 50%) 0 0/22px 22px"></canvas></div>'
+   +'<p style="margin:10px 0 4px"><b>Bingkai:</b></p><div class="gmenu" style="grid-template-columns:repeat(3,1fr)">'
+   +'<button data-fr="putih">⬜ Putih Tebal</button><button data-fr="lingkaran">⭕ Lingkaran</button><button data-fr="membulat">▢ Membulat</button></div>'
+   +'<p style="margin:10px 0 4px"><b>Latar:</b></p><div class="gmenu" style="grid-template-columns:repeat(4,1fr)">'
+   +'<button data-bg="transparan">Transparan</button><button data-bg="#ffffff">Putih</button><button data-bg="#2563eb">Biru</button><button data-bg="#facc15">Kuning</button></div>'
+   +'<input id="stkTxt" maxlength="30" placeholder="Teks stiker (opsional, maks 30)" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:12px;margin:10px 0;box-sizing:border-box">'
+   +'<button class="gbtn" id="stkDl" disabled>⬇️ Unduh Stiker PNG</button><div id="stkMsg"></div>'+back();
+  wireBack();
+  let img=null,frame="putih",bg="transparan";
+  const cv=root.querySelector("#stkCv"),ctx=cv.getContext("2d");
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+  function draw(){
+   ctx.clearRect(0,0,512,512);
+   if(bg!=="transparan"){ctx.fillStyle=bg;ctx.fillRect(0,0,512,512)}
+   if(!img){ctx.fillStyle="#64748b";ctx.font="bold 30px sans-serif";ctx.textAlign="center";ctx.fillText("📷 Pilih foto dulu",256,266);return}
+   const txt=root.querySelector("#stkTxt").value.trim().slice(0,30);
+   const extra=txt?86:0,pad=frame==="putih"?30:18;
+   const availW=512-pad*2,availH=512-pad*2-extra;
+   const sc=Math.min(availW/img.width,availH/img.height);
+   const w=img.width*sc,h=img.height*sc,x=(512-w)/2,y=pad+(availH-h)/2;
+   ctx.save();
+   ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=10;ctx.shadowOffsetY=4;
+   ctx.fillStyle="#fff";
+   if(frame==="lingkaran"){ctx.beginPath();ctx.arc(256,pad+availH/2,Math.min(availW,availH)/2+pad*0.7,0,7);ctx.fill()}
+   else{rr(x-pad*0.75,y-pad*0.75,w+pad*1.5,h+pad*1.5+extra,frame==="putih"?46:34);ctx.fill()}
+   ctx.restore();
+   ctx.save();
+   if(frame==="lingkaran"){ctx.beginPath();ctx.arc(256,pad+availH/2,Math.min(availW,availH)/2,0,7);ctx.clip();
+    const cs=Math.max(availW/img.width,availH/img.height),cw=img.width*cs,ch=img.height*cs;
+    ctx.drawImage(img,256-cw/2,pad+availH/2-ch/2,cw,ch);}
+   else{rr(x,y,w,h,frame==="putih"?32:26);ctx.clip();ctx.drawImage(img,x,y,w,h)}
+   ctx.restore();
+   if(txt){let fs=46;ctx.textAlign="center";ctx.textBaseline="middle";
+    do{ctx.font="900 "+fs+"px 'Comic Sans MS','Chalkboard SE',sans-serif";fs-=3}while(ctx.measureText(txt).width>452&&fs>16);
+    ctx.lineWidth=8;ctx.strokeStyle="#fff";ctx.strokeText(txt,256,512-48);
+    ctx.fillStyle="#111827";ctx.fillText(txt,256,512-48);}
+   root.querySelector("#stkDl").disabled=false;
+  }
+  draw();
+  root.querySelector("#stkFile").onchange=e=>{
+   const f=e.target.files&&e.target.files[0];if(!f)return;
+   const url=URL.createObjectURL(f),im=new Image();
+   im.onload=()=>{img=im;draw();root.querySelector("#stkMsg").innerHTML='<p class="score">✅ Foto siap! Atur bingkai/teks lalu unduh.</p>'};
+   im.onerror=()=>{root.querySelector("#stkMsg").innerHTML='<p>🙏 Foto gagal dibaca, coba foto lain ya.</p>'};
+   im.src=url;
+  };
+  root.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{frame=b.dataset.fr;draw()});
+  root.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{bg=b.dataset.bg;draw()});
+  root.querySelector("#stkTxt").oninput=draw;
+  root.querySelector("#stkDl").onclick=()=>{
+   cv.toBlob(bl=>{if(!bl)return;const a=document.createElement("a");
+    a.href=URL.createObjectURL(bl);a.download="stiker-lokerin.png";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    root.querySelector("#stkMsg").innerHTML='<p class="score">🎉 Stiker terunduh! Bagikan ke teman ya.</p>';
+   },"image/png");
+  };
  },
  santai(){
   root.innerHTML='<h3>🧩 Mini Game Santai</h3><div class="gmenu">'
