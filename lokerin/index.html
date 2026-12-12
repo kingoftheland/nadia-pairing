@@ -169,7 +169,7 @@ async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker dit
  askText("Posisi",async v=>{d.posisi=v;await bot("Bidangnya?");
  choices(Object.entries(CATS).map(([k,v])=>[v[0],k]),async cat=>{d.bidang=CATS[cat][0];await bot("Kotanya?");
  choices(CITIES.map(c=>[c,c]),async city=>{d.kota=city;await bot("Gaji (boleh dilewati)?");
- askText("Contoh: Rp3–4 jt/bulan",async v=>{d.gaji=v;await bot("Deskripsi singkat + syaratnya?");
+ askText("Opsional",async v=>{d.gaji=v;await bot("Deskripsi singkat + syaratnya?");
  askText("Deskripsi singkat",async v=>{d.deskripsi=v;await bot("Kontak pelamar (WhatsApp/email)?");
  askText("Kontak",async v=>{d.kontak=v;
   const all=Object.values(d).join(" ");
@@ -212,13 +212,13 @@ document.getElementById("pBack").onclick=()=>panel.classList.remove("open");
 const PANELS={
 cv:()=>`
  <p>Isi data di bawah, CV rapi langsung jadi. <b>Semua diproses lokal di HP kamu</b> — tidak dikirim ke server mana pun.</p>
- <div class="fld"><label>Nama lengkap *</label><input id="cvNama" placeholder="Contoh: Budi Santoso"></div>
- <div class="fld"><label>Posisi yang diinginkan *</label><input id="cvPosisi" placeholder="Contoh: Admin Gudang"></div>
- <div class="fld"><label>Kota domisili</label><input id="cvKota" placeholder="Contoh: Depok"></div>
- <div class="fld"><label>Kontak (WhatsApp / email) *</label><input id="cvKontak" placeholder="Contoh: 08xxxxxxxxxx"></div>
- <div class="fld"><label>Pendidikan terakhir</label><input id="cvEdu" placeholder="Contoh: SMK Akuntansi, 2022"></div>
- <div class="fld"><label>Pengalaman kerja</label><textarea id="cvExp" placeholder="Satu baris per pengalaman. Contoh:&#10;Staff Gudang — PT Maju (2023–sekarang): input stok, packing"></textarea></div>
- <div class="fld"><label>Keahlian</label><textarea id="cvSkill" placeholder="Contoh: Microsoft Excel, input data, komunikasi pelanggan"></textarea></div>
+ <div class="fld"><label>Nama lengkap *</label><input id="cvNama" placeholder="Nama lengkap"></div>
+ <div class="fld"><label>Posisi yang diinginkan *</label><input id="cvPosisi" placeholder="Posisi yang diinginkan"></div>
+ <div class="fld"><label>Kota domisili</label><input id="cvKota" placeholder="Opsional"></div>
+ <div class="fld"><label>Kontak (WhatsApp / email) *</label><input id="cvKontak" placeholder="Kontak (WhatsApp / email)"></div>
+ <div class="fld"><label>Pendidikan terakhir</label><input id="cvEdu" placeholder="Opsional"></div>
+ <div class="fld"><label>Pengalaman kerja</label><textarea id="cvExp" placeholder="Opsional"></textarea></div>
+ <div class="fld"><label>Keahlian</label><textarea id="cvSkill" placeholder="Opsional"></textarea></div>
  <button class="pbtn" id="cvBuat">✨ Buat CV Saya</button>
  <div class="out" id="cvOut"></div>
  <div id="cvActions" style="display:none">
@@ -294,7 +294,7 @@ lapor:()=>`
   <li>Mendesak buru-buru: “kuota habis hari ini, transfer sekarang”.</li>
  </ul>
  <h3>📝 Buat laporan</h3>
- <div class="fld"><label>Nama perusahaan / akun penipu *</label><input id="lpNama" placeholder="Contoh: PT Contoh / @akunpenipu"></div>
+ <div class="fld"><label>Nama perusahaan / akun penipu *</label><input id="lpNama" placeholder="Nama perusahaan / akun penipu"></div>
  <div class="fld"><label>Link loker / nomor kontaknya</label><input id="lpLink" placeholder="Tempel link atau nomor WhatsApp-nya"></div>
  <div class="fld"><label>Kronologi *</label><textarea id="lpKron" placeholder="Ceritakan singkat: diminta bayar berapa, lewat apa, kapan"></textarea></div>
  <button class="pbtn" id="lpBuat">🚨 Buat Teks Laporan</button>
@@ -321,11 +321,11 @@ lapor_init:()=>{
 kebutuhan:()=>`
  <h3>✉️ Contoh Surat Lamaran</h3>
  <p>Isi data ini, surat lamaran rapi langsung jadi dan bisa disalin. Semua lokal di HP kamu.</p>
- <div class="fld"><label>Nama lengkap *</label><input id="slNama" placeholder="Nama kamu"></div>
- <div class="fld"><label>Posisi yang dilamar *</label><input id="slPosisi" placeholder="Contoh: Staff Admin"></div>
- <div class="fld"><label>Nama perusahaan *</label><input id="slPT" placeholder="Contoh: PT Maju Bersama"></div>
- <div class="fld"><label>Kota &amp; tanggal</label><input id="slKota" placeholder="Contoh: Depok, 12 Desember 2026"></div>
- <div class="fld"><label>Pengalaman/keahlian singkat</label><textarea id="slExp" placeholder="Contoh: berpengalaman 1 tahun input data dan melayani pelanggan"></textarea></div>
+ <div class="fld"><label>Nama lengkap *</label><input id="slNama" placeholder="Nama lengkap"></div>
+ <div class="fld"><label>Posisi yang dilamar *</label><input id="slPosisi" placeholder="Posisi yang dilamar"></div>
+ <div class="fld"><label>Nama perusahaan *</label><input id="slPT" placeholder="Nama perusahaan"></div>
+ <div class="fld"><label>Kota &amp; tanggal</label><input id="slKota" placeholder="Opsional"></div>
+ <div class="fld"><label>Pengalaman/keahlian singkat</label><textarea id="slExp" placeholder="Opsional"></textarea></div>
  <button class="pbtn" id="slBuat">✨ Buat Surat Lamaran</button>
  <div class="out" id="slOut"></div>
  <button class="pbtn alt" id="slCopy" style="display:none">📋 Salin Surat Lamaran</button>
@@ -360,10 +360,10 @@ kebutuhan_init:()=>{
 },
 gaji:()=>`
  <p>Hitung estimasi gaji bersih, upah per hari, lembur, THR prorata, dan bandingkan dengan UMK kotamu. <b>Semua lokal di HP kamu.</b></p>
- <div class="fld"><label>Hitung bebas (upah harian dll)</label><input id="gjBebas" placeholder="Contoh: 38600 x 24 hari"></div><div class="out" id="gjBebasOut" style="display:none"></div><button id="gjPakai" style="display:none;margin:6px 0">💵 Pakai hasil ini sebagai gaji pokok</button>
- <div class="fld"><label>Gaji pokok bulanan (Rp) *</label><input id="gjPokok" inputmode="numeric" placeholder="Contoh: 5729876"></div>
- <div class="fld"><label>Tunjangan tetap bulanan (Rp)</label><input id="gjTunj" inputmode="numeric" placeholder="Contoh: 500000 (boleh kosong)"></div>
- <div class="fld"><label>Lama kerja (bulan, buat THR prorata)</label><input id="gjBulan" inputmode="numeric" placeholder="0–12, contoh: 6"></div>
+ <div class="fld"><label>Hitung bebas (upah harian dll)</label><input id="gjBebas" placeholder="Opsional"></div><div class="out" id="gjBebasOut" style="display:none"></div><button id="gjPakai" style="display:none;margin:6px 0">💵 Pakai hasil ini sebagai gaji pokok</button>
+ <div class="fld"><label>Gaji pokok bulanan (Rp) *</label><input id="gjPokok" inputmode="numeric" placeholder="Gaji pokok bulanan (Rp)"></div>
+ <div class="fld"><label>Tunjangan tetap bulanan (Rp)</label><input id="gjTunj" inputmode="numeric" placeholder="Opsional"></div>
+ <div class="fld"><label>Lama kerja (bulan, buat THR prorata)</label><input id="gjBulan" inputmode="numeric" placeholder="Opsional"></div>
  <div class="fld"><label>Hari kerja per bulan</label><select id="gjHari"><option value="25">25 hari (6 hari/minggu)</option><option value="21">21 hari (5 hari/minggu)</option></select></div>
  <div class="fld"><label>Bandingkan dengan UMK kota</label><select id="gjKota"><option value="5729876">Jakarta (UMP) — Rp5.729.876</option><option value="5999443">Kota Bekasi — Rp5.999.443</option><option value="5522662">Kota Depok — Rp5.522.662</option><option value="5437203">Kota Bogor — Rp5.437.203</option><option value="5399405">Kota Tangerang — Rp5.399.405</option><option value="5288796">Kota Surabaya — Rp5.288.796</option><option value="4737678">Kota Bandung — Rp4.737.678</option><option value="4335198">Kota Medan — Rp4.335.198</option><option value="4148719">Kota Makassar — Rp4.148.719</option><option value="3701709">Kota Semarang — Rp3.701.709</option><option value="2827593">Kota Yogyakarta — Rp2.827.593</option></select></div>
  <div class="out" id="gjOut" style="display:block">Isi gaji pokok, hasil hitungan langsung muncul di sini.</div>
@@ -506,7 +506,6 @@ function mount(el){
   +'<button data-g="duel"><i>⚔️</i>Duel Trivia Kerja</button>'
   +'<button data-g="scam"><i>🕵️</i>Cek Scam atau Asli</button>'
   +'<button data-g="santai"><i>🧩</i>Mini Game Santai</button>'
-  +'<button data-g="stiker"><i>🖼️</i>Foto Jadi Stiker</button>'
   +'<button data-g="kepribadian"><i>🔮</i>Tes Kepribadian Kerja</button>'
   +'<button data-g="skor"><i>⭐</i>Skor Saya</button></div>'
   +'<p class="score">⭐ Total skor: '+Object.values(skor).reduce((a,b)=>a+b,0)+'</p>'
@@ -614,66 +613,6 @@ function mount(el){
    });
   }
   soal();
- },
- stiker(){
-  root.innerHTML='<h3>🖼️ Foto Jadi Stiker</h3><p>Unggah foto, pilih bingkai, tambah teks lucu, unduh PNG-nya. Semua diproses di HP kamu, foto tidak dikirim ke server. ✨</p>'
-   +'<input type="file" id="stkFile" accept="image/*" style="width:100%;margin:8px 0">'
-   +'<div style="text-align:center"><canvas id="stkCv" width="512" height="512" style="max-width:280px;width:100%;border-radius:14px;background:repeating-conic-gradient(#e5e7eb 0% 25%,#fff 0% 50%) 0 0/22px 22px"></canvas></div>'
-   +'<p style="margin:10px 0 4px"><b>Bingkai:</b></p><div class="gmenu" style="grid-template-columns:repeat(3,1fr)">'
-   +'<button data-fr="putih">⬜ Putih Tebal</button><button data-fr="lingkaran">⭕ Lingkaran</button><button data-fr="membulat">▢ Membulat</button></div>'
-   +'<p style="margin:10px 0 4px"><b>Latar:</b></p><div class="gmenu" style="grid-template-columns:repeat(4,1fr)">'
-   +'<button data-bg="transparan">Transparan</button><button data-bg="#ffffff">Putih</button><button data-bg="#2563eb">Biru</button><button data-bg="#facc15">Kuning</button></div>'
-   +'<input id="stkTxt" maxlength="30" placeholder="Teks stiker (opsional, maks 30)" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:12px;margin:10px 0;box-sizing:border-box">'
-   +'<button class="gbtn" id="stkDl" disabled>⬇️ Unduh Stiker PNG</button><div id="stkMsg"></div>'+back();
-  wireBack();
-  let img=null,frame="putih",bg="transparan";
-  const cv=root.querySelector("#stkCv"),ctx=cv.getContext("2d");
-  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-  function draw(){
-   ctx.clearRect(0,0,512,512);
-   if(bg!=="transparan"){ctx.fillStyle=bg;ctx.fillRect(0,0,512,512)}
-   if(!img){ctx.fillStyle="#64748b";ctx.font="bold 30px sans-serif";ctx.textAlign="center";ctx.fillText("📷 Pilih foto dulu",256,266);return}
-   const txt=root.querySelector("#stkTxt").value.trim().slice(0,30);
-   const extra=txt?86:0,pad=frame==="putih"?30:18;
-   const availW=512-pad*2,availH=512-pad*2-extra;
-   const sc=Math.min(availW/img.width,availH/img.height);
-   const w=img.width*sc,h=img.height*sc,x=(512-w)/2,y=pad+(availH-h)/2;
-   ctx.save();
-   ctx.shadowColor="rgba(0,0,0,.18)";ctx.shadowBlur=10;ctx.shadowOffsetY=4;
-   ctx.fillStyle="#fff";
-   if(frame==="lingkaran"){ctx.beginPath();ctx.arc(256,pad+availH/2,Math.min(availW,availH)/2+pad*0.7,0,7);ctx.fill()}
-   else{rr(x-pad*0.75,y-pad*0.75,w+pad*1.5,h+pad*1.5+extra,frame==="putih"?46:34);ctx.fill()}
-   ctx.restore();
-   ctx.save();
-   if(frame==="lingkaran"){ctx.beginPath();ctx.arc(256,pad+availH/2,Math.min(availW,availH)/2,0,7);ctx.clip();
-    const cs=Math.max(availW/img.width,availH/img.height),cw=img.width*cs,ch=img.height*cs;
-    ctx.drawImage(img,256-cw/2,pad+availH/2-ch/2,cw,ch);}
-   else{rr(x,y,w,h,frame==="putih"?32:26);ctx.clip();ctx.drawImage(img,x,y,w,h)}
-   ctx.restore();
-   if(txt){let fs=46;ctx.textAlign="center";ctx.textBaseline="middle";
-    do{ctx.font="900 "+fs+"px 'Comic Sans MS','Chalkboard SE',sans-serif";fs-=3}while(ctx.measureText(txt).width>452&&fs>16);
-    ctx.lineWidth=8;ctx.strokeStyle="#fff";ctx.strokeText(txt,256,512-48);
-    ctx.fillStyle="#111827";ctx.fillText(txt,256,512-48);}
-   root.querySelector("#stkDl").disabled=false;
-  }
-  draw();
-  root.querySelector("#stkFile").onchange=e=>{
-   const f=e.target.files&&e.target.files[0];if(!f)return;
-   const url=URL.createObjectURL(f),im=new Image();
-   im.onload=()=>{img=im;draw();root.querySelector("#stkMsg").innerHTML='<p class="score">✅ Foto siap! Atur bingkai/teks lalu unduh.</p>'};
-   im.onerror=()=>{root.querySelector("#stkMsg").innerHTML='<p>🙏 Foto gagal dibaca, coba foto lain ya.</p>'};
-   im.src=url;
-  };
-  root.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{frame=b.dataset.fr;draw()});
-  root.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{bg=b.dataset.bg;draw()});
-  root.querySelector("#stkTxt").oninput=draw;
-  root.querySelector("#stkDl").onclick=()=>{
-   cv.toBlob(bl=>{if(!bl)return;const a=document.createElement("a");
-    a.href=URL.createObjectURL(bl);a.download="stiker-lokerin.png";a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    root.querySelector("#stkMsg").innerHTML='<p class="score">🎉 Stiker terunduh! Bagikan ke teman ya.</p>';
-   },"image/png");
-  };
  },
  santai(){
   root.innerHTML='<h3>🧩 Mini Game Santai</h3><div class="gmenu">'
