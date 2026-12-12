@@ -345,7 +345,7 @@ pasang(){const d={};bub("📣 Pasang Lowongan — gratis, ditinjau admin dulu se
   const txt="📣 LOWONGAN BARU\n\n🏢 "+d.perusahaan+"\n💼 Posisi: "+d.posisi+"\n🗂️ Bidang: "+d.bidang+"\n📍 Kota: "+d.kota+(d.gaji?"\n💰 Gaji: "+d.gaji:"")+"\n\n"+d.deskripsi+"\n\n📩 Lamar ke: "+d.kontak+"\n\nvia Lokerin — Cari kerja, tanpa ribet";
   bub("Ringkasan lowonganmu:\n\n"+txt);
   bub("Kirim ke admin buat ditinjau, nanti tayang di @lokerinid. Gratis.");
-  linkCard("📨 Kirim ke Admin @Syaripxyz","Kirim ringkasan di atas ke admin","https://t.me/Syaripxyz");
+  linkCard("📨 Kirim Lewat Bot Lokerin","Tercatat, admin langsung dapat pemberitahuan & verifikasi","https://t.me/LalaGG_bot?start=pasang");
   copyText(txt,"📋 Salin lowongan");};
  next(0);},
 cv(){const d={};bub("📄 Buat CV — jawab 7 pertanyaan, CV langsung jadi. Data cuma di HP kamu, tidak dikirim ke server.");
@@ -402,7 +402,7 @@ lapor(){bub("🚨 Lapor Penipuan\n\nCiri loker scam:\n• Minta biaya admin / tr
  const d={};const qs=[["Nama perusahaan / akun penipunya?","siapa"],["Link / nomor kontaknya?","kontak"],["Kronologi singkatnya?","kronologi"]];
  const next=i=>{if(i<qs.length)return ask(qs[i][0],v=>{d[qs[i][1]]=v;next(i+1);});
   const txt="🚨 LAPORAN LOKER PENIPUAN\n\nPerusahaan/akun: "+d.siapa+"\nLink/nomor: "+d.kontak+"\nKronologi: "+d.kronologi+"\n\nDilaporkan via Lokerin";
-  bub(txt);linkCard("📨 Kirim ke Admin @Syaripxyz","Kirim laporan di atas ke admin","https://t.me/Syaripxyz");
+  bub(txt);linkCard("📨 Kirim Lewat Bot Lokerin","Tercatat, admin langsung dapat pemberitahuan","https://t.me/LalaGG_bot?start=lapor");
   copyText(txt,"📋 Salin laporan");};
  chips(["📝 Buat laporan"],()=>next(0));},
 kebutuhan(){bub("🧰 Kebutuhan Kerja — mau yang mana?");
