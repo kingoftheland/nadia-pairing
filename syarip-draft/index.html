@@ -1,0 +1,72 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syarip — Portfolio (Draft)</title><meta name="description" content="Syarip, Mahasiswa S1 Teknologi Informasi UNSIA, Bug Hunter, Developer, Admin & CS Freelance.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0a0e17;color:#e8edf7;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(600px 400px at 80% -10%,#1d4ed855,transparent),radial-gradient(500px 350px at -10% 90%,#7c3aed44,transparent);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translateY(24px) scale(1.04)}}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:12px 16px;background:#0a0e17cc;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+nav a{color:#b6c2d9;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover{background:#ffffff14;color:#fff}
+main{position:relative;max-width:720px;margin:auto;padding:48px 20px 40px}
+.draft{display:inline-block;background:#f59e0b22;border:1px solid #f59e0b66;color:#fbbf24;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.avatar{width:92px;height:92px;border-radius:28px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;font-size:42px;font-weight:800;box-shadow:0 18px 40px #2563eb55;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{font-size:44px;margin:20px 0 6px;letter-spacing:-.02em}.role{color:#93c5fd;font-weight:600;font-size:16px;line-height:1.5}
+p{color:#b6c2d9;line-height:1.65;font-size:16px}p.lead{margin:16px 0 24px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:#8fa3c4;margin:38px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #ffffff22;background:#ffffff0d;padding:8px 14px;border-radius:999px;font-size:14px}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skill{background:#ffffff0a;border:1px solid #ffffff18;border-radius:16px;padding:16px}.skill b{display:block;margin-bottom:4px}.skill span{color:#a9b8d0;font-size:13px;line-height:1.5}
+.card{display:block;text-decoration:none;color:inherit;background:#ffffff0a;border:1px solid #ffffff18;border-radius:18px;padding:18px;margin-bottom:12px;transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:#3b82f688;background:#ffffff12}
+.card b{font-size:17px}.card span{display:block;color:#a9b8d0;font-size:14px;margin-top:4px;line-height:1.5}
+.price{color:#93c5fd!important;font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{text-align:center;text-decoration:none;padding:15px;border-radius:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+.btn.alt{background:#ffffff12;border:1px solid #ffffff22}
+footer{color:#7286a5;font-size:13px;text-align:center;margin-top:42px;line-height:1.7}
+.fade{animation:up .8s both}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:520px){.skills,.btns{grid-template-columns:1fr}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="bg"></div>
+<nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#karya">Karya</a><a href="#layanan">Layanan</a><a href="#kontak">Kontak</a></nav>
+<main>
+<section id="beranda" class="fade"><span class="draft">DRAFT — belum final</span>
+<div class="avatar">S</div><h1>Syarip</h1>
+<div class="role">Mahasiswa S1 Teknologi Informasi UNSIA | Bug Hunter | Developer</div>
+<p class="lead">Saya berburu celah keamanan, membangun bot dan aplikasi web, dan membantu bisnis mengelola admin serta customer service harian — semua bisa dikerjakan dari mana saja.</p>
+<div class="chips"><span class="chip">🔐 Bug Bounty</span><span class="chip">🤖 Bot Telegram</span><span class="chip">💻 Web App</span><span class="chip">🎧 Admin &amp; CS</span><span class="chip">⛓️ Web3</span></div></section>
+
+<section id="tentang"><h2>Tentang Saya</h2>
+<p>Saya Syarip, mahasiswa S1 Teknologi Informasi di UNSIA. Fokus saya keamanan siber dan pengembangan perangkat lunak: mengaudit smart contract dan aplikasi web, membangun bot Telegram serta mini app, dan menjalankan layanan admin &amp; customer service freelance. Tujuan saya sederhana — bekerja dari rumah dengan keahlian sendiri, dan membuktikan hasil lewat karya nyata.</p></section>
+
+<section id="keahlian"><h2>Keahlian</h2><div class="skills">
+<div class="skill"><b>🐍 Python</b><span>Bot Telegram, otomasi, skrip, dan backend ringan.</span></div>
+<div class="skill"><b>🟨 JavaScript</b><span>Mini app Telegram, aplikasi web, dan antarmuka interaktif.</span></div>
+<div class="skill"><b>⛓️ Solidity / Foundry</b><span>Audit smart contract dengan proof-of-concept terverifikasi.</span></div>
+<div class="skill"><b>🎧 Admin &amp; CS</b><span>Admin sosmed, customer service harian, input data, caption, edit foto produk.</span></div>
+</div></section>
+
+<section id="karya"><h2>Karya</h2>
+<a class="card" href="https://t.me/lokerinid"><b>Lokerin</b><span>Ekosistem lowongan kerja di Telegram — channel, grup diskusi, bot, dan mini app dengan loker live Jabodetabek dari sumber resmi. Cari kerja, tanpa ribet.</span></a>
+<a class="card" href="https://github.com/kingoftheland"><b>Agent24Jam</b><span>Proyek agen AI dan otomasi — promosi, bot, dan alat bantu kerja harian.</span></a>
+<a class="card" href="https://github.com/kingoftheland"><b>Bug Bounty</b><span>Riset keamanan Web3 dan web: audit smart contract, laporan celah dengan PoC yang bisa direproduksi.</span></a>
+<a class="card" href="https://www.youtube.com/@digital_syarip"><b>GTA Clips — @digital_syarip</b><span>Konten klip GTA lucu dan menegangkan di X dan YouTube Shorts.</span></a>
+</section>
+
+<section id="layanan"><h2>Layanan — Fastwork @syarip_va</h2>
+<a class="card" href="https://fastwork.id/user/syarip_va"><b>Admin Sosmed &amp; CS Harian</b><span class="price">Mulai Rp150rb</span><span>Kelola akun, balas chat pelanggan, dan laporan harian.</span></a>
+<a class="card" href="https://fastwork.id/user/syarip_va"><b>Caption IG/TikTok &amp; Deskripsi Shopee</b><span class="price">Mulai Rp50rb</span><span>Caption dan deskripsi produk yang siap posting.</span></a>
+<a class="card" href="https://fastwork.id/user/syarip_va"><b>Input Data &amp; Rekap Spreadsheet</b><span class="price">Mulai Rp50rb</span><span>Input dan rekap data rapi di spreadsheet.</span></a>
+<a class="card" href="https://fastwork.id/user/syarip_va"><b>Edit Foto Produk &amp; Kartu Promo</b><span class="price">Mulai Rp35rb</span><span>Foto produk dan kartu promo siap jualan.</span></a>
+</section>
+
+<section id="kontak"><h2>Kontak</h2>
+<div class="btns">
+<a class="btn" href="https://t.me/Syaripxyz">Telegram @Syaripxyz</a>
+<a class="btn alt" href="https://github.com/kingoftheland">GitHub kingoftheland</a>
+<a class="btn alt" href="https://fastwork.id/user/syarip_va">Fastwork @syarip_va</a>
+<a class="btn alt" href="https://t.me/lokerinid">Channel Lokerin</a>
+</div></section>
+
+<footer>syaripxyz.cv — draft preview<br>© 2026 Syarip</footer>
+</main></body></html>
