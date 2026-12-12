@@ -1182,6 +1182,7 @@ function render(){renderFilters();var sv=saved();
   if(k>=0)sv2.splice(k,1);else sv2.push(i);
   try{localStorage.setItem(KEY,JSON.stringify(sv2))}catch(e){}
   render()}})}
+try{var kp=new URLSearchParams(location.search).get("kota");if(kp){kp=kp.toLowerCase();var map={jakarta:"Jakarta",bogor:"Bogor",depok:"Depok",tangerang:"Tangerang",bekasi:"Bekasi",cikarang:"Bekasi",remote:"Semua"};if(map[kp]){filter=map[kp];setTimeout(function(){var t=document.querySelector('nav.tabs button[data-tab="saluran"]');if(t)t.click();var el=document.getElementById("jobList");if(el)el.scrollIntoView({behavior:"smooth"})},300)}}}catch(e){}
 render();
 /* Cek pesan loker */
 var RULES=[
