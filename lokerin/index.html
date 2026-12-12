@@ -190,7 +190,7 @@ function share(){const u=location.href,t="Lokerin — Cari kerja, tanpa ribet. L
  else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t),"_blank");again()}
 document.getElementById("shareBtn").onclick=share;
 (async()=>{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
- await bot("Halo! Selamat datang di <b>Lokerin</b> 👋 Cari kerja, tanpa ribet — dari sumber resmi, bersih tanpa scam. Perusahaan asli tidak pernah minta bayaran dari pelamar.");
+ await bot("Selamat datang di <b>Lokerin</b>\n\nLowongan tak terbatas dari sumber resmi, terverifikasi admin, tanpa scam. Cari kerja, pasang lowongan, buat CV, dan kebutuhan kerja lainnya dalam satu tempat. Cari kerja, tanpa ribet.");
  await bot("Kamu mau apa hari ini?");
  choices([["🔍 Cari Loker","cari"],["📣 Pasang Lowongan (pemberi kerja)","pasang"]],v=>v==="cari"?cari():pasang())})();
 
@@ -941,8 +941,8 @@ return {mount};
  // kartu ucapan sambutan
  var card=document.createElement("div"); card.className="lk-card";
  card.innerHTML='<img alt="Banner Lokerin — Cari kerja, tanpa ribet" src="'+BANNER+'">'
-  +'<div class="lk-body"><h2>👋 Selamat datang di Lokerin!</h2>'
-  +'<p>Cari kerja dari sumber resmi, tanpa scam. Ketuk logo di atas buat seru-seruan, pilih menu di bawah buat mulai. Semoga lekas dapat rezeki yang halal & berkah 🤲</p>'
+  +'<div class="lk-body"><h2>Selamat datang di Lokerin</h2>'
+  +'<p>Lowongan tak terbatas dari sumber resmi, terverifikasi admin, tanpa scam. Cari kerja, pasang lowongan, buat CV, dan kebutuhan kerja lainnya dalam satu tempat. Cari kerja, tanpa ribet.</p>'
   +'<div class="lk-menu">'
   +'<button type="button" data-lkgo="cari">🔍 Cari Loker</button>'
   +'<button type="button" data-lkgo="pasang">📣 Pasang Lowongan</button>'

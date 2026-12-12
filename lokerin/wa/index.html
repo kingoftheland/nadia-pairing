@@ -234,7 +234,7 @@ function links(catKey,city){const c=CATS.find(x=>x[0]===catKey),kw=c[2];
  out.push(["🔎 Kalibrr","Portal terpercaya",words?"https://www.kalibrr.id/id-ID/home/te/"+slug(words):"https://www.kalibrr.id/id-ID/home"]);
  return out;}
 const CONTACTS=[
-["admin","📌","#075E54","Admin Lokerin","Selamat datang di Lokerin! 👋","06.41",1],
+["admin","📌","#075E54","Admin Lokerin","Selamat datang di Lokerin","06.41",1],
 ["status","🌍","#0E7490","Status Global","Status anggota — ketuk buat interaksi","06.49",0],
 ["cari","🔍","#2563EB","Cari Loker","Pilih bidang, langsung ke sumber resmi","06.40",11],
 ["pasang","📣","#7C3AED","Pasang Lowongan","Buat perusahaan/toko yang lagi rekrut","06.39",0],
@@ -450,7 +450,7 @@ status(){const ctx=statusCtx;statusCtx="";
  linkCard("👤 Hubungi Admin","Chat langsung admin @Syaripxyz","https://t.me/Syaripxyz");
  bub("Ketuk ← buat balik ke daftar chat, atau pindah tab di bawah kapan saja. 👇");},
 game(){const d=document.createElement("div");d.className="bub bot";d.style.maxWidth="94%";msgs.appendChild(d);window.LokerinGames.mount(d);msgs.scrollTop=msgs.scrollHeight;},
-admin(){bub("📌 Selamat datang di Lokerin!\n\nChannel ini dibuat oleh Syarip (@Syaripxyz) buat bantu kamu dapat kerja dari sumber resmi, tanpa scam. Cari kerja, tanpa ribet. 🙌");
+admin(){bub("Selamat datang di Lokerin\n\nLowongan tak terbatas dari sumber resmi, terverifikasi admin, tanpa scam. Cari kerja, pasang lowongan, buat CV, dan kebutuhan kerja lainnya dalam satu tempat. Cari kerja, tanpa ribet.");
  bub("⚠️ Perusahaan asli TIDAK PERNAH minta bayaran dari pelamar. Ada yang minta transfer = penipuan, laporkan lewat menu Lapor Penipuan.");
  linkCard("👤 Hubungi Admin","Chat langsung admin @Syaripxyz","https://t.me/Syaripxyz");
  linkCard("📢 Channel Lokerin","@lokerinid — loker tiap hari","https://t.me/lokerinid");
@@ -1031,8 +1031,8 @@ return {mount};
  // kartu ucapan sambutan
  var card=document.createElement("div"); card.className="lk-card";
  card.innerHTML='<img alt="Banner Lokerin — Cari kerja, tanpa ribet" src="'+BANNER+'">'
-  +'<div class="lk-body"><h2>👋 Selamat datang di Lokerin!</h2>'
-  +'<p>Cari kerja dari sumber resmi, tanpa scam. Ketuk logo di atas buat seru-seruan, pilih menu di bawah buat mulai. Semoga lekas dapat rezeki yang halal & berkah 🤲</p>'
+  +'<div class="lk-body"><h2>Selamat datang di Lokerin</h2>'
+  +'<p>Lowongan tak terbatas dari sumber resmi, terverifikasi admin, tanpa scam. Cari kerja, pasang lowongan, buat CV, dan kebutuhan kerja lainnya dalam satu tempat. Cari kerja, tanpa ribet.</p>'
   +'<div class="lk-menu">'
    +'<button type="button" data-lkgo="cari">🔍 Cari Loker</button>'
    +'<button type="button" data-lkgo="pasang">📣 Pasang Lowongan</button>'
