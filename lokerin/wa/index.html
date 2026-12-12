@@ -62,10 +62,38 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 
 input[type=text],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:#fff}
 .bigbtn{display:block;width:100%;border:0;border-radius:24px;padding:13px;font:inherit;font-weight:700;background:var(--teal);color:#fff;cursor:pointer;margin-top:18px;text-align:center;text-decoration:none}
 .bigbtn.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+input[type=tel],input[type=email],input[type=date]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:#fff}
+.pf-top{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0 2px}
+.pf-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#E9EDEF;display:grid;place-items:center;font-size:46px;overflow:hidden;border:3px solid var(--teal)}
+.pf-photo img{width:100%;height:100%;object-fit:cover}
+.pf-photobtns{display:flex;gap:8px}
+.pf-photobtns button{border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:18px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pf-age{font-size:13.5px;color:var(--teal);font-weight:700;margin-top:6px;min-height:19px}
+.pf-msg{font-size:13.5px;margin-top:12px;min-height:19px;font-weight:600}
+.pf-msg.err{color:#B91C1C}.pf-msg.ok{color:#047857}
+.pf-check{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--ink);margin:12px 0 0;cursor:pointer}
+.pf-check input{width:18px;height:18px;accent-color:var(--teal)}
+.bigbtn.danger{background:#fff;color:#B91C1C;border:1.5px solid #FCA5A5}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .foot{text-align:center;color:var(--mut);font-size:12.5px;padding:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="lk-aurora-v4">
+.lk-card{position:relative;isolation:isolate;color:#fff;background:linear-gradient(120deg,#052f73,#0b5ed7,#00a6c8,#123f9e,#052f73);background-size:300% 300%;animation:lkIn .7s cubic-bezier(.2,1.4,.4,1),lkAurora 14s ease-in-out infinite;box-shadow:0 10px 28px rgba(5,47,115,.35)}
+@keyframes lkAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.lk-card::before{content:"💼   📌   📄   🎤   🧮   💼   📌";position:absolute;inset:auto 0 8px 0;z-index:0;font-size:26px;letter-spacing:14px;white-space:nowrap;opacity:.16;pointer-events:none;animation:lkFloat 7s ease-in-out infinite alternate}
+@keyframes lkFloat{from{transform:translateY(10px) rotate(-1deg)}to{transform:translateY(-46px) rotate(1deg)}}
+.lk-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:lkShine 5.5s ease-in-out infinite}
+@keyframes lkShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.lk-card img{position:relative;z-index:1;mix-blend-mode:multiply;filter:saturate(1.15)}
+.lk-card .lk-body{position:relative;z-index:3}
+.lk-card h2{color:#fff;text-shadow:0 1px 8px rgba(0,20,60,.45)}
+.lk-card p{color:#eaf4ff;text-shadow:0 1px 6px rgba(0,20,60,.4)}
+.lk-quick a,.lk-quick button{background:rgba(255,255,255,.94);color:#0747a6;box-shadow:0 3px 10px rgba(0,20,60,.25)}
+.lk-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;position:relative;z-index:3}
+.lk-menu button{border:0;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font:700 13.5px system-ui,sans-serif;padding:11px 8px;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);transition:.15s}
+.lk-menu button:active{transform:scale(.95);background:rgba(255,255,255,.32)}
+@media (prefers-reduced-motion:reduce){.lk-card,.lk-card::before,.lk-card::after{animation:none!important}.lk-card{background-position:50% 50%}}
 </style></head><body>
 <div id="app">
 <header><div class="logo">📍</div><div><h1>Loker<i>in</i></h1><p>Cari kerja, tanpa ribet</p></div><div class="sp"></div>
@@ -77,19 +105,30 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <p>Ikuti saluran resmi Lokerin. Saluran per bidang/kota menyusul — yang belum ada kami labeli "segera", bukan saluran palsu.</p></div>
 <div id="chanlist"></div></section>
 <section class="screen hide" id="tab-profil"><div class="sec"><h2>Profil Saya</h2>
-<p>Profil ini tersimpan lokal di HP kamu saja, tidak dikirim ke server.</p>
-<label>Nama</label><input type="text" id="pf-nama" maxlength="80" placeholder="Nama kamu">
-<label>Keahlian / posisi diinginkan</label><input type="text" id="pf-skill" maxlength="80" placeholder="mis. Barista, Admin, Driver">
-<label>Kota</label><input type="text" id="pf-kota" maxlength="80" placeholder="mis. Depok">
+<p>Tersimpan di HP ini.</p>
+<div class="pf-top"><div class="pf-photo" id="pf-photobox">👤</div>
+<div class="pf-photobtns"><button type="button" id="pf-photobtn">📷 Pilih Foto</button><button type="button" id="pf-photodel">Hapus Foto</button></div>
+<input type="file" id="pf-foto" accept="image/*" hidden></div>
+<label>Nama lengkap</label><input type="text" id="pf-nama" placeholder="Nama lengkap kamu" autocomplete="name">
+<label>Nomor HP / WA</label><input type="tel" id="pf-telp" placeholder="mis. 081234567890" autocomplete="tel" inputmode="tel">
+<label>Gmail</label><input type="email" id="pf-email" placeholder="mis. nama@gmail.com" autocomplete="email" inputmode="email">
+<label>Tanggal lahir</label><input type="date" id="pf-lahir" autocomplete="bday">
+<div class="pf-age" id="pf-umur"></div>
+<label>Kota</label><input type="text" id="pf-kota" placeholder="mis. Depok">
+<label>Keahlian / posisi diinginkan</label><input type="text" id="pf-skill" placeholder="mis. Barista, Admin, Driver">
 <label>Status</label><select id="pf-status"><option>Lagi cari kerja</option><option>Lagi rekrut karyawan</option><option>Sudah kerja</option></select>
+<div class="pf-msg" id="pf-msg" aria-live="polite"></div>
 <button class="bigbtn" id="pf-save">Simpan Profil</button>
+<label class="pf-check"><input type="checkbox" id="pf-inc-telp"> Sertakan nomor HP saat bagikan profil</label>
+<label class="pf-check"><input type="checkbox" id="pf-inc-email"> Sertakan Gmail saat bagikan profil</label>
+<button class="bigbtn alt" id="pf-share-profile">📤 Bagikan Profil</button>
 <button class="bigbtn alt" id="pf-share">📤 Bagikan Lokerin ke Teman</button>
-<div class="warn" style="margin-top:18px">⚠️ <b>Anti-penipuan:</b> perusahaan asli TIDAK PERNAH minta bayaran, biaya admin, atau transfer dari pelamar. Ada yang minta = penipuan, laporkan lewat menu Lapor Penipuan.</div>
+<button class="bigbtn danger" id="pf-delete">🗑️ Hapus Data Profil</button>
 <div class="foot">Dibuat oleh Syarip (@Syaripxyz)<br>Lokerin — Cari kerja, tanpa ribet</div></div></section>
 <div id="room"><div id="roomHead"><button id="back">←</button><div class="av" id="roomAv">💬</div>
 <div><b id="roomName">Lokerin</b><small>online · membalas otomatis</small></div></div>
 <div id="msgs"></div>
-<div id="composer"><input id="input" placeholder="Ketik pesan…" autocomplete="off" maxlength="500"><button id="send">➤</button></div></div>
+<div id="composer"><input id="input" placeholder="Ketik pesan…" autocomplete="off"><button id="send">➤</button></div></div>
 </main>
 <nav class="tabs">
 <button data-tab="chat" class="on"><span>💬</span>Chat</button>
@@ -162,10 +201,67 @@ function share(){const u="https://t.me/LalaGG_bot",x="Cari kerja tanpa ribet dan
  if(navigator.share)navigator.share({title:"Lokerin",text:x,url:u}).catch(()=>{});
  else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x),"_blank");}
 $("shareTop").onclick=share;$("pf-share").onclick=share;
-try{const p=JSON.parse(localStorage.getItem("lokerin-profil")||"{}");
- ["nama","skill","kota","status"].forEach(k=>{if(p[k])$("pf-"+k).value=p[k];});}catch(e){}
-$("pf-save").onclick=()=>{const p={};["nama","skill","kota","status"].forEach(k=>p[k]=$("pf-"+k).value.trim());
- localStorage.setItem("lokerin-profil",JSON.stringify(p));alert("Profil tersimpan di HP kamu ✅");};
+const PF_FIELDS=["nama","telp","email","lahir","skill","kota","status"];
+let pfFoto="";
+function pfMsg(t,ok){const m=$("pf-msg");m.textContent=t;m.className="pf-msg "+(ok?"ok":"err");}
+function pfUmur(iso){if(!iso)return null;const d=new Date(iso+"T00:00:00");if(isNaN(d))return null;
+ const n=new Date();let a=n.getFullYear()-d.getFullYear();
+ if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a;}
+function pfShowUmur(){const a=pfUmur($("pf-lahir").value);
+ $("pf-umur").textContent=a===null?"":"Umur: "+a+" tahun";}
+function pfShowFoto(){$("pf-photobox").innerHTML=pfFoto?'<img alt="Foto profil">':"👤";
+ if(pfFoto)$("pf-photobox").querySelector("img").src=pfFoto;}
+function pfLoad(){try{const p=JSON.parse(localStorage.getItem("lokerin-profil")||"{}");
+ PF_FIELDS.forEach(k=>{if(p[k])$("pf-"+k).value=p[k];});
+ pfFoto=typeof p.foto==="string"&&p.foto.startsWith("data:image/")?p.foto:"";}catch(e){pfFoto="";}
+ pfShowFoto();pfShowUmur();}
+function pfValidate(p){
+ if(p.nama.length<3)return "Isi nama lengkap dulu ya.";
+ const tel=p.telp.replace(/[\s.\-()]/g,"");
+ if(!/^(\+62|62|0)8\d{7,11}$/.test(tel))return "Nomor HP belum sesuai format Indonesia, mis. 081234567890.";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email))return "Gmail belum sesuai format, mis. nama@gmail.com.";
+ const a=pfUmur(p.lahir);
+ if(a===null)return "Isi tanggal lahir dulu ya.";
+ if(a<15||a>70)return "Tanggal lahir untuk profil kerja: umur 15–70 tahun.";
+ return "";}
+pfLoad();
+$("pf-lahir").addEventListener("change",pfShowUmur);
+$("pf-photobtn").onclick=()=>$("pf-foto").click();
+$("pf-photodel").onclick=()=>{pfFoto="";$("pf-foto").value="";pfShowFoto();pfMsg("Foto dihapus. Ketuk Simpan Profil untuk menyimpan perubahan.",true);};
+$("pf-foto").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(!f.type.startsWith("image/")){pfMsg("File yang dipilih bukan gambar.",false);return;}
+ const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>{try{const max=320,sc=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  pfFoto=c.toDataURL("image/jpeg",0.82);pfShowFoto();
+  pfMsg("Foto siap. Ketuk Simpan Profil untuk menyimpan.",true);
+ }catch(err){pfMsg("Foto belum bisa diproses, coba foto lain ya.",false);}
+ URL.revokeObjectURL(url);};
+ img.onerror=()=>{URL.revokeObjectURL(url);pfMsg("Foto belum bisa dibuka, coba foto lain ya.",false);};
+ img.src=url;});
+$("pf-save").onclick=()=>{const p={};PF_FIELDS.forEach(k=>p[k]=$("pf-"+k).value.trim());p.foto=pfFoto;
+ const err=pfValidate(p);if(err){pfMsg(err,false);return;}
+ try{localStorage.setItem("lokerin-profil",JSON.stringify(p));pfMsg("Profil tersimpan di HP ini ✅",true);}
+ catch(e){pfMsg("Penyimpanan HP penuh. Hapus foto atau coba foto yang lebih kecil.",false);}};
+$("pf-delete").onclick=()=>{if(!confirm("Hapus semua data profil dari HP ini?"))return;
+ localStorage.removeItem("lokerin-profil");PF_FIELDS.forEach(k=>$("pf-"+k).value="");
+ $("pf-status").selectedIndex=0;$("pf-inc-telp").checked=false;$("pf-inc-email").checked=false;
+ pfFoto="";$("pf-foto").value="";pfShowFoto();pfShowUmur();pfMsg("Data profil sudah dihapus dari HP ini.",true);};
+$("pf-share-profile").onclick=()=>{const p={};PF_FIELDS.forEach(k=>p[k]=$("pf-"+k).value.trim());
+ const err=pfValidate(p);if(err){pfMsg(err+" Simpan profil resmi dulu sebelum dibagikan.",false);return;}
+ const a=pfUmur(p.lahir);
+ const lines=["Profil Lokerin","Nama: "+p.nama,"Status: "+p.status];
+ if(a!==null)lines.push("Umur: "+a+" tahun");
+ if(p.kota)lines.push("Kota: "+p.kota);
+ if(p.skill)lines.push("Keahlian / posisi: "+p.skill);
+ if($("pf-inc-telp").checked)lines.push("HP/WA: "+p.telp);
+ if($("pf-inc-email").checked)lines.push("Gmail: "+p.email);
+ lines.push("Lokerin: https://t.me/LalaGG_bot");
+ const x=lines.join("\n");
+ if(navigator.share)navigator.share({title:"Profil Lokerin",text:x}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>pfMsg("Profil tersalin, siap ditempel untuk dibagikan ✅",true)).catch(()=>pfMsg("Profil belum bisa disalin dari browser ini.",false));
+ else window.open("https://t.me/share/url?url="+encodeURIComponent("https://t.me/LalaGG_bot")+"&text="+encodeURIComponent(x),"_blank");};
 </script>
 <script>
 "use strict";
@@ -211,13 +307,7 @@ function parseHitungBebas(v){const s=String(v).toLowerCase();const nums=angkaBeb
 function parseNominal(v){const s=String(v).trim().toLowerCase().replace(/^rp\s*/,"");
  if(!/^\d[\d.,]*\s*(juta|jt|ribu|rb|k)?$/.test(s))return 0;
  const nums=angkaBebas(s);return nums.length===1?nums[0].v:0;}
-function mintaBayaran(s){let t=String(s||"").toLowerCase().replace(/[013457@$]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"}[c]));
- t=t.replace(/[^a-z0-9]+/g," ").replace(/(.)\1+/g,"$1");
- t=t.replace(/\b(di ?transfer|ditransferkan|transfer gaji|gaji transfer)\b/g," ");
- t=t.replace(/\b(tanpa|bebas|no) (biaya|admin|deposit|transfer|bayaran|pungutan|fe+e?)( admin| pendaftaran)?\b/g," ");
- t=t.replace(/\btidak (ada|pernah)( minta)? (biaya|bayaran|pungutan|transfer|deposit)( admin)?\b/g," ");
- const re=/biaya ?(admin|pendaftaran|pelatihan|seragam|masuk|training|registrasi|interview|tes|mcu)|admin ?fe+e?|registration ?fe+e?|training ?fe+e?|deposit|uang ?jaminan|jaminan ?uang|uang ?muka|(transfer|tf|kirim|bayar|setor|top ?up|investasi|modal) ?(dulu|di ?muka|awal|sekarang)|minta ?(transfer|uang|bayaran|deposit)|bayar ?(seragam|pendaftaran|pelatihan|admin|biaya)|setor ?(modal|uang|dana)|kirim ?uang|pembayaran ?di ?awal|pendaftaran ?berbayar/;
- return re.test(t)||re.test(t.replace(/ /g,""))}
+const SCAM=/biaya admin|transfer|deposit|uang muka|bayar dulu|admin fee|top ?up/i;
 function openRoom(id){const c=CONTACTS.find(x=>x[0]===id);if(!c)return;
  $("roomName").textContent=c[3];const av=$("roomAv");av.textContent=c[1];av.style.background=c[2];
  msgs.innerHTML="";flow=null;$("room").classList.add("open");FLOWS[id]();}
@@ -251,7 +341,7 @@ pasang(){const d={};bub("📣 Pasang Lowongan — gratis, ditinjau admin dulu se
   if(i===5)return ask("Deskripsi singkat + syaratnya?",v=>{d.deskripsi=v;next(6);});
   if(i===6)return ask("Kontak pelamar (WhatsApp / email)?",v=>{d.kontak=v;done();});};
  const done=()=>{const all=Object.values(d).join(" ");
-  if(mintaBayaran(all)){bub("🚨 Ditolak: lowongan tidak boleh minta bayaran/biaya admin/transfer dari pelamar. Lokerin bersih tanpa scam.");return;}
+  if(SCAM.test(all)){bub("🚨 Ditolak: lowongan tidak boleh minta bayaran/biaya admin/transfer dari pelamar. Lokerin bersih tanpa scam.");return;}
   const txt="📣 LOWONGAN BARU\n\n🏢 "+d.perusahaan+"\n💼 Posisi: "+d.posisi+"\n🗂️ Bidang: "+d.bidang+"\n📍 Kota: "+d.kota+(d.gaji?"\n💰 Gaji: "+d.gaji:"")+"\n\n"+d.deskripsi+"\n\n📩 Lamar ke: "+d.kontak+"\n\nvia Lokerin — Cari kerja, tanpa ribet";
   bub("Ringkasan lowonganmu:\n\n"+txt);
   bub("Kirim ke admin buat ditinjau, nanti tayang di @lokerinid. Gratis.");
@@ -270,9 +360,9 @@ cv(){const d={};bub("📄 Buat CV — jawab 7 pertanyaan, CV langsung jadi. Data
   const w=document.createElement("div");w.className="chips";
   const dl=document.createElement("button");dl.textContent="⬇️ Unduh CV (.txt)";
   dl.onclick=()=>{const a=document.createElement("a");
-   a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="CV-"+d.nama.replace(/[^a-zA-Z0-9 _-]/g,"").trim().replace(/\s+/g,"-").slice(0,60)+".txt";a.click();};
+   a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="CV-"+d.nama.replace(/\s+/g,"-")+".txt";a.click();};
   const pr=document.createElement("button");pr.textContent="🖨️ Cetak / PDF";
-  pr.onclick=()=>{const win=window.open("","_blank");win.document.write("<pre style='font:14px/1.6 sans-serif;white-space:pre-wrap'>"+txt.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</pre>");win.document.close();win.print();};
+  pr.onclick=()=>{const win=window.open("","_blank");win.document.write("<pre style='font:14px/1.6 sans-serif;white-space:pre-wrap'>"+txt.replace(/</g,"&lt;")+"</pre>");win.document.close();win.print();};
   w.append(dl,pr);msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight;};
  next(0);},
 interview(){bub("🎤 Tips Interview — mau bahas yang mana?");
@@ -709,7 +799,13 @@ return {mount};
  card.innerHTML='<img alt="Banner Lokerin — Cari kerja, tanpa ribet" src="'+BANNER+'">'
   +'<div class="lk-body"><h2>👋 Selamat datang di Lokerin!</h2>'
   +'<p>Cari kerja dari sumber resmi, tanpa scam. Ketuk logo di atas buat seru-seruan, pilih menu di bawah buat mulai. Semoga lekas dapat rezeki yang halal & berkah 🤲</p>'
-  +'<div class="lk-quick">'
+  +'<div class="lk-menu">'
+   +'<button type="button" data-lkgo="cari">🔍 Cari Loker</button>'
+   +'<button type="button" data-lkgo="pasang">📣 Pasang Lowongan</button>'
+   +'<button type="button" data-lkgo="cv">📄 Buat CV</button>'
+   +'<button type="button" data-lkgo="game">🎮 Game</button>'
+   +'</div>'
+   +'<div class="lk-quick">'
   +'<a href="https://t.me/LalaGG_bot" target="_blank" rel="noopener">🤖 Buka Bot</a>'
   +'<a href="https://t.me/lokerinid" target="_blank" rel="noopener">📢 Channel</a>'
   +'<a href="https://t.me/diskusilokerin" target="_blank" rel="noopener">💬 Grup Diskusi</a>'
@@ -717,6 +813,13 @@ return {mount};
   +'</div></div>';
  var host=document.querySelector("#tab-chat")||document.querySelector("main#chat")||document.querySelector("main");
  if(host){host.insertBefore(card,host.firstChild);}
+  card.querySelectorAll("[data-lkgo]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-lkgo");
+    if(typeof window.openRoom==="function"){window.openRoom(id);return;}
+    if(id==="cv"||id==="game"){var t=document.querySelector('[data-panel="'+id+'"]');if(t){t.click();return;}if(typeof window.openPanel==="function"){window.openPanel(id);return;}}
+    if(id==="cari"&&typeof window.cari==="function"){window.cari();}
+    if(id==="pasang"&&typeof window.pasang==="function"){window.pasang();}
+    var m=document.querySelector("main#chat")||document.querySelector("main");if(m)m.scrollIntoView({behavior:"smooth",block:"end"});
+  });});
 })();
 </script>
 
