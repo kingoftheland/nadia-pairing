@@ -79,6 +79,7 @@ input[type=tel],input[type=email],input[type=date]{width:100%;border:1.5px solid
 .pf-photo img{width:100%;height:100%;object-fit:cover}
 .pf-photobtns{display:flex;gap:8px}
 .pf-photobtns button{border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:18px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pf-bio-count{font-size:12.5px;color:#667781;text-align:right;margin-top:4px}
 .pf-age{font-size:13.5px;color:var(--teal);font-weight:700;margin-top:6px;min-height:19px}
 .pf-msg{font-size:13.5px;margin-top:12px;min-height:19px;font-weight:600}
 .pf-msg.err{color:#B91C1C}.pf-msg.ok{color:#047857}
@@ -150,6 +151,7 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <label>Kota</label><input type="text" id="pf-kota" maxlength="80" placeholder="mis. Depok">
 <label>Keahlian / posisi diinginkan</label><input type="text" id="pf-skill" maxlength="80" placeholder="mis. Barista, Admin, Driver">
 <label>Status</label><select id="pf-status"><option>Lagi cari kerja</option><option>Lagi rekrut karyawan</option><option>Sudah kerja</option></select>
+<label>✏️ Bio (opsional)</label><textarea id="pf-bio" maxlength="160" rows="2" placeholder="Admin &amp; CS freelance, siap kerja Depok"></textarea><div class="pf-bio-count" id="pf-bio-count">0/160</div>
 <div class="pf-sosmed-h">🔗 Kaitkan Sosmed (opsional)</div>
 <p style="margin:2px 0 4px;font-size:13px">Buat verifikasi keaslian profil oleh admin Lokerin.</p>
 <label>📸 Instagram</label><div class="pf-sosmed-row"><input type="text" id="pf-ig" maxlength="120" placeholder="mis. @budi.santoso" autocomplete="off"><button type="button" class="pf-open" id="pf-open-ig">Buka</button></div>
@@ -240,7 +242,7 @@ function shareLink(u,x){if(navigator.share)navigator.share({title:"Lokerin",text
  else window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(x),"_blank");}
 $("share-chan").onclick=()=>shareLink("https://t.me/lokerinid","Ikuti channel Lokerin — loker terverifikasi tiap hari, tanpa scam");
 $("share-grup").onclick=()=>shareLink("https://t.me/diskusilokerin","Gabung grup Diskusi Lokerin — tanya loker & berbagi info kerja");
-const PF_FIELDS=["nama","telp","email","lahir","skill","kota","status","ig","fb","tiktok","linkedin"];
+const PF_FIELDS=["nama","telp","email","lahir","skill","kota","status","bio","ig","fb","tiktok","linkedin"];
 let pfFoto="";
 function pfMsg(t,ok){const m=$("pf-msg");m.textContent=t;m.className="pf-msg "+(ok?"ok":"err");}
 function pfUmur(iso){if(!iso)return null;const d=new Date(iso+"T00:00:00");if(isNaN(d))return null;
@@ -283,7 +285,10 @@ function validSosmed(platform,text){
  if(m)return "https://www.linkedin.com/"+m[1].toLowerCase()+"/"+m[2];
  if(/^[A-Za-z0-9-]{3,100}$/.test(path))return "https://www.linkedin.com/in/"+path;
  return null;}
+function pfBioCount(){$("pf-bio-count").textContent=$("pf-bio").value.length+"/160";}
 function pfValidate(p){
+ p.bio=(p.bio||"").replace(/\s+/g," ").trim();
+ if(p.bio.length>160)return "Bio maksimal 160 karakter ya.";
  if(p.nama.length<3)return "Isi nama lengkap dulu ya.";
  const tel=p.telp.replace(/[\s.\-()]/g,"");
  if(!/^(\+62|62|0)8\d{7,11}$/.test(tel))return "Nomor HP belum sesuai format Indonesia, mis. 081234567890.";
@@ -296,7 +301,8 @@ function pfValidate(p){
    if(!url)return SOSMED_LBL[k]+" belum valid, isi username/link "+SOSMED_LBL[k]+" resmi ya.";
    p[k]=url;$("pf-"+k).value=url;}}
  return "";}
-pfLoad();
+pfLoad();pfBioCount();
+$("pf-bio").addEventListener("input",pfBioCount);
 ["ig","fb","tiktok","linkedin"].forEach(k=>{$("pf-open-"+k).onclick=()=>{
  const url=validSosmed(k,$("pf-"+k).value.trim());
  if(!url){pfMsg(SOSMED_LBL[k]+" belum diisi/valid, isi dulu ya.",false);return;}
@@ -323,7 +329,7 @@ $("pf-save").onclick=()=>{const p={};PF_FIELDS.forEach(k=>p[k]=$("pf-"+k).value.
 $("pf-delete").onclick=()=>{if(!confirm("Hapus semua data profil dari HP ini?"))return;
  localStorage.removeItem("lokerin-profil");PF_FIELDS.forEach(k=>$("pf-"+k).value="");
  $("pf-status").selectedIndex=0;$("pf-inc-telp").checked=false;$("pf-inc-email").checked=false;
- pfFoto="";$("pf-foto").value="";pfShowFoto();pfShowUmur();pfMsg("Data profil sudah dihapus dari HP ini.",true);};
+ pfFoto="";$("pf-foto").value="";pfShowFoto();pfShowUmur();pfBioCount();pfMsg("Data profil sudah dihapus dari HP ini.",true);};
 $("pf-share-profile").onclick=()=>{const p={};PF_FIELDS.forEach(k=>p[k]=$("pf-"+k).value.trim());
  const err=pfValidate(p);if(err){pfMsg(err+" Simpan profil resmi dulu sebelum dibagikan.",false);return;}
  const a=pfUmur(p.lahir);
@@ -331,6 +337,7 @@ $("pf-share-profile").onclick=()=>{const p={};PF_FIELDS.forEach(k=>p[k]=$("pf-"+
  if(a!==null)lines.push("Umur: "+a+" tahun");
  if(p.kota)lines.push("Kota: "+p.kota);
  if(p.skill)lines.push("Keahlian / posisi: "+p.skill);
+ if(p.bio)lines.push("Bio: "+p.bio);
  for(const k of ["ig","fb","tiktok","linkedin"])if(p[k])lines.push(SOSMED_LBL[k]+": "+p[k]);
  if($("pf-inc-telp").checked)lines.push("HP/WA: "+p.telp);
  if($("pf-inc-email").checked)lines.push("Gmail: "+p.email);
