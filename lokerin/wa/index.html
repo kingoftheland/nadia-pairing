@@ -111,7 +111,25 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 .lk-menu button{border:0;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font:700 13.5px system-ui,sans-serif;padding:11px 8px;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);transition:.15s}
 .lk-menu button:active{transform:scale(.95);background:rgba(255,255,255,.32)}
 @media (prefers-reduced-motion:reduce){.lk-card,.lk-card::before,.lk-card::after{animation:none!important}.lk-card{background-position:50% 50%}}
-</style></head><body>
+</style><style>
+.jobwrap{padding:0 14px 6px}.jobfilters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.jobfilters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.jobfilters button.on{background:var(--teal,#0e7490);color:#fff;border-color:transparent;font-weight:700}
+.jobcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.jobcard h3{margin:0 0 2px;font-size:16px}.jobcard .co{color:var(--mut);font-size:13px}
+.jobcard .sal{font-weight:800;color:var(--teal,#0e7490);margin:6px 0 2px}
+.jobcard ul{margin:6px 0;padding-left:18px;font-size:13.5px}
+.jobbtns{display:flex;gap:8px;margin-top:10px}.jobbtns a,.jobbtns button{flex:1;text-align:center;padding:10px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.jobbtns a{background:var(--teal,#0e7490);color:#fff}.jobbtns button{background:#fff;border:1px solid var(--line)}
+.jobbtns button.saved{background:#fef3c7;border-color:#f59e0b}
+#cekPesan{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;box-sizing:border-box}
+.cekhasil{margin-top:10px;border-radius:12px;padding:12px 14px;font-size:14px;display:none}
+.cekhasil.bahaya{display:block;background:#fee2e2;border:1px solid #f87171}
+.cekhasil.waspada{display:block;background:#fef3c7;border:1px solid #f59e0b}
+.cekhasil.aman{display:block;background:#dcfce7;border:1px solid #22c55e}
+.cekhasil ul{margin:6px 0 0;padding-left:18px}
+</style>
+</head><body>
 <div id="app">
 <header><div class="logo">📍</div><div><h1>Loker<i>in</i></h1><p>Cari kerja, tanpa ribet</p></div><div class="sp"></div>
 <button id="shareTop" aria-label="Bagikan">↗️</button></header>
@@ -121,6 +139,18 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 <section class="screen hide" id="tab-saluran"><div class="sec"><h2>Saluran Lokerin</h2>
 <p>Channel &amp; grup resmi Lokerin — loker terverifikasi, bersih tanpa scam.</p></div>
 <div id="chanlist"></div>
+<div class="jobwrap" id="lokerResmi">
+<div class="chan-card"><h3>💼 Loker Resmi — Bandung</h3>
+<p style="font-size:13px;color:var(--mut)">Sumber: Disnaker Kota Bandung, dicek 12 Des 2026. Gaji sesuai info sumber. Pastikan masih dibuka sebelum melamar.</p>
+<div class="jobfilters" id="jobFilters"></div>
+<div id="jobList"></div>
+<p style="font-size:12.5px;color:var(--mut)">🛡️ Perusahaan asli tidak pernah minta bayaran/transfer dari pelamar.</p></div>
+<div class="chan-card"><h3>🕵️ Cek Pesan Loker</h3>
+<p style="font-size:13px;color:var(--mut)">Tempel pesan lowongan yang kamu terima, kami periksa tanda-tanda penipuannya.</p>
+<textarea id="cekPesan" placeholder="Tempel pesan lowongan di sini…"></textarea>
+<button class="bigbtn" id="cekBtn" type="button" style="width:100%;margin-top:8px">Periksa Pesan</button>
+<div class="cekhasil" id="cekHasil"></div></div>
+</div>
 <div class="chan-info">
 <div class="chan-card"><h3>📢 Isi Channel @lokerinid</h3>
 <ul><li>🔥 Loker web3, remote &amp; lokal tiap hari</li>
@@ -1089,4 +1119,70 @@ header #shareBtn{background:rgba(255,255,255,.22);border:1.5px solid rgba(255,25
 </script>
 
 <script>(function(){var i=document.getElementById("menuSearch");if(!i)return;i.addEventListener("input",function(){var q=i.value.trim().toLowerCase();document.querySelectorAll("#chatlist .chatrow").forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().includes(q)?"":"none"});var c=document.querySelector("#tab-chat .lk-card");if(c)c.style.display=q?"none":"";});})();</script>
+<script>
+(function(){
+var JOBS=[
+["Cook (resto)","Ponyo Resto & Wedding","Rp2–2,5 jt","Resto","Memotong bahan dan memasak","Cinunuk, Cileunyi, Kab. Bandung","Penuh waktu, butuh 2 orang, tayang 16 Okt 2026","https://disnaker.bandung.go.id/detail-loker/1927"],
+["Steward / Dishwasher (resto)","Ponyo Resto & Wedding","Rp1,5–2 jt","Resto","Kerja sama tim","Cinunuk, Cileunyi, Kab. Bandung","Butuh 1 orang, tayang 16 Okt 2026","https://disnaker.bandung.go.id/detail-loker/1929"],
+["Frontliner","PT Sumberdaya Dian Mandiri","Rp4,7 jt","Admin & CS","Ms. Excel","Metro Indah Mall, Buahbatu, Bandung","Penuh waktu, butuh 30 orang, tayang 16 Nov 2026","https://disnaker.bandung.go.id/detail-loker/1982"],
+["Operator Produksi","PT Beton Elemen Persada","Rp3,98–3,99 jt","Produksi","Mengoperasikan mesin produksi","Batujajar, Bandung Barat","Kontrak, butuh 3 orang, tayang 18 Okt 2026","https://disnaker.bandung.go.id/detail-loker/1949"],
+["Sales Project / Retail","PT Beton Elemen Persada","Rp3,98–4 jt","Sales","Kemampuan menjual","Batujajar, Bandung Barat","Kontrak, butuh 5 orang, tayang 18 Okt 2026","https://disnaker.bandung.go.id/detail-loker/1950"],
+["Teknisi Maintenance","PT Beton Elemen Persada","Rp3,98–4 jt","Teknik","Las","Batujajar, Bandung Barat","Kontrak, butuh 3 orang, tayang 18 Okt 2026","https://disnaker.bandung.go.id/detail-loker/1948"],
+["Quality Analyst","PT Dhanar Mas Concern","Rp4–4,5 jt","Produksi","Spinning, analisa, problem solving","Dayeuhkolot, Kab. Bandung","Penuh waktu, butuh 1 orang, tayang 19 Nov 2026","https://disnaker.bandung.go.id/loker"],
+["IT Support Staff","PT Dhanar Mas Concern","Rp4–4,5 jt","IT","Hardware, software, networking","Dayeuhkolot, Kab. Bandung","Penuh waktu, butuh 1 orang, tayang 19 Nov 2026","https://disnaker.bandung.go.id/loker"],
+["Koordinator Sales/Marketing","Yamaha Arista Cicaheum","Rp1,75–3,5 jt","Sales","Leadership","Bandung","Paruh waktu, butuh 2 orang, tayang 1 Des 2026","https://disnaker.bandung.go.id/loker"],
+["Sales Hybrid/Host Live","Yamaha Arista Cicaheum","Rp875 rb–1,5 jt","Sales","Marketing digital","Bandung","Butuh 20 orang, tayang 1 Des 2026","https://disnaker.bandung.go.id/loker"],
+["Sales POS Solokan Jeruk","Yamaha Arista Cicaheum","Rp875 rb–1 jt","Sales","Marketing","Bandung","Penuh waktu, butuh 20 orang, tayang 1 Des 2026","https://disnaker.bandung.go.id/loker"],
+["Sales/Marketing Executive","Yamaha Arista Cicaheum","Rp875 rb–1 jt","Sales","Marketing","Bandung","Penuh waktu, butuh 30 orang, tayang 1 Des 2026","https://disnaker.bandung.go.id/loker"],
+["Marketing Sepeda Motor Yamaha","Jayamandiri Gemasejati","Rp1–7 jt","Sales","Digital marketing, live, komunikasi, negosiasi","Jl. Asia Afrika No. 172, Bandung","Penuh waktu, butuh 10 orang, tayang 6 Nov 2026","https://disnaker.bandung.go.id/detail-loker/1978"]];
+var KEY="lokerin_saved_jobs",filter="Semua";
+function saved(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var cats=["Semua","Resto","Admin & CS","Produksi","Sales","Teknik","IT","⭐ Tersimpan"];
+var fEl=document.getElementById("jobFilters"),lEl=document.getElementById("jobList");
+function renderFilters(){fEl.innerHTML=cats.map(function(c){return '<button type="button" data-cat="'+esc(c)+'" class="'+(filter===c?"on":"")+'">'+esc(c)+"</button>"}).join("");
+ fEl.querySelectorAll("button").forEach(function(b){b.onclick=function(){filter=b.dataset.cat;render()}})}
+function render(){renderFilters();var sv=saved();
+ var list=JOBS.map(function(j,i){return{j:j,i:i}}).filter(function(x){
+  if(filter==="Semua")return true;
+  if(filter==="⭐ Tersimpan")return sv.indexOf(x.i)>=0;
+  return x.j[3]===filter});
+ if(!list.length){lEl.innerHTML='<p style="font-size:13.5px;color:var(--mut)">'+(filter==="⭐ Tersimpan"?"Belum ada loker tersimpan. Ketuk ⭐ Simpan pada loker yang kamu suka.":"Tidak ada loker di kategori ini.")+"</p>";return}
+ lEl.innerHTML=list.map(function(x){var j=x.j,is=sv.indexOf(x.i)>=0;
+  return '<article class="jobcard"><h3>'+esc(j[0])+'</h3><div class="co">'+esc(j[1])+'</div>'
+  +'<div class="sal">'+esc(j[2])+' <span style="font-weight:400;color:var(--mut);font-size:12px">per info sumber</span></div>'
+  +"<ul><li><b>Keahlian:</b> "+esc(j[4])+"</li><li><b>Lokasi:</b> "+esc(j[5])+"</li><li><b>Info:</b> "+esc(j[6])+"</li></ul>"
+  +'<div style="font-size:12px;color:var(--mut)">Syarat lain tidak tercantum · via Disnaker Kota Bandung</div>'
+  +'<div class="jobbtns"><a href="'+esc(j[7])+'" target="_blank" rel="noopener">Lamar sekarang</a>'
+  +'<button type="button" data-save="'+x.i+'" class="'+(is?"saved":"")+'">'+(is?"⭐ Tersimpan":"☆ Simpan")+"</button></div></article>"}).join("");
+ lEl.querySelectorAll("[data-save]").forEach(function(b){b.onclick=function(){var i=+b.dataset.save,sv2=saved(),k=sv2.indexOf(i);
+  if(k>=0)sv2.splice(k,1);else sv2.push(i);
+  try{localStorage.setItem(KEY,JSON.stringify(sv2))}catch(e){}
+  render()}})}
+render();
+/* Cek pesan loker */
+var RULES=[
+[/biaya\s*(admin|administrasi|pendaftaran|pelatihan|training|seragam|aktivasi|member)|bayar\s*(dulu|seragam|admin|pelatihan)|transfer\s*(dulu|sekarang|ke|uang)|deposit|setor(an)?\s*(modal|uang|dana)|modal\s*(kerja|awal)|tf\s*dulu|kirim\s*uang/i,45,"Meminta bayaran/transfer/deposit — perusahaan asli tidak pernah meminta uang dari pelamar."],
+[/kode\s*otp|otp|pin\s*(atm|bank)|password|kata\s*sandi/i,40,"Meminta OTP/PIN/password — jangan pernah diberikan ke siapa pun."],
+[/foto\s*ktp|scan\s*ktp|nomor\s*rekening|foto\s*buku\s*tabungan/i,20,"Meminta foto KTP/rekening sebelum proses resmi — data pribadi bisa disalahgunakan."],
+[/langsung\s*(diterima|kerja|masuk)|tanpa\s*(seleksi|interview|wawancara|pengalaman|ijazah)|pasti\s*diterima/i,20,"Menjanjikan langsung diterima tanpa seleksi — pola umum loker palsu."],
+[/gaji\s*(rp\s*)?(\d{2,})\s*(jt|juta)|(\d{2,})\s*(jt|juta)\s*\/?\s*(bulan|bln)/i,15,"Gaji sangat besar untuk posisi umum — periksa kewajarannya dibanding UMK."],
+[/hari\s*ini\s*(juga|saja)|kuota\s*terbatas|segera\s*transfer|jangan\s*sampai\s*kehabisan|terakhir\s*hari\s*ini/i,15,"Tekanan waktu/kuota — penipu memaksa kamu buru-buru tanpa berpikir."],
+[/like\s*(&|dan)\s*subscribe|tugas\s*online|kerja\s*dari\s*rumah.*(deposit|modal)|investasi|profit\s*pasti/i,25,"Pola tugas online/investasi berdeposit — pola penipuan klasik."],
+[/chat\s*(wa|whatsapp)\s*(saja|langsung)|hubungi\s*wa\s*pribadi|nomor\s*pribadi/i,10,"Hanya kontak WA pribadi tanpa identitas perusahaan jelas — verifikasi dulu."]];
+document.getElementById("cekBtn").onclick=function(){
+ var t=document.getElementById("cekPesan").value.trim(),out=document.getElementById("cekHasil");
+ if(t.length<20){out.className="cekhasil waspada";out.innerHTML="⚠️ Tempel pesan lowongan yang lebih lengkap dulu ya (minimal beberapa kalimat).";return}
+ var score=0,reasons=[];
+ RULES.forEach(function(r){if(r[0].test(t)){score+=r[1];reasons.push(r[2])}});
+ if(!/(pt\.?|cv\.?|perusahaan|alamat|jl\.|jalan|kantor|toko|cafe|resto|disnaker|karirhub|jobstreet|glints|kalibrr)/i.test(t)){score+=15;reasons.push("Tidak ada nama perusahaan/alamat/kanal resmi yang jelas.")}
+ score=Math.min(score,100);
+ var cls,head;
+ if(score>=50){cls="bahaya";head="🚨 BAHAYA — skor risiko "+score+"/100. Jangan transfer, jangan kirim data pribadi."}
+ else if(score>=25){cls="waspada";head="⚠️ WASPADA — skor risiko "+score+"/100. Verifikasi perusahaan lewat kanal resmi sebelum lanjut."}
+ else{cls="aman";head="✅ Terlihat wajar — skor risiko "+score+"/100. Tetap verifikasi di situs resmi perusahaan/Disnaker sebelum melamar."}
+ out.className="cekhasil "+cls;
+ out.innerHTML="<b>"+head+"</b>"+(reasons.length?"<ul>"+reasons.map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+"</ul>":"<ul><li>Tidak ditemukan tanda penipuan yang umum.</li></ul>")};
+})();
+</script>
 </body></html>
