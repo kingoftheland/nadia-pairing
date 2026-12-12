@@ -78,6 +78,9 @@ td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 .lk-card h2{color:#fff;text-shadow:0 1px 8px rgba(0,20,60,.45)}
 .lk-card p{color:#eaf4ff;text-shadow:0 1px 6px rgba(0,20,60,.4)}
 .lk-quick a,.lk-quick button{background:rgba(255,255,255,.94);color:#0747a6;box-shadow:0 3px 10px rgba(0,20,60,.25)}
+.lk-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;position:relative;z-index:3}
+.lk-menu button{border:0;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font:700 13.5px system-ui,sans-serif;padding:11px 8px;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);transition:.15s}
+.lk-menu button:active{transform:scale(.95);background:rgba(255,255,255,.32)}
 @media (prefers-reduced-motion:reduce){.lk-card,.lk-card::before,.lk-card::after{animation:none!important}.lk-card{background-position:50% 50%}}
 </style></head><body>
 <div id="app">
@@ -716,7 +719,13 @@ return {mount};
  card.innerHTML='<img alt="Banner Lokerin — Cari kerja, tanpa ribet" src="'+BANNER+'">'
   +'<div class="lk-body"><h2>👋 Selamat datang di Lokerin!</h2>'
   +'<p>Cari kerja dari sumber resmi, tanpa scam. Ketuk logo di atas buat seru-seruan, pilih menu di bawah buat mulai. Semoga lekas dapat rezeki yang halal & berkah 🤲</p>'
-  +'<div class="lk-quick">'
+  +'<div class="lk-menu">'
+   +'<button type="button" data-lkgo="cari">🔍 Cari Loker</button>'
+   +'<button type="button" data-lkgo="pasang">📣 Pasang Lowongan</button>'
+   +'<button type="button" data-lkgo="cv">📄 Buat CV</button>'
+   +'<button type="button" data-lkgo="game">🎮 Game</button>'
+   +'</div>'
+   +'<div class="lk-quick">'
   +'<a href="https://t.me/LalaGG_bot" target="_blank" rel="noopener">🤖 Buka Bot</a>'
   +'<a href="https://t.me/lokerinid" target="_blank" rel="noopener">📢 Channel</a>'
   +'<a href="https://t.me/diskusilokerin" target="_blank" rel="noopener">💬 Grup Diskusi</a>'
@@ -724,6 +733,13 @@ return {mount};
   +'</div></div>';
  var host=document.querySelector("#tab-chat")||document.querySelector("main#chat")||document.querySelector("main");
  if(host){host.insertBefore(card,host.firstChild);}
+  card.querySelectorAll("[data-lkgo]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-lkgo");
+    if(typeof window.openRoom==="function"){window.openRoom(id);return;}
+    if(id==="cv"||id==="game"){var t=document.querySelector('[data-panel="'+id+'"]');if(t){t.click();return;}if(typeof window.openPanel==="function"){window.openPanel(id);return;}}
+    if(id==="cari"&&typeof window.cari==="function"){window.cari();}
+    if(id==="pasang"&&typeof window.pasang==="function"){window.pasang();}
+    var m=document.querySelector("main#chat")||document.querySelector("main");if(m)m.scrollIntoView({behavior:"smooth",block:"end"});
+  });});
 })();
 </script>
 
