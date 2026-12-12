@@ -169,7 +169,7 @@ async function pasang(){const d={};await bot("Siap, kita pasang loker. Loker dit
  askText("Posisi",async v=>{d.posisi=v;await bot("Bidangnya?");
  choices(Object.entries(CATS).map(([k,v])=>[v[0],k]),async cat=>{d.bidang=CATS[cat][0];await bot("Kotanya?");
  choices(CITIES.map(c=>[c,c]),async city=>{d.kota=city;await bot("Gaji (boleh dilewati)?");
- askText("Opsional",async v=>{d.gaji=v;await bot("Deskripsi singkat + syaratnya?");
+ askText("Contoh: Rp3–4 jt/bulan",async v=>{d.gaji=v;await bot("Deskripsi singkat + syaratnya?");
  askText("Deskripsi singkat",async v=>{d.deskripsi=v;await bot("Kontak pelamar (WhatsApp/email)?");
  askText("Kontak",async v=>{d.kontak=v;
   const all=Object.values(d).join(" ");
@@ -212,13 +212,13 @@ document.getElementById("pBack").onclick=()=>panel.classList.remove("open");
 const PANELS={
 cv:()=>`
  <p>Isi data di bawah, CV rapi langsung jadi. <b>Semua diproses lokal di HP kamu</b> — tidak dikirim ke server mana pun.</p>
- <div class="fld"><label>Nama lengkap *</label><input id="cvNama" placeholder="Nama lengkap"></div>
- <div class="fld"><label>Posisi yang diinginkan *</label><input id="cvPosisi" placeholder="Posisi yang diinginkan"></div>
- <div class="fld"><label>Kota domisili</label><input id="cvKota" placeholder="Opsional"></div>
- <div class="fld"><label>Kontak (WhatsApp / email) *</label><input id="cvKontak" placeholder="Kontak (WhatsApp / email)"></div>
- <div class="fld"><label>Pendidikan terakhir</label><input id="cvEdu" placeholder="Opsional"></div>
- <div class="fld"><label>Pengalaman kerja</label><textarea id="cvExp" placeholder="Opsional"></textarea></div>
- <div class="fld"><label>Keahlian</label><textarea id="cvSkill" placeholder="Opsional"></textarea></div>
+ <div class="fld"><label>Nama lengkap *</label><input id="cvNama" placeholder="Contoh: Budi Santoso"></div>
+ <div class="fld"><label>Posisi yang diinginkan *</label><input id="cvPosisi" placeholder="Contoh: Admin Gudang"></div>
+ <div class="fld"><label>Kota domisili</label><input id="cvKota" placeholder="Contoh: Depok"></div>
+ <div class="fld"><label>Kontak (WhatsApp / email) *</label><input id="cvKontak" placeholder="Contoh: 08xxxxxxxxxx"></div>
+ <div class="fld"><label>Pendidikan terakhir</label><input id="cvEdu" placeholder="Contoh: SMK Akuntansi, 2022"></div>
+ <div class="fld"><label>Pengalaman kerja</label><textarea id="cvExp" placeholder="Satu baris per pengalaman. Contoh:&#10;Staff Gudang — PT Maju (2023–sekarang): input stok, packing"></textarea></div>
+ <div class="fld"><label>Keahlian</label><textarea id="cvSkill" placeholder="Contoh: Microsoft Excel, input data, komunikasi pelanggan"></textarea></div>
  <button class="pbtn" id="cvBuat">✨ Buat CV Saya</button>
  <div class="out" id="cvOut"></div>
  <div id="cvActions" style="display:none">
@@ -294,7 +294,7 @@ lapor:()=>`
   <li>Mendesak buru-buru: “kuota habis hari ini, transfer sekarang”.</li>
  </ul>
  <h3>📝 Buat laporan</h3>
- <div class="fld"><label>Nama perusahaan / akun penipu *</label><input id="lpNama" placeholder="Nama perusahaan / akun penipu"></div>
+ <div class="fld"><label>Nama perusahaan / akun penipu *</label><input id="lpNama" placeholder="Contoh: PT Contoh / @akunpenipu"></div>
  <div class="fld"><label>Link loker / nomor kontaknya</label><input id="lpLink" placeholder="Tempel link atau nomor WhatsApp-nya"></div>
  <div class="fld"><label>Kronologi *</label><textarea id="lpKron" placeholder="Ceritakan singkat: diminta bayar berapa, lewat apa, kapan"></textarea></div>
  <button class="pbtn" id="lpBuat">🚨 Buat Teks Laporan</button>
@@ -321,11 +321,11 @@ lapor_init:()=>{
 kebutuhan:()=>`
  <h3>✉️ Contoh Surat Lamaran</h3>
  <p>Isi data ini, surat lamaran rapi langsung jadi dan bisa disalin. Semua lokal di HP kamu.</p>
- <div class="fld"><label>Nama lengkap *</label><input id="slNama" placeholder="Nama lengkap"></div>
- <div class="fld"><label>Posisi yang dilamar *</label><input id="slPosisi" placeholder="Posisi yang dilamar"></div>
- <div class="fld"><label>Nama perusahaan *</label><input id="slPT" placeholder="Nama perusahaan"></div>
- <div class="fld"><label>Kota &amp; tanggal</label><input id="slKota" placeholder="Opsional"></div>
- <div class="fld"><label>Pengalaman/keahlian singkat</label><textarea id="slExp" placeholder="Opsional"></textarea></div>
+ <div class="fld"><label>Nama lengkap *</label><input id="slNama" placeholder="Nama kamu"></div>
+ <div class="fld"><label>Posisi yang dilamar *</label><input id="slPosisi" placeholder="Contoh: Staff Admin"></div>
+ <div class="fld"><label>Nama perusahaan *</label><input id="slPT" placeholder="Contoh: PT Maju Bersama"></div>
+ <div class="fld"><label>Kota &amp; tanggal</label><input id="slKota" placeholder="Contoh: Depok, 12 Desember 2026"></div>
+ <div class="fld"><label>Pengalaman/keahlian singkat</label><textarea id="slExp" placeholder="Contoh: berpengalaman 1 tahun input data dan melayani pelanggan"></textarea></div>
  <button class="pbtn" id="slBuat">✨ Buat Surat Lamaran</button>
  <div class="out" id="slOut"></div>
  <button class="pbtn alt" id="slCopy" style="display:none">📋 Salin Surat Lamaran</button>
@@ -360,10 +360,10 @@ kebutuhan_init:()=>{
 },
 gaji:()=>`
  <p>Hitung estimasi gaji bersih, upah per hari, lembur, THR prorata, dan bandingkan dengan UMK kotamu. <b>Semua lokal di HP kamu.</b></p>
- <div class="fld"><label>Hitung bebas (upah harian dll)</label><input id="gjBebas" placeholder="Opsional"></div><div class="out" id="gjBebasOut" style="display:none"></div><button id="gjPakai" style="display:none;margin:6px 0">💵 Pakai hasil ini sebagai gaji pokok</button>
- <div class="fld"><label>Gaji pokok bulanan (Rp) *</label><input id="gjPokok" inputmode="numeric" placeholder="Gaji pokok bulanan (Rp)"></div>
- <div class="fld"><label>Tunjangan tetap bulanan (Rp)</label><input id="gjTunj" inputmode="numeric" placeholder="Opsional"></div>
- <div class="fld"><label>Lama kerja (bulan, buat THR prorata)</label><input id="gjBulan" inputmode="numeric" placeholder="Opsional"></div>
+ <div class="fld"><label>Hitung bebas (upah harian dll)</label><input id="gjBebas" placeholder="Contoh: 38600 x 24 hari"></div><div class="out" id="gjBebasOut" style="display:none"></div><button id="gjPakai" style="display:none;margin:6px 0">💵 Pakai hasil ini sebagai gaji pokok</button>
+ <div class="fld"><label>Gaji pokok bulanan (Rp) *</label><input id="gjPokok" inputmode="numeric" placeholder="Contoh: 5729876"></div>
+ <div class="fld"><label>Tunjangan tetap bulanan (Rp)</label><input id="gjTunj" inputmode="numeric" placeholder="Contoh: 500000 (boleh kosong)"></div>
+ <div class="fld"><label>Lama kerja (bulan, buat THR prorata)</label><input id="gjBulan" inputmode="numeric" placeholder="0–12, contoh: 6"></div>
  <div class="fld"><label>Hari kerja per bulan</label><select id="gjHari"><option value="25">25 hari (6 hari/minggu)</option><option value="21">21 hari (5 hari/minggu)</option></select></div>
  <div class="fld"><label>Bandingkan dengan UMK kota</label><select id="gjKota"><option value="5729876">Jakarta (UMP) — Rp5.729.876</option><option value="5999443">Kota Bekasi — Rp5.999.443</option><option value="5522662">Kota Depok — Rp5.522.662</option><option value="5437203">Kota Bogor — Rp5.437.203</option><option value="5399405">Kota Tangerang — Rp5.399.405</option><option value="5288796">Kota Surabaya — Rp5.288.796</option><option value="4737678">Kota Bandung — Rp4.737.678</option><option value="4335198">Kota Medan — Rp4.335.198</option><option value="4148719">Kota Makassar — Rp4.148.719</option><option value="3701709">Kota Semarang — Rp3.701.709</option><option value="2827593">Kota Yogyakarta — Rp2.827.593</option></select></div>
  <div class="out" id="gjOut" style="display:block">Isi gaji pokok, hasil hitungan langsung muncul di sini.</div>
@@ -889,6 +889,37 @@ return {mount};
   +'</div></div>';
  var host=document.querySelector("#tab-chat")||document.querySelector("main#chat")||document.querySelector("main");
  if(host){host.insertBefore(card,host.firstChild);}
+})();
+</script>
+
+
+<!-- Lokerin header animasi v10 (12 Des 2026) -->
+<style>
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#075E54,#0b5ed7,#1D4ED8,#0ea5a4,#075E54)!important;background-size:300% 300%!important;animation:lkHeadGrad 14s ease infinite;color:#fff}
+@keyframes lkHeadGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.30) 50%,transparent 68%);transform:translateX(-130%);animation:lkShine 5.5s ease-in-out infinite}
+@keyframes lkShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+header>*{position:relative;z-index:2}
+.lk-float-ico{position:absolute;z-index:1;pointer-events:none;opacity:.5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));animation:lkFloatIco 5s ease-in-out infinite alternate}
+@keyframes lkFloatIco{from{transform:translateY(4px) rotate(-7deg)}to{transform:translateY(-7px) rotate(8deg)}}
+header h1,header .logo{animation:lkTitleIn .8s cubic-bezier(.2,1.5,.4,1) both}
+header p,header .tag{animation:lkTitleIn .8s .18s cubic-bezier(.2,1.5,.4,1) both;color:#e0f2fe;opacity:1}
+@keyframes lkTitleIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+header .logo span,header h1 i{color:#BFDBFE}
+header #shareBtn{background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);color:#fff}
+@media (prefers-reduced-motion:reduce){header,header::after,.lk-float-ico,header h1,header .logo,header p,header .tag{animation:none!important}header::after{display:none}}
+</style>
+<script>
+(function(){
+ var h=document.querySelector("header"); if(!h||h.querySelector(".lk-float-ico"))return;
+ var icons=[["💼","58%",6,17,0],["📌","72%",26,14,1.2],["📄","84%",4,15,2.1],["🎤","90%",30,13,.6],["🧮","66%",34,12,1.7],["⭐","47%",8,12,2.8]];
+ icons.forEach(function(it){
+  var s=document.createElement("span");s.className="lk-float-ico";s.textContent=it[0];
+  s.setAttribute("aria-hidden","true");
+  s.style.left=it[1];s.style.top=it[2]+"px";s.style.fontSize=it[3]+"px";
+  s.style.animationDelay=it[4]+"s";s.style.animationDuration=(4.2+it[4])+"s";
+  h.appendChild(s);
+ });
 })();
 </script>
 
